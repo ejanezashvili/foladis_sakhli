@@ -2,7 +2,7 @@
 # steelhouse_task_flow
 
 Task management for ფოლადის სახლი on Odoo 19.0 Community: stages with a fixed meaning, review by the author, sequences of steps across departments, hold / resume, visibility by a list, boards, home page, approvals app, reports.
-Installed on the live server, version 19.0.1.179.0 (179: phone layout fixes, `static/src/mobile/mobile.scss`).
+Installed on the live server, version 19.0.1.182.0 (181-182: 'ყველა დავალება' opens the 'პროექტები' page and shows the steps the user is main responsible of; the main responsible is changed in the field by the responsible / an assignee / a reviewer / an admin, logged in `steelhouse.task.responsible.change` with the report 'პასუხისმგებლის ცვლილებები' - `models/task_handover.py`, D-17; the 'თანმიმდევრობა' tab comes first).
 `steelhouse_hr_tasks` builds on this module (stage kinds, `_sh_stage_of_kind`, `sh_extra_viewer_ids`, reason windows) - tell before changing them.
 
 ## Dependencies
