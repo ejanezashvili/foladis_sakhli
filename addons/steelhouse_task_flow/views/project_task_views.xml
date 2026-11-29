@@ -30,9 +30,10 @@
                             <widget name="sh_task_chat_button"/>
                         </div>
                         <!-- changed right here by the responsible, an assignee, a reviewer or an administrator
-                             (models/task_handover.py); every change goes to the report -->
+                             (models/task_handover.py); a change asks for the reason in a dialog and goes to the report -->
                         <field name="sh_can_handover" invisible="1"/>
-                        <field name="sh_responsible_id" widget="many2one_avatar_user" options="{'no_create': True}"
+                        <field name="sh_handover_reason" invisible="1"/>
+                        <field name="sh_responsible_id" widget="sh_responsible" options="{'no_create': True}"
                                invisible="is_template" readonly="not sh_can_handover"/>
                         <field name="user_ids" class="o_task_user_field" options="{'no_open': True, 'no_quick_create': True}"
                                required="not project_id" widget="many2many_avatar_user"/>

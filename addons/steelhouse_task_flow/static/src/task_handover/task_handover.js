@@ -1,0 +1,159 @@
+import {
+    Many2OneAvatarUserField,
+    many2OneAvatarUserField,
+} from "@mail/views/web/fields/many2one_avatar_user_field/many2one_avatar_user_field";
+import { Component, onMounted, useRef, useState } from "@odoo/owl";
+import { Dialog } from "@web/core/dialog/dialog";
+import { registry } from "@web/core/registry";
+import { patch } from "@web/core/utils/patch";
+import { FormController } from "@web/views/form/form_controller";
+
+// Task form, field "მთავარი პასუხისმგებელი": choosing another person on a saved task asks for the
+// reason first; with the reason given the task is handed over at once (saved), without it nothing
+// changes. Changed assignees ("შემსრულებლები"): the same dialog opens when the task is saved.
+// The server refuses a change without a reason as well (models/task_handover.py).
+
+export class ShHandoverDialog extends Component {
+    static template = "steelhouse_task_flow.HandoverDialog";
+    static components = { Dialog };
+    static props = {
+        title: String,
+        from: { type: String, optional: true },
+        to: { type: String, optional: true },
+        note: String,
+        button: String,
+        confirm: Function,
+        close: Function,
+    };
+
+    setup() {
+        this.state = useState({ reason: "", busy: false });
+        this.input = useRef("reason");
+        onMounted(() => this.input.el?.focus());
+    }
+
+    get ready() {
+        return this.state.reason.trim().length > 0 && !this.state.busy;
+    }
+
+    async onConfirm() {
+        if (!this.ready) {
+            return;
+        }
+        this.state.busy = true;
+        try {
+            await this.props.confirm(this.state.reason.trim());
+        } finally {
+            this.props.close();
+        }
+    }
+}
+
+export class ShResponsibleField extends Many2OneAvatarUserField {
+    static template = "steelhouse_task_flow.ResponsibleField";
+
+    setup() {
+        super.setup();
+        // a refused choice: the input is drawn again with the saved name
+        this.redraw = useState({ key: 0 });
+    }
+
+    get m2oProps() {
+        const props = super.m2oProps;
+        const { record, name } = this.props;
+        return {
+            ...props,
+            update: (value, options = {}) => {
+                const old = record.data[name];
+                const asks =
+                    record.resId &&
+                    old &&
+                    !record.data.is_template &&
+                    (value ? value.id : false) !== old.id;
+                if (!asks) {
+                    return props.update(value, options);
+                }
+                if (!value) {
+                    // the responsible is replaced, not removed
+                    this.redraw.key++;
+                    return;
+                }
+                this.env.services.dialog.add(
+                    ShHandoverDialog,
+                    {
+                        title: "მთავარი პასუხისმგებლის შეცვლა",
+                        note: "გადაწერის შემდეგ დავალება ახალ პასუხისმგებელთან გადადის; ძველი პასუხისმგებელი მას ვეღარ ნახავს.",
+                        button: "გადაწერა",
+                        from: old.display_name || "",
+                        to: value.display_name || "",
+                        confirm: async (reason) => {
+                            await record.update({ [name]: value, sh_handover_reason: reason });
+                            await record.save();
+                        },
+                    },
+                    { onClose: () => this.redraw.key++ }
+                );
+            },
+        };
+    }
+}
+
+registry.category("fields").add("sh_responsible", {
+    ...many2OneAvatarUserField,
+    component: ShResponsibleField,
+    fieldDependencies: [
+        { name: "sh_handover_reason", type: "char" },
+        { name: "is_template", type: "boolean" },
+    ],
+    extractProps(staticInfo, dynamicInfo) {
+        // no "assign to me" shortcut: it would change the field without the reason
+        return { ...many2OneAvatarUserField.extractProps(staticInfo, dynamicInfo), withCommand: false };
+    },
+});
+
+// Saving a task whose assignees were changed: the reason is asked first and sent with the save;
+// "გაუქმება" stops the save (the form stays as edited). A task without assignees so far - no question.
+patch(FormController.prototype, {
+    async onWillSaveRecord(record, changes) {
+        const res = await super.onWillSaveRecord(...arguments);
+        if (
+            res === false ||
+            record.resModel !== "project.task" ||
+            !record.resId ||
+            !changes ||
+            !("user_ids" in changes) ||
+            changes.sh_handover_reason ||
+            record.data.is_template
+        ) {
+            return res;
+        }
+        const commands = Array.isArray(changes.user_ids) ? changes.user_ids : [];
+        const added = commands.filter((c) => c[0] === 4).length;
+        const removed = commands.filter((c) => c[0] === 3).length;
+        const exact = commands.length > 0 && added + removed === commands.length;
+        const now = record.data.user_ids?.currentIds?.length;
+        if (exact && Number.isInteger(now) && now - added + removed <= 0) {
+            return res; // the first assignees of the task
+        }
+        const reason = await new Promise((resolve) => {
+            let given = false;
+            this.env.services.dialog.add(
+                ShHandoverDialog,
+                {
+                    title: "შემსრულებლების შეცვლა",
+                    note: "მოხსნილი შემსრულებელი დავალებას ვეღარ ნახავს; ცვლილება და მიზეზი ინახება რეპორტში.",
+                    button: "შენახვა",
+                    confirm: (text) => {
+                        given = text;
+                    },
+                },
+                { onClose: () => resolve(given) }
+            );
+        });
+        if (!reason) {
+            return false;
+        }
+        changes.sh_handover_reason = reason;
+        return res;
+    },
+});

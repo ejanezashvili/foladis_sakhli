@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="steelhouse_task_flow.ResponsibleField" t-inherit="mail.Many2OneAvatarUserField" t-inherit-mode="primary">
+        <xpath expr="//Many2OneAvatarUser" position="attributes">
+            <attribute name="t-key">redraw.key</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="steelhouse_task_flow.HandoverDialog">
+        <Dialog title="props.title" size="'md'">
+            <div class="o_sh_handover">
+                <p class="mb-2" t-if="props.to">
+                    დავალება გადაეწერება: <b t-esc="props.from"/> → <b t-esc="props.to"/>
+                </p>
+                <p class="text-muted small mb-3">
+                    <t t-esc="props.note"/>
+                </p>
+                <label class="form-label fw-bold" for="o_sh_handover_reason">მიზეზი</label>
+                <textarea id="o_sh_handover_reason" class="form-control" rows="3" t-ref="reason"
+                          placeholder="რატომ იცვლება" t-model="state.reason"/>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-att-disabled="!ready" t-on-click="onConfirm"><t t-esc="props.button"/></button>
+                <button type="button" class="btn btn-secondary" t-att-disabled="state.busy" t-on-click="props.close">გაუქმება</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

@@ -9,8 +9,10 @@
                 <field name="date"/>
                 <field name="task_id"/>
                 <field name="project_id" optional="show"/>
+                <field name="kind"/>
                 <field name="old_user_id" widget="many2one_avatar_user"/>
                 <field name="new_user_id" widget="many2one_avatar_user"/>
+                <field name="reason"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
             </list>
         </field>
@@ -23,11 +25,16 @@
                 <field name="task_id"/>
                 <field name="old_user_id"/>
                 <field name="new_user_id"/>
+                <field name="reason"/>
                 <field name="user_id"/>
                 <field name="project_id"/>
+                <filter name="sh_kind_responsible" string="მთავარი პასუხისმგებელი" domain="[('kind', '=', 'responsible')]"/>
+                <filter name="sh_kind_assignee" string="შემსრულებელი" domain="[('kind', '=', 'assignee')]"/>
+                <separator/>
                 <filter name="sh_date" string="თარიღი" date="date"/>
                 <group>
                     <filter name="group_task" string="დავალება" context="{'group_by': 'task_id'}"/>
+                    <filter name="group_kind" string="რა შეიცვალა" context="{'group_by': 'kind'}"/>
                     <filter name="group_old" string="ვისგან" context="{'group_by': 'old_user_id'}"/>
                     <filter name="group_new" string="ვისზე" context="{'group_by': 'new_user_id'}"/>
                     <filter name="group_who" string="ვინ შეცვალა" context="{'group_by': 'user_id'}"/>
@@ -57,7 +64,7 @@
         </field>
     </record>
     <record id="action_sh_responsible_change" model="ir.actions.act_window">
-        <field name="name">პასუხისმგებლის ცვლილებები</field>
+        <field name="name">პასუხისმგებლის და შემსრულებლის ცვლილებები</field>
         <field name="path">sh-responsible-changes</field>
         <field name="res_model">steelhouse.task.responsible.change</field>
         <field name="view_mode">list,pivot,graph</field>
@@ -66,6 +73,6 @@
             <p class="o_view_nocontent_smiling_face">მთავარი პასუხისმგებელი ჯერ არ შეცვლილა</p>
         </field>
     </record>
-    <menuitem id="menu_sh_responsible_change" name="პასუხისმგებლის ცვლილებები" parent="project.menu_project_report"
+    <menuitem id="menu_sh_responsible_change" name="პასუხისმგებლის და შემსრულებლის ცვლილებები" parent="project.menu_project_report"
               action="action_sh_responsible_change" sequence="4"/>
 </odoo>

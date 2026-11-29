@@ -162,8 +162,15 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Standard checked: field tracking (switched off by `task_log`, and not groupable by from / to / who), automated action
   (cannot finish the save of a user who loses access in the middle of it), OCA `auditlog` (raw log, no report by task).
 - Decision: `models/task_handover.py` - the field „მთავარი პასუხისმგებელი“ is changed right on the form by the
-  responsible, assignees, reviewers and administrators (owner: no separate button, no reason asked); `web_save` sets
+  responsible, assignees, reviewers and administrators (owner: no separate button); since 19.0.1.183.0 choosing another
+  person opens a dialog that asks for the reason (owner, 2026-11-29; widget `sh_responsible`, `static/src/task_handover`),
+  the task is handed over at once and a form save without a reason is refused. The same dialog is shown when a task
+  whose assignees were changed is saved (owner, 2026-11-29: assignees too; `FormController.onWillSaveRecord`); the first
+  assignees of a task need no reason. `sh_can_handover` is computed on the saved task - a field that turns read-only
+  while it is edited is left out of the save (the bug of 181-183: only administrators could really change it).
+  `web_save` sets
   the new responsible apart from the rest of the save, as superuser after the check; the former responsible leaves the
-  shared chat if he has no other role. Every change (any path) is stored in `steelhouse.task.responsible.change`;
-  report „რეპორტინგი - პასუხისმგებლის ცვლილებები“ (list / pivot / graph, standard views); `rule_sh_responsible_change`.
+  shared chat if he has no other role and the new one gets a notice with the reason. Every change (any path) of the
+  responsible or of the assignees is stored in `steelhouse.task.responsible.change` (`kind`, with the reason);
+  report „რეპორტინგი - პასუხისმგებლის და შემსრულებლის ცვლილებები“ (list / pivot / graph, standard views); `rule_sh_responsible_change`.
 - Consequences: changes made before this version are not in the report; setting the first responsible is not counted.
