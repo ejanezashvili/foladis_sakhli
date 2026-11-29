@@ -170,7 +170,7 @@
                                 </div>
                                 <div>
                                     <div class="form-control form-control-sm" title="პასუხისმგებელი">
-                                        <ShUserPicker users="state.users" value="f.user_id" placeholder="'პასუხისმგებელი...'" onChange="(id) => f.user_id = id"/>
+                                        <ShUserPicker users="state.users" value="f.user_id" placeholder="'პასუხისმგებელი...'" onChange="(id) => this.onResponsible(id)"/>
                                     </div>
                                 </div>
                                 <!-- reviewers: same field as the responsible person, several can be chosen -->

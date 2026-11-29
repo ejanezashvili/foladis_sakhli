@@ -174,3 +174,21 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   responsible or of the assignees is stored in `steelhouse.task.responsible.change` (`kind`, with the reason);
   report „რეპორტინგი - პასუხისმგებლის და შემსრულებლის ცვლილებები“ (list / pivot / graph, standard views); `rule_sh_responsible_change`.
 - Consequences: changes made before this version are not in the report; setting the first responsible is not counted.
+
+### D-18: The department of a task follows its main responsible
+- Date: 2026-11-30 (owner: a main task may belong to one department and a step of its sequence to another; the step must
+  stand in the department that does it - chosen or filled automatically; when the responsible is changed the task moves
+  as well, steps and main tasks alike; the existing open steps are to be moved too)
+- Context: the step form already had the field „დეპარტამენტი“, pre-filled with the department of the main task; people
+  picked a person of another department and left it - 77 of 724 steps (74 open) stood in a department their responsible
+  does not belong to, so they were missing on the board of the department that does the work.
+- Standard checked: automated action on `project.task` (cannot fill a field of the OWL step form; for the move it would
+  need the same Python: nearest department with a board, heads of several departments), `hr` "department of the user"
+  (no link from a department to a board - that is `project.project.sh_department_id`, ours).
+- Decision: `models/task_department.py` - `sh_chain_users` returns every user's own board and the step form sets the
+  department when the responsible is chosen (still editable; a department chosen by hand is kept, context
+  `sh_dept_chosen`); a later change of `sh_responsible_id` moves the task to the board of the new responsible unless he
+  works in / below or heads the task's department. `sh_number` is not changed by a move. One-off:
+  `deploy/move_steps_to_responsible_department.py` for the open steps.
+- Consequences: a moved task keeps the number with the old department code; users without an employee card or whose
+  departments have no board up the tree do not move a task; a head of several departments counts by his employee card.

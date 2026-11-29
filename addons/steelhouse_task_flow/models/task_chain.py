@@ -400,7 +400,8 @@ class ProjectTask(models.Model):
             write_vals['project_id'] = project.id
         if user_id and user_id not in task.user_ids.ids:
             write_vals['user_ids'] = [(4, user_id)]
-        task.with_context(sh_flow_internal=True).write(write_vals)
+        # sh_dept_chosen: the department in the form is the choice (models/task_department.py)
+        task.with_context(sh_flow_internal=True, sh_dept_chosen=True).write(write_vals)
         return True
 
     def _sh_end_of_day(self, day):

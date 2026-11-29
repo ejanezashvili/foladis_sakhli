@@ -348,6 +348,17 @@ export class TaskChain extends Component {
         this.state.users = [...res.department, ...res.others];
         this.state.deptUserIds = res.department.map((u) => u.id);
     }
+    // the responsible is chosen: the department becomes his own one, unless he already belongs to
+    // the chosen department (it can still be changed by hand afterwards)
+    async onResponsible(id) {
+        const f = this.state.form;
+        f.user_id = id;
+        const picked = this.state.users.find((u) => u.id === id);
+        if (picked && picked.project_id && picked.project_id !== f.project_id && !this.state.deptUserIds.includes(id)) {
+            f.project_id = picked.project_id;
+            await this.loadUsers();
+        }
+    }
     async onDepartment(ev) {
         this.state.form.project_id = Number(ev.target.value) || false;
         await this.loadUsers();
