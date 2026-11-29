@@ -12,12 +12,36 @@ to another. A task must stand on the board of the department that does it.
 - "His department" is the department of his employee card; if it has no board, the nearest
   department above it that has one. No employee card / no board found - the task stays where it is.
 - The number of the task (`sh_number`) is never changed by a move.
+- A step that stands in another department than its main task (`sh_step_foreign`) is shown as a card
+  of its own on boards and lists - otherwise the people of its department, who do not see the main
+  task's board, could not find it (a filter by department found nothing). Steps of the same
+  department stay inside the card of their main task (models/task_card_lists.py).
 """
-from odoo import api, models
+from odoo import api, fields, models
 
 
 class ProjectTask(models.Model):
     _inherit = 'project.task'
+
+    # the main task of the sequence the task is a step of (the task itself when it is not a step);
+    # the same walk as _sh_chain_main, stored to be searchable
+    sh_main_task_id = fields.Many2one('project.task', string='მთავარი დავალება (თანმიმდევრობა)',
+                                      compute='_compute_sh_main_task_id', store=True, recursive=True, index=True)
+    sh_step_foreign = fields.Boolean('ნაბიჯი სხვა დეპარტამენტში', compute='_compute_sh_step_foreign',
+                                     store=True, index=True)
+
+    @api.depends('dependent_ids', 'dependent_ids.sh_main_task_id')
+    def _compute_sh_main_task_id(self):
+        for task in self:
+            nxt = task.dependent_ids.sorted('id')[:1]
+            task.sh_main_task_id = (nxt.sh_main_task_id or nxt) if nxt else task._origin
+
+    @api.depends('sh_is_step', 'project_id', 'sh_main_task_id.project_id')
+    def _compute_sh_step_foreign(self):
+        for task in self:
+            main = task.sh_main_task_id
+            task.sh_step_foreign = bool(task.sh_is_step and main and task.project_id
+                                        and main.project_id and main.project_id != task.project_id)
 
     @api.model
     def _sh_home_project(self, user):

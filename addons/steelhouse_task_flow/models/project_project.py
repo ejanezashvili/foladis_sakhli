@@ -114,4 +114,5 @@ class ProjectProject(models.Model):
         from odoo.tools.safe_eval import safe_eval
         if isinstance(domain, str):
             domain = safe_eval(domain, {'active_id': self.id, 'uid': self.env.uid})
-        return list(domain or []) + [('sh_is_step', '=', False)]
+        # + the steps whose main task is on another department's board (task_department.py)
+        return list(domain or []) + ['|', ('sh_is_step', '=', False), ('sh_step_foreign', '=', True)]

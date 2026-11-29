@@ -27,8 +27,9 @@
         <field name="res_model">project.task</field>
         <!-- sequence steps are seen only inside their main task's card - except the steps I am the main
              responsible of: those are my own cards here (I may not be their assignee, so they are not
-             in "ჩემი დავალებები") -->
-        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), '|', ('sh_is_step', '=', False), ('sh_responsible_id', '=', uid)]</field>
+             in "ჩემი დავალებები"), and the steps that stand in another department than their main task:
+             a search by department must find them (models/task_department.py) -->
+        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), '|', '|', ('sh_is_step', '=', False), ('sh_responsible_id', '=', uid), ('sh_step_foreign', '=', True)]</field>
         <field name="context">{'sh_all_tasks': True, 'sh_picker': True, 'default_group_by': 'sh_phase'}</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="search_view_id" ref="view_sh_all_tasks_search"/>
@@ -53,7 +54,7 @@
     </record>
     <!-- the old address (/odoo/all-tasks, saved links) shows the same tasks the same way -->
     <record id="project.action_view_all_task" model="ir.actions.act_window">
-        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), '|', ('sh_is_step', '=', False), ('sh_responsible_id', '=', uid)]</field>
+        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), '|', '|', ('sh_is_step', '=', False), ('sh_responsible_id', '=', uid), ('sh_step_foreign', '=', True)]</field>
         <field name="context">{'sh_all_tasks': True, 'sh_picker': True, 'default_group_by': 'sh_phase'}</field>
         <field name="search_view_id" ref="view_sh_all_tasks_search"/>
     </record>

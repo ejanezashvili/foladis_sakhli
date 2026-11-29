@@ -83,7 +83,8 @@ class ProjectTask(models.Model):
     def _sh_hide_steps(self, domain):
         """Sequence steps are seen only inside their main task's card: every board, list and
         grouped view of tasks drops them - wherever it is opened from (an employee still sees the
-        steps he performs). Kept when the domain
+        steps he performs, and a step that stands in another department than its main task is
+        always shown). Kept when the domain
         asks for specific tasks (ids, e.g. "open these tasks" lists) or for steps explicitly,
         or with the context key sh_show_steps."""
         if self.env.context.get('sh_show_steps'):
@@ -91,7 +92,8 @@ class ProjectTask(models.Model):
         text = str(domain or '')
         if "'sh_is_step'" in text or "'id'" in text or "'parent_id'" in text:
             return domain
-        hide = Domain('sh_is_step', '=', False)
+        # a step of another department than its main task is a card of its own (task_department.py)
+        hide = Domain('sh_is_step', '=', False) | Domain('sh_step_foreign', '=', True)
         # employees see their own steps as cards (with the step badge); project administrators don't
         if not self.env.user.has_group('project.group_project_manager'):
             hide = hide | Domain('user_ids', 'in', [self.env.uid])
