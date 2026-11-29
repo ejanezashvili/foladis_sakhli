@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-27, commit: 72334a1 -->
+<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
 # ფოლადის სახლი - task management on Odoo 19
 
 ## Stack

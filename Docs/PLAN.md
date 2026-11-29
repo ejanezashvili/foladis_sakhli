@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-27, commit: 72334a1 -->
+<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -14,6 +14,11 @@ One step per requirement whose reason for custom code was not recorded. Check th
 - [ ] Overdue notifications, weekly digest, monthly mandatory days: standard automated actions / digests checked? (now: `models/task_overdue.py`, `task_notify.py`, `steelhouse_hr/models/mandatory_day_monthly.py`)
 
 ## Milestone 1 — Open items (risky / unknown first)
+- [ ] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`: a step of another department is a card of its own) and check on the live server: a head filtering by his department finds the step; boards are not flooded - `models/task_department.py`, `models/task_card_lists.py`, `models/project_project.py`, `views/all_tasks_views.xml`.
+- [ ] Questionnaire tasks of accounting (34), logistics (10), finance department (28), customs (8, only 1 complete): waits for the departments' answers (`Docs/კითხვები დეპარტამენტებს.docx`); then a script like `deploy/setup_finance_analytics_tasks.py`, dry run first. „კვირაში რამდენჯერმე“ = twice a week (owner, 2026-11-30).
+- [ ] 11 files on the server in `steelhouse_task_flow` that are not in git (`conf_role` / confidential, not loaded by the manifest): find the owner, then add to git or remove.
+- [x] Change of the main responsible / assignees with a reason + report (D-17), 19.0.1.181.0 - 184.0 - checked in the browser as demo users (2026-11-29).
+- [x] The department of a task follows its main responsible (D-18), 19.0.1.185.0; 74 open steps moved - checked in the browser (2026-11-30).
 - [ ] HTTPS on the server (now plain HTTP) - nginx config and steps ready in `deploy/https/` (2026-11-25); waits for a domain from the company.
 - [ ] SMTP for outgoing mail; then requirement 4.7 (e-mail notifications) - `Docs/გეგმა.md`.
 - [ ] Decide on `addons/steelhouse_project` (not installed): remove from the repo or mark as archived - `addons/steelhouse_project/`, `README.md`.
@@ -67,6 +72,7 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-11-27: „კადრები“ templates 19.0.1.22.0-27.0 (D-14); time off saved again + approver sees it (`steelhouse_hr` 65-68, D-15, D-16); მარიამ ჩილინგარაშვილი both approval levels (data); next: owner test of the HR processes;
+Last session 2026-11-30: `steelhouse_task_flow` 181-185 on the server and in git (all-tasks page, D-17, D-18, apps hidden); 186 in git only - not deployed. Next: deploy 186 and check; questionnaire import after the answers.
+Session before, 2026-11-27: „კადრები“ templates 19.0.1.22.0-27.0 (D-14); time off saved again + approver sees it (`steelhouse_hr` 65-68, D-15, D-16); მარიამ ჩილინგარაშვილი both approval levels (data); next: owner test of the HR processes;
 watch out: 6 commits after d611d56 on branch `sync-hr`, not pushed; who approves ზეზვა's / მარიამ's own time off - company meeting.
 Earlier stages: done, see `Docs/გეგმა.md`.

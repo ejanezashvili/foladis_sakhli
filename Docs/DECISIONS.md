@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-27, commit: 72334a1 -->
+<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -189,6 +189,8 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   department when the responsible is chosen (still editable; a department chosen by hand is kept, context
   `sh_dept_chosen`); a later change of `sh_responsible_id` moves the task to the board of the new responsible unless he
   works in / below or heads the task's department. `sh_number` is not changed by a move. One-off:
-  `deploy/move_steps_to_responsible_department.py` for the open steps.
+  `deploy/move_steps_to_responsible_department.py` for the open steps. 19.0.1.186.0 (owner, 2026-11-30: a filter by
+  department must find such a step): stored `sh_main_task_id` / `sh_step_foreign`; a step that stands in another
+  department than its main task is shown as a card of its own on boards, lists and „ყველა დავალება“.
 - Consequences: a moved task keeps the number with the old department code; users without an employee card or whose
   departments have no board up the tree do not move a task; a head of several departments counts by his employee card.

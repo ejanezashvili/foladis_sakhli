@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-27, commit: 72334a1 -->
+<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -357,6 +357,38 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `hold_date` | Date |  |  |  |
 
 
+**`steelhouse.task.responsible.change`** - NEW - `models/task_handover.py` (log of changes of the main responsible / assignees, D-17)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `task_id` | Many2one | yes |  | -> `project.task`, cascade |
+| `project_id` | Many2one |  | related `task_id.project_id`, stored | department |
+| `date` | Datetime | yes |  | default now |
+| `user_id` | Many2one |  |  | -> `res.users`, who made the change |
+| `old_user_id` | Many2one |  |  | -> `res.users` (assignee taken off) |
+| `new_user_id` | Many2one |  |  | -> `res.users` (assignee put on) |
+| `reason` | Text |  |  | from the dialog; empty when changed by code |
+| `kind` | Selection | yes |  | `responsible` / `assignee` |
+
+
+**`project.task`** - MODIFIED - `models/task_handover.py`
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_can_handover` | Boolean |  | compute `_compute_sh_can_handover` | asked of the saved task (`_origin`) - must not change while the field is edited |
+| `sh_handover_reason` | Char |  |  | not stored; carries the reason from the dialog to `web_save` |
+
+
+**`project.task`** - MODIFIED - `models/task_department.py` (D-18)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_main_task_id` | Many2one |  | compute `_compute_sh_main_task_id`, stored, recursive | -> `project.task`, the main task of the sequence (the task itself when it is not a step) |
+| `sh_step_foreign` | Boolean |  | compute `_compute_sh_step_foreign`, stored | a step on another department board than its main task |
+
+
+- `project.task` - MODIFIED - `models/task_chat_progress.py`: no fields (OdooBot progress message in the shared chat)
+
 ### Module `steelhouse_hr`
 
 
@@ -641,7 +673,7 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | # | Rule | Trigger | Condition | Action | AC | Standard coverage |
 |---|---|---|---|---|---|---|
 | B-1 | Stage kind drives the state | `project.task.write(stage_id)` | stage has `sh_kind` | state follows the stage and back (`models/project_task.py`) | AC-2, AC-3 | custom: standard stages carry no meaning (D-2) |
-| B-2 | Accept | button `action_sh_accept` | user in `user_ids`, kind `new`, not waiting | stage -> `accepted` | AC-2 | custom (D-2) |
+| B-2 | Accept | button `action_sh_accept` | user in `user_ids`, kind `new`, not waiting | stage -> `in_progress` (19.0.1.180.0: accepting starts the work; `accepted` stages archived) | AC-2 | custom (D-2) |
 | B-3 | Mark done | button `action_sh_mark_done` | user in `user_ids`, kind `accepted` / `in_progress` / `returned` | stage -> `review`; evidence required when the task asks for it | AC-3 | custom (D-2) |
 | B-4 | Review | `action_sh_review_ok`, `sh_approval_approve`, `sh_approval_reject(reason)` | user in `reviewer_ids` or project administrator | `done` (with the final wizard) or `returned` with a reason | AC-3, AC-4, AC-5 | custom (D-2) |
 | B-5 | Reasons | stage change to `on_hold` / `returned` / `cancelled` | - | wizard `steelhouse.task.flow.wizard`, reason required | AC-4 | custom (D-2) |
@@ -671,6 +703,12 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | B-29 | A template is created / renamed / archived | `steelhouse.hr.kind.create` / `write` | HR officer | new one: code `k<id>`, window action + menu item under „ახალი მოთხოვნა“; name / order / active follow to the menu item | - | custom (D-14) |
 | B-30 | A template is deleted | `steelhouse.hr.kind.unlink` | not built-in, no request with it | its fields, rules, menu item and action are deleted; otherwise archive | - | custom (D-14) |
 | B-31 | Who may open a time off request | `rule_hr_leave_approver`, `rule_hr_leave_allocation_approver_read` | - | a first approver (`sh_stage1_user_ids`) or a responsible of the type reads / approves it; first approvers read the employee's allocations | AC-16 | custom (D-16) |
+| B-32 | Progress in the shared chat | `project.task.write` (a step / sub-task becomes done) | not a template, the part belongs to a main task / parent | OdooBot posts "n/m done", what is left and who does it, into the chat of the whole task (`models/task_chat_progress.py`) | - | custom: built on the module's own shared chat |
+| B-33 | Change of the main responsible | field `sh_responsible_id` on the form (widget `sh_responsible`) -> `project.task.web_save` | saved task with a responsible; user is the responsible, an assignee, a reviewer or an administrator; reason given | the new responsible is written as superuser apart from the rest of the save; a row in `steelhouse.task.responsible.change`; the former one leaves the shared chat; notice with the reason to the new one | - | custom (D-17) |
+| B-34 | Change of the assignees | `project.task.web_save` with `user_ids` (dialog from `FormController.onWillSaveRecord`) | saved task that already has assignees; reason given | saved; one `assignee` row per person taken off / put on | - | custom (D-17) |
+| B-35 | No reason - no change | `project.task.web_save` | B-33 / B-34 without `sh_handover_reason` | `UserError` | - | custom (D-17) |
+| B-36 | The department follows the responsible | `project.task.write(sh_responsible_id)` | a change (not the first responsible), no `project_id` in the same write, no context `sh_dept_chosen`; the new one does not work in / below and does not head the task's department | `project_id` -> the board of his department (nearest above with a board); `sh_number` kept (`models/task_department.py`) | - | custom (D-18) |
+| B-37 | A step of another department is a card of its own | `web_search_read` / `web_read_group`, department board, "ყველა დავალება" | `sh_step_foreign` | the step is not hidden inside its main task's card - a filter by department finds it | - | custom (D-18) |
 
 ## Standard-first check
 
@@ -689,6 +727,8 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | HR creates request templates himself | task templates (`is_template`), Studio (not allowed) | no | `steelhouse.hr.kind` as the template, menu items made by the module (D-14) |
 | The one who approves a time off request can open it | `hr_holidays` rules (officer / the card's approver `leave_manager_id`) | partial | stored first approvers + record rules (D-16) |
 | Time off saved while OCA `auditlog` logs it | - (conflict between `auditlog` and the approval activity) | no | flush at the end of `create` (D-15) |
+| The one a task was given to passes it on, with a reason, counted in a report | field tracking, automated action, OCA `auditlog` | no | `steelhouse.task.responsible.change` + `web_save` (D-17) |
+| A step stands on the board of the department that does it | automated action, `hr` department of the user | no | `models/task_department.py` (D-18) |
 
 ## Views / UI
 
@@ -727,6 +767,11 @@ Menus: `menu_sh_task_dashboard`, `menu_sh_approvals_root`, `menu_sh_recurring_ta
 | `views/task_visibility_views.xml` | `view_sh_task_visibility_list` | `res.users` | list |  |  |
 | `views/task_visibility_views.xml` | `view_sh_task_visibility_search` | `res.users` | search |  |  |
 | `wizard/task_flow_wizard_views.xml` | `view_task_flow_wizard_form` | `steelhouse.task.flow.wizard` | form |  |  |
+| `views/task_handover_views.xml` | `view_sh_responsible_change_list` | `steelhouse.task.responsible.change` | list |  | create / edit / delete off |
+| `views/task_handover_views.xml` | `view_sh_responsible_change_search` | `steelhouse.task.responsible.change` | search |  | filters by kind; group by task, from, to, who, department, month |
+| `views/task_handover_views.xml` | `view_sh_responsible_change_pivot`, `view_sh_responsible_change_graph` | `steelhouse.task.responsible.change` | pivot, graph |  | action `action_sh_responsible_change`, menu `menu_sh_responsible_change` (Reporting) |
+| `views/all_tasks_views.xml` | `action_sh_all_tasks` | `project.task` | action |  | also opened by the menu "ყველა დავალება" and `project.action_view_all_task`; steps shown: mine as responsible, or `sh_step_foreign` |
+| `static/src/task_handover/` | widget `sh_responsible`, `ShHandoverDialog` | `project.task` | field widget + dialog |  | reason dialog; patch of `FormController.onWillSaveRecord` for `user_ids` |
 
 ### Module `steelhouse_hr`
 
@@ -820,6 +865,8 @@ Groups: no new groups. Used: `base.group_user`, `base.group_system`, `project.gr
 | task_flow | `steelhouse.task.final.wizard` | `base.group_user` | 1 | 1 | 1 | 1 |
 | task_flow | `steelhouse.task.section` | `base.group_user` | 1 | 1 | 1 | 1 |
 | task_flow | `sh.task.flow.event` | `base.group_system` | 1 | 1 | 1 | 1 |
+| task_flow | `steelhouse.task.responsible.change` | `base.group_user` | 1 | 0 | 0 | 0 |
+| task_flow | `steelhouse.task.responsible.change` | `base.group_system` | 1 | 1 | 1 | 1 |
 | task_flow | `steelhouse.project.hold.wizard` | `project.group_project_user` | 1 | 1 | 1 | 1 |
 | hr | `steelhouse.leave.delegation` | `base.group_user` | 1 | 1 | 1 | 1 |
 | hr | `steelhouse.leave.balance` | `base.group_user` | 1 | 0 | 0 | 0 |
@@ -839,6 +886,7 @@ Record rules
 | `rule_sh_task_department` | `project.task` | global | read | all for project administrators / `sh_see_all_tasks`; else template, no project, created by me, `sh_job_viewer_ids`, `sh_party_user_ids in user.sh_see_user_all_ids`, department in `user.sh_see_department_all_ids` |
 | `rule_sh_task_department_write` | `project.task` | global | write, unlink | all for project administrators; else template, no project, main responsible, performer, reviewer, creator, head of the task's department |
 | `rule_sh_project_department` | `project.project` | global | read, write, unlink | all for project administrators / `sh_see_all_tasks`; else template, manager, member or head of the department, a job of mine in it, departments given to me |
+| `rule_sh_responsible_change` | `steelhouse.task.responsible.change` | global | - | all for project administrators / `sh_see_all_tasks`; else rows I made or that name me, departments given to me or headed by me |
 | `rule_leave_balance_own` | `steelhouse.leave.balance` | `base.group_user` | - | `user_id = user` |
 | `rule_leave_balance_officer` | `steelhouse.leave.balance` | `hr_holidays.group_hr_holidays_user` | - | all |
 | `rule_hr_leave_co_head` | `hr.leave` | `base.group_user` | - | `employee_id.sh_head_user_ids` contains me, validation by manager |
@@ -876,13 +924,16 @@ Server cron (outside Odoo): `/etc/cron.d/steelhouse-backup` - backup 02:00 daily
 | task_flow | 19.0.1.144.0 | `post-migrate.py` | see the script |
 | task_flow | 19.0.1.176.0 | `post-migrate.py` | extra viewers of the old confidential tasks carried over to `sh_extra_viewer_ids` |
 | task_flow | 19.0.1.177.0 | - | new column `sh_start_request_date`, empty on existing tasks |
+| task_flow | 19.0.1.180.0 | `post-migrate.py` | tasks in a „მიღებული“ stage moved to „მიმდინარე“, the emptied stages archived; `sh_work_start` filled from the first acceptance |
+| task_flow | 19.0.1.181.0 - 183.0 | - | new table `steelhouse_task_responsible_change` (+ `reason`, `kind`); earlier changes are not in it |
+| task_flow | 19.0.1.186.0 | - | `sh_main_task_id`, `sh_step_foreign` computed for every task on upgrade |
 | hr | 19.0.1.38.0, 46.0, 54.0 | `post-migrate.py` | see the scripts |
 | hr | 19.0.1.66.0 | `post-migrate.py` | `_sh_store_approvers()` on every existing time off request |
 | hr_tasks | 19.0.1.10.0, 11.0, 15.0 | `post-migrate.py` | `_sh_defaults()` (kinds, field records, default required lists and sub-task rules); `sh_hr_kind_id` recomputed |
 | hr_tasks | 19.0.1.14.0 | `pre-migrate.py` | lawyer / accountant sub-task rules converted to chosen people |
 | hr_tasks | 19.0.1.22.0 | `pre-migrate.py`, `post-migrate.py` | `kind_id` filled on fields and sub-task rules by SQL; required fields copied from the old `sh_hrt_cfg_reqf_<kind>_rel` tables (kept, unused) to the template; built-in templates get order 1-3, settings and their XML menu items |
 
-One-off data scripts: `deploy/setup_*.py` (Odoo shell). The client's visibility list: `deploy/setup_task_visibility.py`.
+One-off data scripts: `deploy/setup_*.py` (Odoo shell); `deploy/setup_finance_analytics_tasks.py` (48 questionnaire tasks, saved 2026-11-28); `deploy/move_steps_to_responsible_department.py` (74 open steps moved 2026-11-30, undo list on the server in `/var/backups/odoo/`); `deploy/hide_unused_menus.py` (+ the apps To-do, Contacts, Apps). The client's visibility list: `deploy/setup_task_visibility.py`.
 
 ## Tests
 
@@ -920,3 +971,8 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 2. Migration scripts before 176 are listed without a description - read the script before relying on it.
 3. `sh.task.flow.event` and `steelhouse.task.section` do not follow the same model prefix.
 4. `steelhouse_hr_tasks` has no acceptance criterion in `Docs/PRD.md` (see PRD open questions).
+5. B-32 - B-37 (chat progress, change of the responsible / assignees with a reason, department follows the responsible) have no acceptance criterion in `Docs/PRD.md`.
+6. 19.0.1.186.0 (`sh_step_foreign`) is written and pushed but not deployed / checked on the live server yet.
+
+## Drift log
+- 2026-11-30: B-2 said accepting moves a task to `accepted`; since 19.0.1.180.0 the code moves it to `in_progress` - corrected.
