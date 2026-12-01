@@ -271,7 +271,7 @@
                     <field name="sh_my_step_state" invisible="1"/>
                     <field name="sh_my_step_text" invisible="1"/>
                     <div t-if="record.sh_my_step_state.raw_value" t-att-class="'o_sh_my_step o_sh_my_step_' + record.sh_my_step_state.raw_value">
-                        <i t-att-class="'fa me-1 ' + (record.sh_my_step_state.raw_value === 'turn' ? 'fa-hand-o-right' : 'fa-hourglass-half')"/>
+                        <i t-att-class="'fa me-1 ' + ({returned: 'fa-undo', turn: 'fa-hand-o-right'}[record.sh_my_step_state.raw_value] || 'fa-hourglass-half')"/>
                         <b><t t-esc="record.sh_my_step_state.value"/>:</b>
                         <span class="ms-1" t-esc="record.sh_my_step_text.raw_value"/>
                     </div>
