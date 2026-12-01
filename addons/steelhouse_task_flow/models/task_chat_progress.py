@@ -1,12 +1,14 @@
 """Progress in the shared chat ("საერთო ჩატი"): when a part of a task - a sequence step or a
 sub-task - is finished (confirmed, state "done"), OdooBot writes into the chat of the whole task
-how many parts are done ("3/5 შესრულებულია"), what is left and who does it. One message per
-task and save; nothing for templates, cancelled parts are not counted."""
+how many parts are done ("შესრულებულია 3/5 (60%)"), what was finished, which parts can be worked on
+now and how many are left - a short, plain message (no icons, no full list). One message per task
+and save; nothing for templates, cancelled parts are not counted."""
 from markupsafe import Markup
 
 from odoo import _, fields, models
 
-BAR_CELLS = 10
+# how many of the parts that can be worked on now are named in the message
+NEXT_SHOWN = 3
 
 
 class ProjectTask(models.Model):
@@ -32,14 +34,17 @@ class ProjectTask(models.Model):
             lambda t: (t.sh_is_step and 0 or 1, t.sequence, t.id))
 
     def _sh_progress_line(self, part):
+        """„name“ (who, ვადა dd.mm.yyyy)"""
         who = ', '.join(part.user_ids.mapped('name')) or _("შემსრულებელი არ არის")
-        line = Markup("• <b>%s</b> — %s") % (part.name, who)
+        line = Markup("„%s“ (%s") % (part.name, who)
         if part.date_deadline:
             day = fields.Datetime.context_timestamp(self.with_context(tz='Asia/Tbilisi'), part.date_deadline)
-            line += Markup(" · ⏰ %s") % day.strftime('%d.%m.%Y')
-        return line
+            line += Markup(", %s %s") % (_("ვადა"), day.strftime('%d.%m.%Y'))
+        return line + Markup(")")
 
     def _sh_progress_body(self, just_done):
+        """Short and plain: the count, what was finished, what can be worked on now (a few
+        names, not the whole list) and how many parts are left."""
         self.ensure_one()
         parts = self._sh_progress_parts()
         total = len(parts)
@@ -47,21 +52,23 @@ class ProjectTask(models.Model):
         done = total - len(left)
         if not total:
             return False
-        cells = round(BAR_CELLS * done / total)
-        bar = '🟩' * cells + '⬜' * (BAR_CELLS - cells)
         closed = Markup(', ').join(Markup("„%s“") % t.name for t in just_done)
-        lines = [Markup("✅ %s %s") % (_("დასრულდა:"), closed)]
+        lines = [
+            Markup("<b>%s</b>") % _("შესრულებულია %(done)s/%(total)s (%(pct)s%%)",
+                                    done=done, total=total, pct=round(100 * done / total)),
+            Markup("%s %s") % (_("დასრულდა:"), closed),
+        ]
         if left:
-            lines.insert(0, Markup("📊 <b>%s</b>") % _("%(done)s/%(total)s შესრულებულია", done=done, total=total))
-            lines.insert(1, Markup("%s %s%%") % (bar, round(100 * done / total)))
-            lines.append(Markup("⏳ <b>%s</b>") % _("დარჩენილია %s:", len(left)))
-            lines += [self._sh_progress_line(part) for part in left]
-            lines.append(Markup("🙏 %s") % _("გთხოვთ, დარჩენილი დავალებები დროულად შეასრულოთ."))
+            ready = left.filtered(lambda t: not t._sh_open_previous())
+            shown = ready[:NEXT_SHOWN]
+            if shown:
+                text = Markup("; ").join(self._sh_progress_line(part) for part in shown)
+                if len(ready) > len(shown):
+                    text += Markup(" %s") % _("და კიდევ %s", len(ready) - len(shown))
+                lines.append(Markup("%s %s") % (_("მიმდინარე:"), text))
+            lines.append(_("დარჩენილია: %s", len(left)))
         else:
-            lines.insert(0, Markup("🎉 <b>%s</b>") % _(
-                "%(done)s/%(total)s — ყველა დავალება შესრულებულია!", done=done, total=total))
-            lines.insert(1, Markup("%s 100%%") % bar)
-            lines.append(Markup("👏 %s") % _("გმადლობთ! მთავარი დავალება მზად არის საბოლოო შემოწმებისთვის."))
+            lines.append(_("მთავარი დავალება მზად არის საბოლოო შემოწმებისთვის."))
         return Markup("<br/>").join(lines)
 
     def _sh_post_progress(self, just_done):
