@@ -16,7 +16,7 @@
             </xpath>
             <xpath expr="//div[hasclass('o_sh_card_top')]" position="after">
                 <t t-if="record.sh_step_main_label.raw_value">
-                    <div class="o_sh_step_stage"><span>სტადია: <t t-esc="record.stage_id.value"/></span></div>
+                    <div class="o_sh_step_stage"><span>ეტაპი: <t t-esc="record.stage_id.value"/></span></div>
                     <widget name="sh_card_lists"/>
                 </t>
             </xpath>

@@ -1,4 +1,4 @@
-import { Component, onWillStart, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onWillStart, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -54,6 +54,24 @@ export class TaskChain extends Component {
         });
         this.scrollRef = useRef("scroll");
         onWillStart(() => this.load());
+        onMounted(() => this.scrollToMine());
+    }
+
+    // the user's own steps: the tab opens scrolled to the first one that is not finished
+    get mineNodes() {
+        return this.state.nodes.filter((n) => n.mine);
+    }
+    stepMine(level) {
+        return this.state.nodes.some((n) => n.mine && n.level === level);
+    }
+    scrollToMine() {
+        const el = this.scrollRef.el;
+        const mine = this.mineNodes;
+        if (!el || !mine.length) {
+            return;
+        }
+        const node = mine.find((n) => n.status !== "done" && n.status !== "cancelled") || mine[0];
+        el.scrollLeft = Math.max(0, this.colX(node.level) + W / 2 - el.clientWidth / 2);
     }
 
     get taskId() {
@@ -239,7 +257,9 @@ export class TaskChain extends Component {
         if (node.current) {
             return;
         }
-        if (this.state.readonly) {
+        // the user's own step always opens as the task itself (to accept it, to finish it, to ask
+        // for the start) - also for a person who may edit the sequence; ✎ still edits it
+        if (this.state.readonly || node.mine) {
             return this.openTask(node);
         }
         return this.openEdit(node);

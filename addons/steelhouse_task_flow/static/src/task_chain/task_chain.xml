@@ -48,7 +48,7 @@
 
                         <!-- step numbers -->
                         <div t-foreach="steps" t-as="step" t-key="step.level"
-                             t-att-class="'o_sh_step_num o_sh_step_' + stepState(step.level)"
+                             t-att-class="'o_sh_step_num o_sh_step_' + stepState(step.level) + (stepMine(step.level) ? ' o_sh_step_mine' : '')"
                              t-att-style="'left:' + (step.x - 60) + 'px;'">
                             <span class="o_sh_step_circle">
                                 <i t-if="stepState(step.level) === 'done'" class="fa fa-check" title="შესრულდა"/>
@@ -71,9 +71,13 @@
                         <!-- drag & drop: where the task will land -->
                         <div t-if="state.drop" t-att-class="'o_sh_chain_drop o_sh_drop_' + state.drop.mode" t-att-style="dropStyle"/>
 
+                        <!-- the user's own steps: a small tag above the card -->
+                        <div t-foreach="mineNodes" t-as="node" t-key="'m' + node.id" class="o_sh_chain_mine_tag"
+                             t-att-style="cardStyle(node)">შენი დავალება</div>
+
                         <!-- tasks -->
                         <div t-foreach="state.nodes" t-as="node" t-key="node.id"
-                             t-att-class="'o_sh_chain_card o_sh_status_' + node.status + (node.current ? ' o_sh_current' : '') + (!node.current and (node.can_open or !state.readonly) ? ' o_sh_clickable' : '') + (state.drag and state.drag.id === node.id ? ' o_sh_drag_src' : '')"
+                             t-att-class="'o_sh_chain_card o_sh_status_' + node.status + (node.current ? ' o_sh_current' : '') + (node.mine ? ' o_sh_mine' : '') + (!node.current and (node.can_open or !state.readonly) ? ' o_sh_clickable' : '') + (state.drag and state.drag.id === node.id ? ' o_sh_drag_src' : '')"
                              t-att-style="cardStyle(node)" t-on-click="() => this.onCardClick(node)"
                              t-att-draggable="canDrag ? 'true' : 'false'"
                              t-on-dragstart="(ev) => this.onDragStart(ev, node)" t-on-dragend="onDragEnd"

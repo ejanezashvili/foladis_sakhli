@@ -207,3 +207,20 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   of the editor; the command stays in the "/" menu. 19.0.1.187.0.
 - Consequences: a card with a long open list grows tall (the list is closed by default); the rule hides the
   shortcut in every backend text field, and depends on the icon class of the standard button.
+
+### D-20: „მთავარი დავალებები“ (was „პროექტები“) shows main tasks only; the user's own step stands out in the sequence
+- Date: 2026-12-01. Status: accepted (owner, in chat). Changes D-17 and D-18 for this one page.
+- Context: on the page of all tasks („პროექტები“) a person with a step in a sequence saw the step as a card of its
+  own next to the main task - two steps under one main task gave two more cards. The owner: a step has its own
+  stages, on this page only the main tasks are wanted, and the page is to be called „მთავარი დავალებები“. In the
+  „თანმიმდევრობა“ tab a person had to scroll sideways and read every card to find the step that is his.
+- Standard checked: the page is our own action (`action_sh_all_tasks`) with our domain; the sequence is our own
+  widget (`static/src/task_chain`). No standard setting applies.
+- Decision: the action and its button are renamed; its domain is `sh_is_step = False` (the steps the user is main
+  responsible of and the steps of another department are no longer cards here; department boards and
+  „ჩემი დავალებები“ are unchanged). `sh_chain_data` marks the steps the user performs or is responsible of
+  (`mine`); the widget draws them bold in dark lilac with a tag „შენი დავალება“ and opens scrolled to the first
+  unfinished one. The step card says „ეტაპი“ instead of „სტადია“. 19.0.1.189.0.
+- Consequences: on „მთავარი დავალებები“ a filter by department no longer finds a step that stands in another
+  department than its main task (it is still a card on that department's own board); the filter „მხოლოდ მთავარი
+  დავალებები“ of this page is removed as redundant.

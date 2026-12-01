@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- "პროექტები" (button on the departments page): all department tasks on one page, by stage.
+    <!-- "მთავარი დავალებები" (button on the departments page; was "პროექტები"): the main tasks of all
+         departments on one page, by stage - no sequence steps here (D-20).
          No default filter; search by text (task / number / project), employee, department, customer.
          Access rules still apply: employees see only their own tasks. -->
     <record id="view_sh_all_tasks_search" model="ir.ui.view">
@@ -16,20 +17,17 @@
                 <field name="sh_department_id" string="დეპარტამენტი" operator="child_of"/>
                 <field name="partner_id" string="კლიენტი"/>
                 <filter name="sh_overdue" string="ვადაგადაცილებული" domain="[('sh_is_overdue', '=', True)]"/>
-                <filter name="sh_main_only" string="მხოლოდ მთავარი დავალებები" domain="[('sh_is_step', '=', False)]"/>
             </search>
         </field>
     </record>
 
     <record id="action_sh_all_tasks" model="ir.actions.act_window">
-        <field name="name">პროექტები</field>
+        <field name="name">მთავარი დავალებები</field>
         <field name="path">sh-all-tasks</field>
         <field name="res_model">project.task</field>
-        <!-- sequence steps are seen only inside their main task's card - except the steps I am the main
-             responsible of: those are my own cards here (I may not be their assignee, so they are not
-             in "ჩემი დავალებები"), and the steps that stand in another department than their main task:
-             a search by department must find them (models/task_department.py) -->
-        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), '|', '|', ('sh_is_step', '=', False), ('sh_responsible_id', '=', uid), ('sh_step_foreign', '=', True)]</field>
+        <!-- main tasks only: a sequence step has its own stages and is never a card here - it is seen
+             inside the card of its main task (the list) and in "ჩემი დავალებები" of its people (D-20) -->
+        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), ('sh_is_step', '=', False)]</field>
         <field name="context">{'sh_all_tasks': True, 'sh_picker': True, 'default_group_by': 'sh_phase'}</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="search_view_id" ref="view_sh_all_tasks_search"/>
@@ -47,14 +45,14 @@
         <field name="act_window_id" ref="action_sh_all_tasks"/>
     </record>
 
-    <!-- "დავალებები - ყველა დავალება" opens the very same page as the button "პროექტები":
+    <!-- "დავალებები - ყველა დავალება" opens the very same page as the button "მთავარი დავალებები":
          same board by stage, same search, no default filter. -->
     <record id="project.menu_project_management_all_tasks" model="ir.ui.menu">
         <field name="action" ref="action_sh_all_tasks"/>
     </record>
     <!-- the old address (/odoo/all-tasks, saved links) shows the same tasks the same way -->
     <record id="project.action_view_all_task" model="ir.actions.act_window">
-        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), '|', '|', ('sh_is_step', '=', False), ('sh_responsible_id', '=', uid), ('sh_step_foreign', '=', True)]</field>
+        <field name="domain">[('project_id', '!=', False), ('is_template', '=', False), ('sh_is_step', '=', False)]</field>
         <field name="context">{'sh_all_tasks': True, 'sh_picker': True, 'default_group_by': 'sh_phase'}</field>
         <field name="search_view_id" ref="view_sh_all_tasks_search"/>
     </record>

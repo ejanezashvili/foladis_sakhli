@@ -143,6 +143,7 @@ class ProjectTask(models.Model):
         tasks = self._sh_chain_tasks()
         level = self._sh_layers(tasks)
         readable = set(self.env['project.task'].search([('id', 'in', tasks.ids)]).ids)
+        uid = self.env.uid
         nodes = []
         for t in tasks:
             deadline = t.date_deadline and fields.Datetime.context_timestamp(self, t.date_deadline)
@@ -162,6 +163,9 @@ class ProjectTask(models.Model):
                 'current': t.id == self.id,
                 'can_open': t.id in readable,
                 'progress': t.sh_progress,
+                # a step the user performs or is the main responsible of: drawn bold in dark lilac,
+                # and the tab opens scrolled to it (the main task itself is never "mine" here)
+                'mine': bool(t.sudo().dependent_ids) and uid in (t.user_ids | t.sh_responsible_id).ids,
             })
         nodes.sort(key=lambda n: (n['level'], not n['current'], n['id']))
         ids = set(tasks.ids)

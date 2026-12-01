@@ -26,7 +26,7 @@
         <field name="context">{'default_sh_is_department': True}</field>
     </record>
 
-    <!-- departments page: kanban / list with the "პროექტები" button -->
+    <!-- departments page: kanban / list with the "მთავარი დავალებები" button -->
     <record id="view_sh_department_project_kanban" model="ir.ui.view">
         <field name="name">project.project.kanban.sh.department</field>
         <field name="model">project.project</field>
@@ -40,7 +40,7 @@
             <xpath expr="//kanban/*[1]" position="before">
                 <header>
                     <button name="%(steelhouse_task_flow.action_sh_all_tasks)d" type="action"
-                            string="პროექტები" class="btn-secondary" display="always"/>
+                            string="მთავარი დავალებები" class="btn-secondary" display="always"/>
                 </header>
             </xpath>
             <!-- no activities (clock) on the department cards -->
@@ -91,7 +91,7 @@
             <xpath expr="//list/*[1]" position="before">
                 <header>
                     <button name="%(steelhouse_task_flow.action_sh_all_tasks)d" type="action"
-                            string="პროექტები" class="btn-secondary" display="always"/>
+                            string="მთავარი დავალებები" class="btn-secondary" display="always"/>
                 </header>
             </xpath>
         </field>
