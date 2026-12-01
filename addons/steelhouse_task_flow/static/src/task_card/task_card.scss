@@ -233,3 +233,14 @@
 
 // a waiting step: "🙋 დაწყების მოთხოვნა" (views/task_start_request_views.xml)
 .o_sh_start_request_card { margin: 4px 0; }
+
+// main task's card: the viewer's own step - seen without opening the list
+.o_sh_my_step {
+    margin: 6px 0 4px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    &.o_sh_my_step_turn { background: #e3f3ea; color: #1b7a4b; border: 1px solid #b7dfc7; }
+    &.o_sh_my_step_wait { background: #efedf7; color: #5b5093; border: 1px solid #dcd7ee; }
+}

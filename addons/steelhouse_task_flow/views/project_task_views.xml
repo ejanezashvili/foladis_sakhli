@@ -267,6 +267,14 @@
                         </div>
                         <div class="o_sh_step_line" t-esc="record.sh_step_info.raw_value"/>
                     </div>
+                    <!-- main task: the viewer's own step, seen without opening the list -->
+                    <field name="sh_my_step_state" invisible="1"/>
+                    <field name="sh_my_step_text" invisible="1"/>
+                    <div t-if="record.sh_my_step_state.raw_value" t-att-class="'o_sh_my_step o_sh_my_step_' + record.sh_my_step_state.raw_value">
+                        <i t-att-class="'fa me-1 ' + (record.sh_my_step_state.raw_value === 'turn' ? 'fa-hand-o-right' : 'fa-hourglass-half')"/>
+                        <b><t t-esc="record.sh_my_step_state.value"/>:</b>
+                        <span class="ms-1" t-esc="record.sh_my_step_text.raw_value"/>
+                    </div>
                     <!-- sub-tasks / sequence: buttons, the list opens inside the card (static/src/card_lists) -->
                     <widget name="sh_card_lists"/>
                     <footer t-if="!selection_mode" class="o_sh_card_foot">

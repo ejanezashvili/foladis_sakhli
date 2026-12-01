@@ -84,6 +84,41 @@ class ProjectTask(models.Model):
                         lines.append('შემდეგი: %s. %s - %s' % (num.get(t.id, '?'), t.name, who(t)))
             task.sh_step_info = chr(10).join(lines)
 
+    # ------------------------------------------------------------------ the viewer's own step on the main task's card
+    # The card of a main task is closed by default: without opening the list a person could not tell
+    # that the turn of his step has come. turn - a step of his can be worked on now; wait - his steps
+    # still wait for earlier ones. Nothing for a step that is already with the reviewer.
+    sh_my_step_state = fields.Selection([('turn', 'შენი ჯერია'), ('wait', 'შენი ნაბიჯი ელოდება')],
+                                        compute='_compute_sh_my_step')
+    sh_my_step_text = fields.Char(compute='_compute_sh_my_step')
+
+    @api.depends_context('uid')
+    def _compute_sh_my_step(self):
+        uid = self.env.uid
+        for task in self:
+            task.sh_my_step_state = task.sh_my_step_text = False
+            if not task.id or task.sh_is_step or task.state in CLOSED:
+                continue
+            me = task.sudo()
+            steps = me._sh_all_previous().filtered(lambda t: t.state != '1_canceled')
+            if not steps:
+                continue
+            level = self._sh_layers(steps | me)
+            steps = steps.sorted(lambda t: (level.get(t.id, 0), t.sequence, t.id))
+            num = {t.id: i + 1 for i, t in enumerate(steps)}
+            mine = steps.filtered(lambda t: t.state not in CLOSED and t.stage_id.sh_kind != 'review'
+                                  and uid in (t.user_ids | t.sh_responsible_id).ids)
+            if not mine:
+                continue
+            ready = mine.filtered(lambda t: not t._sh_drop_held(
+                t._sh_all_previous().filtered(lambda p: p.state not in CLOSED)))
+            shown = ready or mine
+            text = '%d. %s' % (num[shown[0].id], shown[0].name)
+            if len(shown) > 1:
+                text += ' (+%d)' % (len(shown) - 1)
+            task.sh_my_step_state = 'turn' if ready else 'wait'
+            task.sh_my_step_text = text
+
     # ------------------------------------------------------------------ steps off every board / list
     def _sh_hide_steps(self, domain):
         """Sequence steps are seen only inside their main task's card: every board, list and
