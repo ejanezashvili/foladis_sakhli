@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-27, commit: 72334a1 -->
+<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
 # steelhouse_hr
 
 Company structure and time off for ფოლადის სახლი on Odoo 19.0 Community: several equal heads of a department, org chart and hierarchy views, time off with deputies, approval order, balance per quarter and a report.

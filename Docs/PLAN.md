@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
+<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -14,7 +14,13 @@ One step per requirement whose reason for custom code was not recorded. Check th
 - [ ] Overdue notifications, weekly digest, monthly mandatory days: standard automated actions / digests checked? (now: `models/task_overdue.py`, `task_notify.py`, `steelhouse_hr/models/mandatory_day_monthly.py`)
 
 ## Milestone 1 — Open items (risky / unknown first)
-- [ ] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`: a step of another department is a card of its own) and check on the live server: a head filtering by his department finds the step; boards are not flooded - `models/task_department.py`, `models/task_card_lists.py`, `models/project_project.py`, `views/all_tasks_views.xml`.
+- [x] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`) - deployed 2026-12-01 together with 187; 187 - 194 deployed 2026-12-01 / 02 (D-19, D-20, D-21) as an overlay of the changed files only.
+- [ ] Look at 186 - 194 in the browser as demo users: a head filtering his department board finds a step of another department; the whole list on a card, two-digit numbers; „მთავარი დავალებები“ without steps; the own step in „თანმიმდევრობა“ (colour, tag, scroll, click opens the task); the line on the main task's card in its three states; the short chat message after a step is confirmed.
+- [ ] Asked by the owner on 2026-12-01, not started (needs her answers): in „ჩემი დავალებები“ one card per main task with the person's own steps inside instead of a card per step - which deadline places the card, where „შენი ჯერია“ goes, what happens to the D-18 card of a foreign step.
+- [ ] Asked, not decided: a click on a task notification in the bell menu opens the task itself (standard Odoo opens the inbox) - a patch of the `mail` messaging menu, to be tried in a browser first.
+- [ ] A task made with the quick create of „ჩემი დავალებები“ has no main responsible (only the performer) - fill it with the creator? Owner to decide.
+- [ ] Test-looking tasks with meaningful names left in the database (HR-0001 - 0006, CALL-0011 / 0018 / 0019, MKT-0001, BRD-MNG-0007 / 0010, FIN-CHA-0016, SAL-0062, ADM-0068, FIN-ANL-0230 / 0231) - owner decides; about 1 080 untouched automatic copies of repeating tasks pile up in „ახალი“ until people start working - clean before the start?
+- [ ] Counter on the department cards counts steps too - with or without them? Board „კადრები“ has the label „Tasks“ in English.
 - [ ] Questionnaire tasks of accounting (34), logistics (10), finance department (28), customs (8, only 1 complete): waits for the departments' answers (`Docs/კითხვები დეპარტამენტებს.docx`); then a script like `deploy/setup_finance_analytics_tasks.py`, dry run first. „კვირაში რამდენჯერმე“ = twice a week (owner, 2026-11-30).
 - [ ] 11 files on the server in `steelhouse_task_flow` that are not in git (`conf_role` / confidential, not loaded by the manifest): find the owner, then add to git or remove.
 - [x] Change of the main responsible / assignees with a reason + report (D-17), 19.0.1.181.0 - 184.0 - checked in the browser as demo users (2026-11-29).

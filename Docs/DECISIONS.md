@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
+<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -224,3 +224,18 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: on „მთავარი დავალებები“ a filter by department no longer finds a step that stands in another
   department than its main task (it is still a card on that department's own board); the filter „მხოლოდ მთავარი
   დავალებები“ of this page is removed as redundant.
+
+### D-21: The main task's card tells the viewer about his own step
+- Date: 2026-12-02. Status: accepted (owner, in chat; wording chosen by the owner).
+- Context: the card of a main task is shown with its list closed („თანმიმდევრობა 1/12“). A person with a step in
+  the sequence could not tell from the board that the turn of his step had come, or that the reviewer had sent
+  it back - he had to open the list or go to „ჩემი დავალებები“.
+- Standard checked: a kanban card can only show fields of its record; activities and inbox notifications tell
+  about the turn once and are not the state of the card. No setting applies.
+- Decision: two computed, not stored fields on `project.task`, per viewer (`depends_context('uid')`):
+  `sh_my_step_state` (`returned` / `turn` / `wait`) and `sh_my_step_text` ("N. step name"), shown as one line on
+  the card of a main task: „დასარედაქტირებელი“ (red) / „შესასრულებელი“ (green) / „მოლოდინში“. `returned` comes
+  first; nothing is shown for a step that is with the reviewer or finished. 19.0.1.191.0 - 192.0.
+- Consequences: one more walk over the sequence per main-task card on a board; the number is the place in the
+  card's list (1..n), not the step number of the „თანმიმდევრობა“ tab, where parallel steps share a number;
+  the step card of „ჩემი დავალებები“ still says „შენი ჯერია“.

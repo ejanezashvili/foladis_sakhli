@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
+<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -77,7 +77,9 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_step_done` | Integer |  | compute `_compute_sh_step_counts` |  |
 | `sh_step_badge` | Selection |  | compute `_compute_sh_step_badge` |  |
 | `sh_step_pos` | Char |  | compute `_compute_sh_step_badge` |  |
-| `sh_step_info` | Text |  | compute `_compute_sh_step_badge` |  |
+| `sh_step_info` | Text |  | compute `_compute_sh_step_badge` | since 188: only the steps it waits for directly + one line with the number of earlier open ones |
+| `sh_my_step_state` | Selection |  | compute `_compute_sh_my_step`, per viewer (`depends_context('uid')`) | on a main task: `returned` / `turn` / `wait` for the viewer's own step (D-21) |
+| `sh_my_step_text` | Char |  | compute `_compute_sh_my_step` | "N. step name" (+ "(+k)" when several) |
 
 
 **`project.task`** - MODIFIED - `models/task_card_step.py`
@@ -219,7 +221,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_repeat` | Boolean |  |  | tracked, not copied |
 | `sh_repeat_interval` | Integer |  |  | not copied |
 | `sh_repeat_unit` | Selection |  |  | not copied |
-| `sh_repeat_start` | Date |  |  | tracked, not copied |
+| `sh_repeat_start` | Date |  |  | tracked, not copied; label „დაწყება“ since 194 (was „ციკლის დაწყება“) |
 | `sh_repeat_next` | Date |  |  | not copied |
 | `sh_repeat_until_type` | Selection |  |  | not copied |
 | `sh_repeat_until` | Date |  |  | not copied |
@@ -683,7 +685,7 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | B-9 | Move a step | `sh_chain_move(task_id, mode, target_level)` | user may write the task the tab is on | re-links `depend_on_ids`; an arrow over the place the step left is dropped when another path covers it (19.0.1.177.0) | AC-8 | custom (D-3) |
 | B-10 | Hold and resume | stage leaves `on_hold` for a working stage | - | task always lands in `new` (`models/task_hold.py`) | AC-11 | custom (D-2) |
 | B-11 | Let the next start | `action_sh_allow_next` / `action_sh_continue` | every open previous task of the next one is on hold; user is performer / main responsible / reviewer of the held task or project administrator | `sh_continue_ok = True` on the next task; note on both | AC-10 | custom (D-6) |
-| B-12 | Start request | `action_sh_request_start` | task has an open previous task, is not a main task, user is its performer / main responsible, last request older than 1 h | message with notification to the people of every open previous task; `sh_start_request_date` set (`models/task_start_request.py`) | AC-12 | custom - standard alternative not recorded (see Standard-first check) |
+| B-12 | Start request | `action_sh_request_start` | task has an open previous task, is not a main task, user is its performer / main responsible, last request older than 1 h | message with notification to the people of every open previous task; `sh_start_request_date` set (`models/task_start_request.py`); since 188 the button is on the task form only, the card keeps the note „დაწყება მოთხოვნილია“ | AC-12 | custom - standard alternative not recorded (see Standard-first check) |
 | B-13 | Who sees a task | global rule `rule_sh_task_department` | not project administrator, not `sh_see_all_tasks` | own jobs (`sh_party_user_ids`), created, `sh_job_viewer_ids`, people and departments given on "დავალებების ხილვა" | AC-13 | custom - standard alternative not recorded (D-4) |
 | B-14 | Who changes a task | global rule `rule_sh_task_department_write` | not project administrator | performer, main responsible, reviewer, creator, head of the task's department | AC-14 | custom (D-4) |
 | B-15 | Steps off the boards | `web_search_read` / `web_read_group` on `project.task` | no explicit ids in the domain | steps (`sh_is_step`) hidden; a performer still sees his own (`models/task_card_lists.py`) | AC-1, AC-9 | custom (D-3) |
@@ -703,12 +705,16 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | B-29 | A template is created / renamed / archived | `steelhouse.hr.kind.create` / `write` | HR officer | new one: code `k<id>`, window action + menu item under „ახალი მოთხოვნა“; name / order / active follow to the menu item | - | custom (D-14) |
 | B-30 | A template is deleted | `steelhouse.hr.kind.unlink` | not built-in, no request with it | its fields, rules, menu item and action are deleted; otherwise archive | - | custom (D-14) |
 | B-31 | Who may open a time off request | `rule_hr_leave_approver`, `rule_hr_leave_allocation_approver_read` | - | a first approver (`sh_stage1_user_ids`) or a responsible of the type reads / approves it; first approvers read the employee's allocations | AC-16 | custom (D-16) |
-| B-32 | Progress in the shared chat | `project.task.write` (a step / sub-task becomes done) | not a template, the part belongs to a main task / parent | OdooBot posts "n/m done", what is left and who does it, into the chat of the whole task (`models/task_chat_progress.py`) | - | custom: built on the module's own shared chat |
+| B-32 | Progress in the shared chat | `project.task.write` (a step / sub-task becomes done) | not a template, the part belongs to a main task / parent | OdooBot posts into the chat of the whole task a short plain message (since 193): „შესრულებულია n/m (p%)“, what was finished, up to three parts that can be worked on now (name, performer, deadline), how many are left, a request line (`models/task_chat_progress.py`) | - | custom: built on the module's own shared chat |
 | B-33 | Change of the main responsible | field `sh_responsible_id` on the form (widget `sh_responsible`) -> `project.task.web_save` | saved task with a responsible; user is the responsible, an assignee, a reviewer or an administrator; reason given | the new responsible is written as superuser apart from the rest of the save; a row in `steelhouse.task.responsible.change`; the former one leaves the shared chat; notice with the reason to the new one | - | custom (D-17) |
 | B-34 | Change of the assignees | `project.task.web_save` with `user_ids` (dialog from `FormController.onWillSaveRecord`) | saved task that already has assignees; reason given | saved; one `assignee` row per person taken off / put on | - | custom (D-17) |
 | B-35 | No reason - no change | `project.task.web_save` | B-33 / B-34 without `sh_handover_reason` | `UserError` | - | custom (D-17) |
 | B-36 | The department follows the responsible | `project.task.write(sh_responsible_id)` | a change (not the first responsible), no `project_id` in the same write, no context `sh_dept_chosen`; the new one does not work in / below and does not head the task's department | `project_id` -> the board of his department (nearest above with a board); `sh_number` kept (`models/task_department.py`) | - | custom (D-18) |
-| B-37 | A step of another department is a card of its own | `web_search_read` / `web_read_group`, department board, "ყველა დავალება" | `sh_step_foreign` | the step is not hidden inside its main task's card - a filter by department finds it | - | custom (D-18) |
+| B-37 | A step of another department is a card of its own | `web_search_read` / `web_read_group`, department board (not on „მთავარი დავალებები“ since 189, D-20) | `sh_step_foreign` | the step is not hidden inside its main task's card - a filter by department finds it | - | custom (D-18) |
+| B-38 | „მთავარი დავალებები“ shows main tasks only | action `action_sh_all_tasks` (button on the departments page, menu "ყველა დავალება", `project.action_view_all_task`) | - | domain `sh_is_step = False`: no step cards on this page, also not the viewer's own or another department's (`views/all_tasks_views.xml`) | - | custom (D-20) |
+| B-39 | The user's own step in the sequence tab | `sh_chain_data` -> widget `sh_task_chain` | the viewer performs or is main responsible of a step (never the main task) | node flag `mine`: the card is bold in dark lilac with the tag „შენი დავალება“, the tab opens scrolled to the first unfinished one, a click opens the step as a task (`static/src/task_chain`) | - | custom (D-20) |
+| B-40 | The viewer's own step on the main task's card | kanban card of a main task (`sh_my_step_state`) | the viewer has an open step in its sequence that is not with the reviewer | one line without opening the list: „დასარედაქტირებელი“ (red, the step was sent back) / „შესასრულებელი“ (green, can be worked on) / „მოლოდინში“ + "N. name" (`models/task_card_lists.py`) | - | custom (D-21) |
+| B-41 | The lists on a card are whole | widget `sh_card_lists` | - | every sub-task / step is listed, no cap (`static/src/card_lists`) | AC-9 | custom (D-19) |
 
 ## Standard-first check
 
@@ -729,6 +735,9 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | Time off saved while OCA `auditlog` logs it | - (conflict between `auditlog` and the approval activity) | no | flush at the end of `create` (D-15) |
 | The one a task was given to passes it on, with a reason, counted in a report | field tracking, automated action, OCA `auditlog` | no | `steelhouse.task.responsible.change` + `web_save` (D-17) |
 | A step stands on the board of the department that does it | automated action, `hr` department of the user | no | `models/task_department.py` (D-18) |
+| The whole list on a task card; no "button" shortcut in the text editor | - (own widget); `html_editor` has no setting for the quick buttons | no | widget without a cap, one style rule (D-19) |
+| A page with main tasks only; the user's own step found at a glance in the sequence | - (own action and own widget) | no | action domain + `mine` in `sh_chain_data` (D-20) |
+| A person sees on the main task's card that the turn of his step has come | kanban card shows fields of its record only; activities and the inbox tell it once, not as the state of the card | no | `sh_my_step_state` / `sh_my_step_text` (D-21) |
 
 ## Views / UI
 
@@ -770,7 +779,7 @@ Menus: `menu_sh_task_dashboard`, `menu_sh_approvals_root`, `menu_sh_recurring_ta
 | `views/task_handover_views.xml` | `view_sh_responsible_change_list` | `steelhouse.task.responsible.change` | list |  | create / edit / delete off |
 | `views/task_handover_views.xml` | `view_sh_responsible_change_search` | `steelhouse.task.responsible.change` | search |  | filters by kind; group by task, from, to, who, department, month |
 | `views/task_handover_views.xml` | `view_sh_responsible_change_pivot`, `view_sh_responsible_change_graph` | `steelhouse.task.responsible.change` | pivot, graph |  | action `action_sh_responsible_change`, menu `menu_sh_responsible_change` (Reporting) |
-| `views/all_tasks_views.xml` | `action_sh_all_tasks` | `project.task` | action |  | also opened by the menu "ყველა დავალება" and `project.action_view_all_task`; steps shown: mine as responsible, or `sh_step_foreign` |
+| `views/all_tasks_views.xml` | `action_sh_all_tasks` | `project.task` | action |  | named „მთავარი დავალებები“ since 189 (was „პროექტები“); also opened by the menu "ყველა დავალება" and `project.action_view_all_task`; main tasks only - no steps (D-20) |
 | `static/src/task_handover/` | widget `sh_responsible`, `ShHandoverDialog` | `project.task` | field widget + dialog |  | reason dialog; patch of `FormController.onWillSaveRecord` for `user_ids` |
 
 ### Module `steelhouse_hr`
@@ -971,8 +980,10 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 2. Migration scripts before 176 are listed without a description - read the script before relying on it.
 3. `sh.task.flow.event` and `steelhouse.task.section` do not follow the same model prefix.
 4. `steelhouse_hr_tasks` has no acceptance criterion in `Docs/PRD.md` (see PRD open questions).
-5. B-32 - B-37 (chat progress, change of the responsible / assignees with a reason, department follows the responsible) have no acceptance criterion in `Docs/PRD.md`.
-6. 19.0.1.186.0 (`sh_step_foreign`) is written and pushed but not deployed / checked on the live server yet.
+5. B-32 - B-41 (chat progress, change of the responsible / assignees with a reason, department follows the responsible, „მთავარი დავალებები“, the user's own step on the card and in the sequence) have no acceptance criterion in `Docs/PRD.md`.
+6. 19.0.1.186.0 - 194.0 were deployed on 2026-12-01 / 02 and checked by server-side reads and by the live JS / CSS bundles; in a browser only the task form (repeat fields) and „ჩემი დავალებები“ were looked at (test account) - the rest waits for a look as demo users.
+7. `_sh_home_project_ids` (190) and `_sh_home_project` answer the same question in two places - the single-user one could call the batch one.
 
 ## Drift log
+- 2026-12-02: the row of `action_sh_all_tasks` and B-37 said the page shows the viewer's own steps and the steps of another department; since 19.0.1.189.0 it shows main tasks only (D-20) - corrected. B-32 described the old long chat message - corrected (193).
 - 2026-11-30: B-2 said accepting moves a task to `accepted`; since 19.0.1.180.0 the code moves it to `in_progress` - corrected.

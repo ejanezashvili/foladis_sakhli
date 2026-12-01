@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-11-30, commit: 7692bb4 -->
+<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
 # Architecture
 
 ## Components
@@ -68,9 +68,9 @@ No external systems are integrated.
 
 Overridden entry points:
 - `project.task.write` - stage rules, sequence lock, resume to "new", review checks (several files, chained by `super()`).
-- `project.task.web_search_read` / `web_read_group` - steps hidden from boards (`task_card_lists.py`), except the steps of another department than their main task (`task_department.py`, D-18).
+- `project.task.web_search_read` / `web_read_group` - steps hidden from boards (`task_card_lists.py`), except the steps of another department than their main task (`task_department.py`, D-18); the page „მთავარი დავალებები“ (`action_sh_all_tasks`) asks for main tasks only (D-20).
 - `project.task.web_save` - the edit lock (`task_edit_lock.py`); a change of the main responsible / assignees needs a reason and the new responsible is written as superuser (`task_handover.py`, D-17).
-- JS: field widget `sh_responsible` and a patch of `FormController.onWillSaveRecord` (reason dialog, `static/src/task_handover/`); the step form of `sh_task_chain` fills the department from the chosen responsible.
+- JS: field widget `sh_responsible` and a patch of `FormController.onWillSaveRecord` (reason dialog, `static/src/task_handover/`); the step form of `sh_task_chain` fills the department from the chosen responsible; `sh_task_chain` draws the viewer's own steps (`mine` from `sh_chain_data`) bold, opens scrolled to them and opens them as tasks (D-20); `sh_card_lists` lists every item (D-19).
 - `project.task._compute_state`, `is_blocked_by_dependences` - main task never waits; permission to start after a held step.
 - `hr_org_chart` controller routes - `steelhouse_hr/controllers/org_chart.py`.
 - Global record rules on `project.task` and `project.project` - `security/project_rules.xml`.
