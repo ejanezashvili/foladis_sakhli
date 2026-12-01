@@ -99,8 +99,27 @@ class ProjectTask(models.Model):
     def sh_chain_users(self, project_id):
         """+ the board of every user's own department: the step form fills "დეპარტამენტი" with it."""
         res = super().sh_chain_users(project_id)
-        Users = self.env['res.users'].sudo()
-        for key in ('department', 'others'):
-            for row in res[key]:
-                row['project_id'] = self._sh_home_project(Users.browse(row['id'])).id or False
+        rows = res['department'] + res['others']
+        home = self._sh_home_project_ids([row['id'] for row in rows])
+        for row in rows:
+            row['project_id'] = home.get(row['id'], False)
+        return res
+
+    @api.model
+    def _sh_home_project_ids(self, user_ids):
+        """{user id: id of his home board} for many users at once - the same answer as
+        `_sh_home_project`, in a handful of queries (the step form asks for every user:
+        one by one it took about a second)."""
+        boards = {}
+        for board in self.env['project.project'].sudo().search(
+                [('sh_department_id', '!=', False), ('sh_is_department', '=', True), ('is_template', '=', False)]):
+            boards.setdefault(board.sh_department_id.id, board.id)
+        res = {}
+        for employee in self.env['hr.employee'].sudo().search([('user_id', 'in', user_ids)]):
+            if employee.user_id.id in res:
+                continue
+            department = employee.department_id
+            while department and department.id not in boards:
+                department = department.parent_id
+            res[employee.user_id.id] = boards.get(department.id, False) if department else False
         return res

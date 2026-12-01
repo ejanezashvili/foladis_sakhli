@@ -74,6 +74,8 @@ class ProjectProject(models.Model):
             'project.open_view_project_all_group_stage': 'დეპარტამენტები',
             'project.menu_projects': 'დეპარტამენტები',
             'project.menu_projects_group_stage': 'დეპარტამენტები',
+            # the app itself (home screen, top-left corner): was "პროექტი"
+            'project.menu_main_pm': 'დავალებების მართვა',
             'project.menu_project_report': 'რეპორტინგი',
             'steelhouse_task_flow.action_sh_all_tasks': 'მთავარი დავალებები',
             'steelhouse_task_flow.action_sh_create_department': 'დეპარტამენტის შექმნა',
