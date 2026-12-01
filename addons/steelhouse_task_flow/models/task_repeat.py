@@ -22,7 +22,7 @@ class ProjectTask(models.Model):
         ('day', 'დღეში'), ('week', 'კვირაში'), ('month', 'თვეში'), ('year', 'წელიწადში'),
     ], string='ერთეული', default='week', copy=False)
     sh_repeat_start = fields.Date(
-        'ციკლის დაწყება', copy=False, tracking=True, default=fields.Date.context_today,
+        'დაწყება', copy=False, tracking=True, default=fields.Date.context_today,
         help="საიდან დაიწყოს ათვლა (ნაგულისხმევად - დღევანდელი დღე). ცარიელი - დავალების შექმნის დღიდან.")
 
     @api.onchange('sh_repeat')
@@ -31,7 +31,7 @@ class ProjectTask(models.Model):
             if task.sh_repeat and not task.sh_repeat_start:
                 task.sh_repeat_start = fields.Date.context_today(task)
     sh_repeat_next = fields.Date('შემდეგი განმეორება', copy=False, readonly=True,
-                                 help="ითვლება ავტომატურად: ციკლის დაწყება (ან შექმნის დღე) + ინტერვალი.")
+                                 help="ითვლება ავტომატურად: დაწყება (ან შექმნის დღე) + ინტერვალი.")
     sh_repeat_until_type = fields.Selection([
         ('forever', 'სამუდამოდ'), ('until', 'თარიღამდე'),
     ], string='ვადამდე', default='forever', copy=False)

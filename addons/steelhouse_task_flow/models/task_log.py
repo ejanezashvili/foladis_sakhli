@@ -26,7 +26,7 @@ LOGGED = [
     ('sh_repeat', 'განმეორებადი'),
     ('sh_repeat_interval', 'განმეორდეს ყოველ'),
     ('sh_repeat_unit', 'ერთეული'),
-    ('sh_repeat_start', 'ციკლის დაწყება'),
+    ('sh_repeat_start', 'განმეორების დაწყება'),
     ('sh_repeat_until_type', 'ვადამდე'),
     ('sh_repeat_until', 'ბოლო თარიღი'),
     ('sh_final_note', 'საბოლოო აღწერა'),

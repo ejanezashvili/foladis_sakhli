@@ -67,6 +67,7 @@ class ProjectTask(models.Model):
                     text += Markup(" %s") % _("და კიდევ %s", len(ready) - len(shown))
                 lines.append(Markup("%s %s") % (_("მიმდინარე:"), text))
             lines.append(_("დარჩენილია: %s", len(left)))
+            lines.append(_("გთხოვთ, დარჩენილი დავალებები დროულად შეასრულოთ."))
         else:
             lines.append(_("მთავარი დავალება მზად არის საბოლოო შემოწმებისთვის."))
         return Markup("<br/>").join(lines)
