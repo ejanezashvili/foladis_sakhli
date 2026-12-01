@@ -78,7 +78,9 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-11-30: `steelhouse_task_flow` 181-185 on the server and in git (all-tasks page, D-17, D-18, apps hidden); 186 in git only - not deployed. Next: deploy 186 and check; questionnaire import after the answers.
+Last session 2026-12-02: `steelhouse_task_flow` 186-194 on the server and in git (D-19, D-20, D-21: whole card lists, „მთავარი დავალებები“, own step in the sequence and on the card, short chat message, app „დავალებების მართვა“); training task ADM-0132 with 12 steps made, user შალვა თეთრაძე added; 56 test tasks deleted (backups in `/var/backups/odoo`, `*_before_*`);
+next: look at 186-194 in the browser as demo users, then the owner's answers on the open items of Milestone 1;
+watch out: the docs commit 17c4f33 and this note are not pushed; deploys were overlays of the changed files only - 11 files of a teammate on the server are still not in git; ADM-0132 must stay untouched until the training.
 Session before, 2026-11-27: „კადრები“ templates 19.0.1.22.0-27.0 (D-14); time off saved again + approver sees it (`steelhouse_hr` 65-68, D-15, D-16); მარიამ ჩილინგარაშვილი both approval levels (data); next: owner test of the HR processes;
 watch out: 6 commits after d611d56 on branch `sync-hr`, not pushed; who approves ზეზვა's / მარიამ's own time off - company meeting.
 Earlier stages: done, see `Docs/გეგმა.md`.
