@@ -21,7 +21,8 @@
         </field>
     </record>
 
-    <!-- the same button on the waiting step's card -->
+    <!-- the waiting step's card: only the note that the start was asked for - the button itself is
+         on the form (the task is opened to ask) -->
     <record id="view_task_kanban_sh_start_request" model="ir.ui.view">
         <field name="name">project.task.kanban.sh.start.request</field>
         <field name="model">project.task</field>
@@ -30,10 +31,8 @@
             <xpath expr="//main/widget[@name='sh_card_lists']" position="before">
                 <field name="sh_can_request_start" invisible="1"/>
                 <field name="sh_start_request_date" invisible="1"/>
-                <div t-if="record.sh_can_request_start.raw_value" class="o_sh_start_request_card">
-                    <button t-if="!record.sh_start_request_date.raw_value" name="action_sh_request_start" type="object"
-                            class="btn btn-outline-primary btn-sm">🙋 დაწყების მოთხოვნა</button>
-                    <span t-else="" class="text-muted small"><i class="fa fa-check me-1"/>დაწყება მოთხოვნილია</span>
+                <div t-if="record.sh_can_request_start.raw_value and record.sh_start_request_date.raw_value" class="o_sh_start_request_card">
+                    <span class="text-muted small"><i class="fa fa-check me-1"/>დაწყება მოთხოვნილია</span>
                 </div>
             </xpath>
         </field>

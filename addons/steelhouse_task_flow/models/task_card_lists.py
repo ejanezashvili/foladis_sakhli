@@ -65,8 +65,13 @@ class ProjectTask(models.Model):
             lines = []
             if open_prev:
                 task.sh_step_badge = 'wait'
-                for t in open_prev.sorted(lambda t: num.get(t.id, 0)):
+                # only the steps it waits for directly - a long sequence does not fit on a card;
+                # the earlier open ones are counted in one line
+                direct = (open_prev & me.depend_on_ids) or open_prev.sorted(lambda t: num.get(t.id, 0))[-1:]
+                for t in direct.sorted(lambda t: num.get(t.id, 0)):
                     lines.append('წინა: %s. %s - %s (%s)' % (num.get(t.id, '?'), t.name, who(t), t.stage_id.name or ''))
+                if len(open_prev) > len(direct):
+                    lines.append('მათ წინ კიდევ %d ღია ნაბიჯია' % (len(open_prev) - len(direct)))
                 lines.append('მთავარი დავალება: „%s“%s' % (main.name, main.sh_number and ' (%s)' % main.sh_number or ''))
             else:
                 task.sh_step_badge = 'turn'

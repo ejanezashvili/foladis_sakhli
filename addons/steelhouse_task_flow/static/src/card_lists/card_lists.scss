@@ -13,7 +13,8 @@
         display: flex; align-items: baseline; gap: 6px; padding: 2px 2px; border-radius: 5px;
         font-size: 0.8rem; cursor: pointer;
         &:hover { background: #f4f2f9; }
-        .o_sh_cl_n { flex: none; width: 14px; font-weight: 700; color: #6f63a6; }
+        // two-digit numbers (10, 11...) must stay on one line
+        .o_sh_cl_n { flex: none; min-width: 20px; white-space: nowrap; font-weight: 700; color: #6f63a6; font-variant-numeric: tabular-nums; }
         .o_sh_cl_name { flex: 1 1 auto; min-width: 0; }
         .o_sh_cl_st { flex: none; font-size: 0.72rem; color: #8b84a8; }
         // where the step stands
