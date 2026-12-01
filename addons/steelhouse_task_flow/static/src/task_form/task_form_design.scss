@@ -182,3 +182,9 @@ $sh-tp-text: #2b2838;
         border-radius: 12px !important;
     }
 }
+
+// Text editor, quick buttons on an empty line: the "button" (a link drawn as a button) is not used
+// here - hidden. The command stays in the "/" menu.
+.o_we_power_buttons .power_button.fa-square {
+    display: none !important;
+}

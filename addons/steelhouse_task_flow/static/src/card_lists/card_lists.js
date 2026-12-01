@@ -3,10 +3,8 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 
-const SHOW = 6;
-
 // Task card: "☑ ქვედავალებები x/y" and "⛓ თანმიმდევრობა x/y" - the list opens inside the card
-// (one at a time); a name opens that task. Read only.
+// (one at a time), whole - however many items it has; a name opens that task. Read only.
 export class TaskCardLists extends Component {
     static template = "steelhouse_task_flow.TaskCardLists";
     static props = { ...standardWidgetProps };
@@ -15,7 +13,6 @@ export class TaskCardLists extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.state = useState({ open: false, items: [], loading: false });
-        this.SHOW = SHOW;
     }
 
     get data() {

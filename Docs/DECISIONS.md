@@ -194,3 +194,16 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   department than its main task is shown as a card of its own on boards, lists and „ყველა დავალება“.
 - Consequences: a moved task keeps the number with the old department code; users without an employee card or whose
   departments have no board up the tree do not move a task; a head of several departments counts by his employee card.
+
+### D-19: The lists on a task card are shown whole; the "button" shortcut of the text editor is hidden
+- Date: 2026-12-01. Status: accepted (owner, in chat, before the training of 2026-12-02).
+- Context: the card of a main task showed the first 6 items of „თანმიმდევრობა“ / „ქვედავალებები“ and a link
+  "... კიდევ N · სრულად გახსნა" - a sequence of 12 steps could not be read on the board. On an empty line of a
+  description the editor offers a "button" shortcut (a link drawn as a button) that the users do not need.
+- Standard checked: the card list is our own widget (`static/src/card_lists`), no setting applies. `html_editor`
+  has no setting for the quick buttons (`power_buttons` is a plugin resource, `main/link/link_plugin.js`).
+- Decision: the widget lists every item (the cap and the link are removed). The shortcut is hidden with one style
+  rule, `.o_we_power_buttons .power_button.fa-square`, in `static/src/task_form/task_form_design.scss` - no patch
+  of the editor; the command stays in the "/" menu. 19.0.1.187.0.
+- Consequences: a card with a long open list grows tall (the list is closed by default); the rule hides the
+  shortcut in every backend text field, and depends on the icon class of the standard button.
