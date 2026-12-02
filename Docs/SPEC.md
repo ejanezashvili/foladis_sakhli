@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
+<!-- last-synced: 2026-12-03, commit: 5265772 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -34,7 +34,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_project_id` | Many2one |  |  | -> `project.project`, tracked |
 | `sh_department_id` | Many2one |  | related `project_id.sh_department_id` | stored |
 | `sh_kind` | Selection |  | related `stage_id.sh_kind` | stored |
-| `reviewer_ids` | Many2many |  |  | -> `res.users`, tracked |
+| `reviewer_ids` | Many2many |  |  | -> `res.users`, tracked; empty on create -> the creator; editable on the form by the creator and by those who may edit the task (D-24, 196) |
 | `reviewer_id` | Many2one |  | compute `_compute_reviewer_id` | -> `res.users`, stored |
 | `evidence_required` | Boolean |  |  | tracked |
 | `hold_reason` | Text |  |  | tracked, not copied |
@@ -453,6 +453,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_head_user_ids` | Many2many |  | compute `_compute_sh_head_user_ids` | -> `res.users` |
 | `sh_under_me` | Boolean |  | compute `_compute_sh_under_me` |  |
 | `sh_extra_job_ids` | Many2many |  |  | -> `hr.job` |
+| `sh_leave_approver_ids` | Many2many |  |  | -> `res.users` (internal), group `hr.group_hr_user`, table `sh_hr_employee_leave_approver_rel`; filled -> exactly these people (a person on leave -> his deputy) give the first approval of the employee's time off, then the type's responsible; empty -> chart rules (D-22, `steelhouse_hr` 69) |
 
 
 **`hr.employee.public`** - MODIFIED - `models/hr_employee.py`
@@ -738,6 +739,9 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | The whole list on a task card; no "button" shortcut in the text editor | - (own widget); `html_editor` has no setting for the quick buttons | no | widget without a cap, one style rule (D-19) |
 | A page with main tasks only; the user's own step found at a glance in the sequence | - (own action and own widget) | no | action domain + `mine` in `sh_chain_data` (D-20) |
 | A person sees on the main task's card that the turn of his step has come | kanban card shows fields of its record only; activities and the inbox tell it once, not as the state of the card | no | `sh_my_step_state` / `sh_my_step_text` (D-21) |
+| HR names who approves one employee's time off first | the card's `leave_manager_id` (one person, rewritten when the manager changes), `leave_validation_type` (per type) | no | `hr.employee.sh_leave_approver_ids` (D-22) |
+| Every employee chooses any department on a new task | record rule on `project.project` (configuration) | yes | one more leaf in `rule_sh_project_department`, no code (D-23) |
+| The creator chooses the reviewers of a task | standard field `reviewer_ids` | yes | `readonly` removed from our own view, no code (D-24) |
 
 ## Views / UI
 
@@ -894,7 +898,7 @@ Record rules
 |---|---|---|---|---|
 | `rule_sh_task_department` | `project.task` | global | read | all for project administrators / `sh_see_all_tasks`; else template, no project, created by me, `sh_job_viewer_ids`, `sh_party_user_ids in user.sh_see_user_all_ids`, department in `user.sh_see_department_all_ids` |
 | `rule_sh_task_department_write` | `project.task` | global | write, unlink | all for project administrators; else template, no project, main responsible, performer, reviewer, creator, head of the task's department |
-| `rule_sh_project_department` | `project.project` | global | read, write, unlink | all for project administrators / `sh_see_all_tasks`; else template, manager, member or head of the department, a job of mine in it, departments given to me |
+| `rule_sh_project_department` | `project.project` | global | read, write, unlink | all for project administrators / `sh_see_all_tasks`; else template, every department board (`sh_is_department`, D-23, 195), manager, member or head of the department, a job of mine in it, departments given to me |
 | `rule_sh_responsible_change` | `steelhouse.task.responsible.change` | global | - | all for project administrators / `sh_see_all_tasks`; else rows I made or that name me, departments given to me or headed by me |
 | `rule_leave_balance_own` | `steelhouse.leave.balance` | `base.group_user` | - | `user_id = user` |
 | `rule_leave_balance_officer` | `steelhouse.leave.balance` | `hr_holidays.group_hr_holidays_user` | - | all |
@@ -983,7 +987,10 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 5. B-32 - B-41 (chat progress, change of the responsible / assignees with a reason, department follows the responsible, „მთავარი დავალებები“, the user's own step on the card and in the sequence) have no acceptance criterion in `Docs/PRD.md`.
 6. 19.0.1.186.0 - 194.0 were deployed on 2026-12-01 / 02 and checked by server-side reads and by the live JS / CSS bundles; in a browser only the task form (repeat fields) and „ჩემი დავალებები“ were looked at (test account) - the rest waits for a look as demo users.
 7. `_sh_home_project_ids` (190) and `_sh_home_project` answer the same question in two places - the single-user one could call the batch one.
+8. 195 - 196 (D-23, D-24) are in git (5265772); whether they are on the server was not checked on 2026-12-03 (no VPN).
+9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-03: `hr.employee.sh_leave_approver_ids` (`steelhouse_hr` 69, D-22) was missing from the data model - added; a teammate's commit 8f58370 had used the number D-22, so the task_flow decisions of 195 / 196 are D-23 / D-24.
 - 2026-12-02: the row of `action_sh_all_tasks` and B-37 said the page shows the viewer's own steps and the steps of another department; since 19.0.1.189.0 it shows main tasks only (D-20) - corrected. B-32 described the old long chat message - corrected (193).
 - 2026-11-30: B-2 said accepting moves a task to `accepted`; since 19.0.1.180.0 the code moves it to `in_progress` - corrected.

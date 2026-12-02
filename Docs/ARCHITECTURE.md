@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
+<!-- last-synced: 2026-12-03, commit: 5265772 -->
 # Architecture
 
 ## Components

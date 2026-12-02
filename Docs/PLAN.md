@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
+<!-- last-synced: 2026-12-03, commit: 5265772 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -15,6 +15,7 @@ One step per requirement whose reason for custom code was not recorded. Check th
 
 ## Milestone 1 — Open items (risky / unknown first)
 - [x] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`) - deployed 2026-12-01 together with 187; 187 - 194 deployed 2026-12-01 / 02 (D-19, D-20, D-21) as an overlay of the changed files only.
+- [ ] Deploy `steelhouse_task_flow` 19.0.1.195.0 - 196.0 (D-23: any department on a new task; D-24: reviewers chosen on the form) - in git (5265772), server not checked; then as a demo user: another department in „დეპარტამენტი“ of a new task, its board empty for him, he cannot edit that board; the creator changes „შემმოწმებლები“.
 - [ ] Look at 186 - 194 in the browser as demo users: a head filtering his department board finds a step of another department; the whole list on a card, two-digit numbers; „მთავარი დავალებები“ without steps; the own step in „თანმიმდევრობა“ (colour, tag, scroll, click opens the task); the line on the main task's card in its three states; the short chat message after a step is confirmed.
 - [ ] Asked by the owner on 2026-12-01, not started (needs her answers): in „ჩემი დავალებები“ one card per main task with the person's own steps inside instead of a card per step - which deadline places the card, where „შენი ჯერია“ goes, what happens to the D-18 card of a foreign step.
 - [ ] Asked, not decided: a click on a task notification in the bell menu opens the task itself (standard Odoo opens the inbox) - a patch of the `mail` messaging menu, to be tried in a browser first.
@@ -78,7 +79,9 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-12-02: `steelhouse_task_flow` 186-194 on the server and in git (D-19, D-20, D-21: whole card lists, „მთავარი დავალებები“, own step in the sequence and on the card, short chat message, app „დავალებების მართვა“); training task ADM-0132 with 12 steps made, user შალვა თეთრაძე added; 56 test tasks deleted (backups in `/var/backups/odoo`, `*_before_*`);
+Last session 2026-12-03: `steelhouse_task_flow` 195-196 (D-23, D-24) committed and pushed after a teammate's 5 commits (`steelhouse_hr` 69, D-22 - our numbers moved to D-23 / D-24); not deployed / not checked on the server (no VPN); training files in `Docs/` left untracked (attendance sheet - personal data);
+next: check the server version, deploy 196 with a backup, look at it as a demo user;
+Session before, 2026-12-02: `steelhouse_task_flow` 186-194 on the server and in git (D-19, D-20, D-21: whole card lists, „მთავარი დავალებები“, own step in the sequence and on the card, short chat message, app „დავალებების მართვა“); training task ADM-0132 with 12 steps made, user შალვა თეთრაძე added; 56 test tasks deleted (backups in `/var/backups/odoo`, `*_before_*`);
 next: look at 186-194 in the browser as demo users, then the owner's answers on the open items of Milestone 1;
 watch out: the docs commit 17c4f33 and this note are not pushed; deploys were overlays of the changed files only - 11 files of a teammate on the server are still not in git; ADM-0132 must stay untouched until the training.
 Session before, 2026-11-27: „კადრები“ templates 19.0.1.22.0-27.0 (D-14); time off saved again + approver sees it (`steelhouse_hr` 65-68, D-15, D-16); მარიამ ჩილინგარაშვილი both approval levels (data); next: owner test of the HR processes;
