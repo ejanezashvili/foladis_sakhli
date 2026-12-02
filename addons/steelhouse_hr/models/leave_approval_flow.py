@@ -304,6 +304,22 @@ class HrEmployee(models.Model):
         help="შეავსეთ მხოლოდ მაშინ, როცა სტრუქტურით გამოთვლილი დამმტკიცებელი არ გამოდგება. "
              "ჩაწერილი ადამიანები (ყველა) ამტკიცებენ პირველ საფეხურზე, შემდეგ - დირექტორის ასისტენტი. "
              "თუ აქ მხოლოდ დირექტორის ასისტენტია - საკმარისია ერთი დასტური. ცარიელი - სტრუქტურის მიხედვით.")
+    # D-22: the card shows the result, so HR does not have to work it out from three fields
+    sh_leave_approval_path = fields.Char(
+        string='ახლა ამტკიცებს', compute='_compute_sh_leave_approval_path', groups='hr.group_hr_user',
+        help="ვინ დაამტკიცებს ამ თანამშრომლის შვებულებას (ორსაფეხურიან ტიპზე). ცვლილების შემდეგ განახლდება შენახვისას.")
+
+    @api.depends('sh_leave_approver_ids', 'department_id', 'parent_id', 'leave_manager_id')
+    def _compute_sh_leave_approval_path(self):
+        leave_type = self.env['hr.leave.type'].sudo().search(
+            [('leave_validation_type', '=', 'both'), ('responsible_ids', '!=', False)], limit=1)
+        Leave = self.env['hr.leave'].sudo()
+        for employee in self:
+            if not employee._origin.id or not leave_type:
+                employee.sh_leave_approval_path = False
+                continue
+            employee.sh_leave_approval_path = Leave.new(
+                {'employee_id': employee._origin.id, 'holiday_status_id': leave_type.id})._sh_approval_text()
 
 
 class HrLeaveAllocation(models.Model):

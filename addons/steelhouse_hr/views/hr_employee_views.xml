@@ -28,10 +28,16 @@
                 <field name="sh_co_manager_ids" invisible="1"/>
                 <field name="sh_manager_ids" widget="many2many_avatar_employee" readonly="1" invisible="not sh_co_manager_ids"/>
             </xpath>
+            <!-- D-22 (2026-12-02, owner: confusing): Odoo's "HR responsible" (no part in time off) and "Time Off"
+                 (one person, rewritten by Odoo with the manager) are hidden; HR uses "შვებულების დამმტკიცებლები" -->
+            <xpath expr="//group[@name='managers']//field[@name='hr_responsible_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
             <!-- quarterly time off: the date each employee's quarters are counted from -->
             <xpath expr="//group[@name='managers']" position="inside">
-                <!-- D-22: HR's own list of first approvers (wins over the chart) -->
+                <!-- D-22: HR's own list of first approvers (wins over the chart) and the result -->
                 <field name="sh_leave_approver_ids" widget="many2many_avatar_user" options="{'no_create': True}"/>
+                <field name="sh_leave_approval_path"/>
                 <field name="sh_quarter_start"/>
                 <field name="sh_quarter_next_day"/>
             </xpath>
@@ -164,4 +170,16 @@
                 <p>შეცვალეთ ძებნა ან ფილტრი, ან დაამატეთ ახალი თანამშრომელი.</p>
             </field>
     </record>
+    <!-- D-22: Odoo's "Time Off" approver (hr_holidays adds it after our view) is hidden on the card -->
+    <record id="view_employee_form_leave_sh_hide_approver" model="ir.ui.view">
+        <field name="name">hr.employee.leave.form.steelhouse.hide.approver</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_holidays.view_employee_form_leave_inherit"/>
+        <field name="arch" type="xml">
+            <field name="leave_manager_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+        </field>
+    </record>
+
 </odoo>

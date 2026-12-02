@@ -252,7 +252,10 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Decision: `hr.employee.sh_leave_approver_ids` (many2many `res.users`, HR only), on the card next to the
   approvers. Filled -> exactly these people give the first approval (all of them, a person on leave replaced by his
   deputy), then the type's responsible (the director's assistant); only the assistant in the list -> one approval.
-  Empty -> the chart rules as before. 19.0.1.69.0.
+  Empty -> the chart rules as before. 19.0.1.69.0. 19.0.1.70.0 (owner: three fields were confusing): the card shows
+  the result as „ახლა ამტკიცებს“ (`sh_leave_approval_path`, computed, read-only); Odoo's „HR პასუხისმგებელი“
+  (`hr_responsible_id`, no part in time off) and „შვებულება“ (`leave_manager_id`) are hidden on the card - the
+  latter still counts where it was set before (e.g. სოფიკო ერაძე for მარიამ პაპაშვილი).
 - Consequences: the second approver stays one for all (the type's responsible); requests already waiting keep the
   approvers they were created with until they are changed.
 
