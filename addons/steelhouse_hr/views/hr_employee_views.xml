@@ -30,6 +30,8 @@
             </xpath>
             <!-- quarterly time off: the date each employee's quarters are counted from -->
             <xpath expr="//group[@name='managers']" position="inside">
+                <!-- D-22: HR's own list of first approvers (wins over the chart) -->
+                <field name="sh_leave_approver_ids" widget="many2many_avatar_user" options="{'no_create': True}"/>
                 <field name="sh_quarter_start"/>
                 <field name="sh_quarter_next_day"/>
             </xpath>

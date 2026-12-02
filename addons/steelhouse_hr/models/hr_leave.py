@@ -205,7 +205,8 @@ class HrLeave(models.Model):
         if self.validation_type == 'manager' or (self.validation_type == 'both' and self.state == 'confirm'):
             employee = self.employee_id.sudo()
             heads = employee._sh_heads().user_id
-            if employee.leave_manager_id in heads:
+            # HR's own list on the card (D-22) is exactly who approves - no chart heads added
+            if employee.leave_manager_id in heads and not employee.sh_leave_approver_ids:
                 responsible |= heads
             # a head on leave today: his deputy approves instead (back to him when he returns)
             result = self.env['res.users']

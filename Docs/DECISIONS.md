@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-02, commit: 4b54f71 -->
+<!-- last-synced: 2026-12-02, commit: d8ecb4a -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -239,3 +239,19 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: one more walk over the sequence per main-task card on a board; the number is the place in the
   card's list (1..n), not the step number of the „თანმიმდევრობა“ tab, where parallel steps share a number;
   the step card of „ჩემი დავალებები“ still says „შენი ჯერია“.
+
+### D-22: HR names the first approvers of an employee's time off on the card
+- Date: 2026-12-02. Status: accepted (owner, in chat: „გააკეთე“; owner's own idea was 1 / 2 steps and both
+  approvers per employee - the simpler variant below was chosen).
+- Context: the first approver is computed from the chart (D-5, B-20). For people who head a unit in one place and
+  sit in another (ანა ხაბულიანი, მამუკა ივანაშვილი, ნინო გოგიძე, ნანა როსტომაშვილი, სალომე მამაგულიშვილი) the
+  result is not what the company wants, and HR had no place to say it; more such people will come.
+- Standard checked: the card's „შვებულება“ approver (`leave_manager_id`) - one person only, and Odoo rewrites it
+  whenever the manager changes, so the code ignores it when it equals a chart head; the type's validation
+  (`leave_validation_type`) is per type, not per employee.
+- Decision: `hr.employee.sh_leave_approver_ids` (many2many `res.users`, HR only), on the card next to the
+  approvers. Filled -> exactly these people give the first approval (all of them, a person on leave replaced by his
+  deputy), then the type's responsible (the director's assistant); only the assistant in the list -> one approval.
+  Empty -> the chart rules as before. 19.0.1.69.0.
+- Consequences: the second approver stays one for all (the type's responsible); requests already waiting keep the
+  approvers they were created with until they are changed.

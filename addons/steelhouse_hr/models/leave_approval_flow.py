@@ -2,6 +2,9 @@
 
 - first approval ("პირველი დამტკიცება"): the head(s) of the employee's unit right under the company
   (2026-11-24: not the heads of the boxes inside it) - equal heads all approve;
+- 2026-12-02 (D-22): the card's "შვებულების დამმტკიცებლები" list, filled by HR, wins over everything below:
+  those people (all of them) give the first approval, then the type's responsible; when the list is only the
+  final approver himself, one approval is enough; empty list - the rules below;
 - the employee card's time off approver ("სამუშაო ინფორმაცია" - "დამმტკიცებლები" - "შვებულება"), set by
   HR in advance, wins when it is someone outside the chart's heads (e.g. მარიამ პაპაშვილი -> სოფიკო ერაძე);
   an employee without a head is approved by that person; nobody there -> the request is not created
@@ -41,7 +44,8 @@ class HrLeave(models.Model):
     def _compute_sh_no_head(self):
         for leave in self:
             employee = leave.employee_id.sudo()
-            leave.sh_no_head = bool(employee) and not employee._sh_heads() and not leave._sh_is_founder()
+            leave.sh_no_head = (bool(employee) and not employee.sh_leave_approver_ids
+                                and not employee._sh_heads() and not leave._sh_is_founder())
 
     @api.depends('employee_id', 'holiday_status_id', 'state')
     def _compute_sh_approval_path(self):
@@ -87,6 +91,10 @@ class HrLeave(models.Model):
         """First approvers (also before the request is saved; a head on leave -> his deputy)."""
         employee = self.employee_id.sudo()
         final = self._sh_final_users()
+        explicit = employee.sh_leave_approver_ids
+        if explicit:
+            # HR's list on the card (D-22): exactly these people, a person on leave -> his deputy
+            return self._sh_with_deputies(explicit, employee)
         if self.validation_type == 'both' and self._sh_is_founder():
             return final
         unit_heads, chain = self._sh_unit_heads(employee)
@@ -101,14 +109,19 @@ class HrLeave(models.Model):
             base = card
         else:
             base = heads or card
+        result = self._sh_with_deputies(base, employee)
+        if self.validation_type == 'both' and result & final:
+            return result & final
+        return result
+
+    def _sh_with_deputies(self, users, employee):
+        """The approvers, each one on leave today replaced by his deputy."""
         result = self.env['res.users']
-        for user in base:
+        for user in users:
             head = user.sudo().employee_id
             absence = head and head._sh_current_absence()
             deputy = absence and absence._sh_deputy_for(employee)
             result |= deputy.user_id if deputy and deputy.user_id and deputy != employee else user
-        if self.validation_type == 'both' and result & final:
-            return result & final
         return result
 
     def _sh_single_final(self, user):
@@ -282,6 +295,15 @@ class HrEmployee(models.Model):
     # the employee's time off requests - only for the allocation rule `rule_hr_leave_allocation_approver_read`
     # (whoever approves his time off sees his days balance); no column
     sh_leave_ids = fields.One2many('hr.leave', 'employee_id', string='შვებულებები')
+    # D-22 (2026-12-02): HR names the first approvers of this employee's time off by hand; Odoo's own
+    # "შვებულება" approver is one person and is rewritten whenever the manager changes, so it cannot say this
+    sh_leave_approver_ids = fields.Many2many(
+        'res.users', 'sh_hr_employee_leave_approver_rel', 'employee_id', 'user_id',
+        string='შვებულების დამმტკიცებლები', groups='hr.group_hr_user',
+        domain=[('share', '=', False)],
+        help="შეავსეთ მხოლოდ მაშინ, როცა სტრუქტურით გამოთვლილი დამმტკიცებელი არ გამოდგება. "
+             "ჩაწერილი ადამიანები (ყველა) ამტკიცებენ პირველ საფეხურზე, შემდეგ - დირექტორის ასისტენტი. "
+             "თუ აქ მხოლოდ დირექტორის ასისტენტია - საკმარისია ერთი დასტური. ცარიელი - სტრუქტურის მიხედვით.")
 
 
 class HrLeaveAllocation(models.Model):
