@@ -255,3 +255,29 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   Empty -> the chart rules as before. 19.0.1.69.0.
 - Consequences: the second approver stays one for all (the type's responsible); requests already waiting keep the
   approvers they were created with until they are changed.
+
+### D-23: Every employee can choose any department when creating a task
+- Date: 2026-12-02. Status: accepted (owner, in chat). Changes the project part of the visibility rules.
+- Context: on the form of a new task the field „დეპარტამენტი“ listed only the boards the user could read (his own
+  department, the ones he heads or was given, the ones with a job of his), so a task for another department
+  could be created only through „თანმიმდევრობა“ (which works as superuser). The owner: every user must be able to
+  choose the department and the main responsible. The responsible was already free (any internal user).
+- Standard checked: record rules - the list of a many2many field is limited by the read rule of
+  `project.project`; a domain or context on the field cannot widen it. Configuration (the rule) is enough, no code.
+- Decision: the global rule `rule_sh_project_department` gets one more leaf `('sh_is_department', '=', True)`:
+  every internal user reads every department board. The task rules are unchanged. 19.0.1.195.0.
+- Consequences: every department board is listed for everyone in „დეპარტამენტები“ and in the department filters;
+  a board of another department shows only the tasks the user may see (usually none). Concrete projects stay
+  limited as before. Changing the department or the responsible of a saved task is unchanged (D-17).
+
+### D-24: The reviewers of a task are chosen on the form, not only by administrators
+- Date: 2026-12-02. Status: accepted (owner, in chat).
+- Context: „შემმოწმებლები“ was read-only on the task form for everyone but administrators (`readonly="not
+  sh_is_admin"`); the creator became the reviewer and could not name anyone else. The owner: users must be able to
+  change it.
+- Standard checked: the restriction was only the `readonly` attribute of our own view - no code, no rule.
+- Decision: the attribute is removed. Whoever creates a task chooses the reviewers (left empty - the creator, as
+  before); on a saved task the field follows the general edit rule (D-17): main responsible, reviewer, administrator.
+  19.0.1.196.0.
+- Consequences: a reviewer can hand the review to someone else and, if he is nothing else on the task, then no
+  longer edits it (he still sees it when he created it).

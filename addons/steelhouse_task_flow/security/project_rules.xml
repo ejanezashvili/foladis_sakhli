@@ -8,8 +8,8 @@
            the jobs opened to them by "დამატებით ხედავენ" on a task (sh_job_viewer_ids),
            the jobs of the people given to them on "დავალებების ხილვა" (subordinates included when
            ticked) and every task of the departments given to them there;
-         - department projects: their own department, the ones they head, the ones given to them,
-           the ones with a job of theirs;
+         - department projects: all of them (D-23) - anyone creating a task chooses any department
+           in the field "დეპარტამენტი"; the tasks on a board stay limited by the task rule;
          - concrete projects: the ones with a job of theirs, the project manager, the head of a
            department working in it, or a department given to them.
          Being an employee of the department does not show its tasks. -->
@@ -60,8 +60,9 @@
         <field name="global" eval="True"/>
         <field name="perm_create" eval="False"/>
         <field name="domain_force">[(1, '=', 1)] if user.has_group('project.group_project_manager') or user.share or user.sh_see_all_tasks else [
-            '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|',
+            '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|', '|',
             ('is_template', '=', True),
+            ('sh_is_department', '=', True),
             ('task_ids.sh_job_viewer_ids', 'in', user.id),
             ('sh_task_ids.sh_job_viewer_ids', 'in', user.id),
             ('task_ids.sh_party_user_ids', 'in', user.sh_see_user_all_ids.ids),

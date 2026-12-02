@@ -39,9 +39,9 @@
                                required="not project_id" widget="many2many_avatar_user"/>
                         <field name="role_ids" invisible="not has_project_template or is_template" widget="many2many_tags"
                                options="{'color_field': 'color', 'no_create_edit': True}" placeholder="Assign at project creation"/>
-                        <!-- set automatically (the creator of the task); only admins change it -->
-                        <field name="reviewer_ids" widget="many2many_avatar_user" options="{'no_create': True, 'no_quick_create': True}" invisible="is_template"
-                               readonly="not sh_is_admin"/>
+                        <!-- left empty - the creator of the task (models/task_approvals.py). Chosen by whoever
+                             creates the task; on a saved task by those who may edit it (task_edit_lock.py) - D-24 -->
+                        <field name="reviewer_ids" widget="many2many_avatar_user" options="{'no_create': True, 'no_quick_create': True}" invisible="is_template"/>
                         <!-- people let in to this one job (models/task_visibility.py); they only see it -->
                         <field name="sh_extra_viewer_ids" widget="many2many_avatar_user" invisible="is_template"
                                options="{'no_create': True, 'no_quick_create': True}"/>
