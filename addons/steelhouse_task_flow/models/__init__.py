@@ -36,3 +36,4 @@ from . import task_start_request
 from . import task_chat_progress
 from . import task_handover
 from . import task_department
+from . import task_one_assignee

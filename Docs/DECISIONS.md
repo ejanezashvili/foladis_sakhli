@@ -281,3 +281,15 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   19.0.1.196.0.
 - Consequences: a reviewer can hand the review to someone else and, if he is nothing else on the task, then no
   longer edits it (he still sees it when he created it).
+
+### D-25: A sub-task and a sequence step have one assignee
+- Date: 2026-12-04. Status: accepted (owner, in chat: „ქვედავალების შემსრულებელი შესაძლებელია იყოს მხოლოდ 1 ადამიანი“).
+- Context: steps of a sequence were saved with two or more „შემსრულებლები“ (e.g. SAL-0023); the step pop-up of
+  „თანმიმდევრობა“ added the chosen responsible to the assignees instead of replacing the person.
+- Standard checked: `project.task.user_ids` is a many2many with no setting for a maximum; the form widget
+  `many2many_avatar_user` has no limit option; an automated action cannot refuse a save with a message.
+- Decision: `models/task_one_assignee.py` - a constraint on `user_ids`: a task with `parent_id` or `sh_is_step` is
+  saved with at most one assignee (error on save); skipped for internal flows (`sh_flow_internal`). The step pop-up
+  replaces the assignee of a step with the chosen responsible. Main tasks keep several assignees. 19.0.1.197.0.
+- Consequences: steps saved before the rule keep their assignees until someone edits them - then one must be
+  removed; a task that has several assignees and is later linked into a sequence is not checked.

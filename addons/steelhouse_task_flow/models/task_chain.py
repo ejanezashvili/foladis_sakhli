@@ -402,7 +402,9 @@ class ProjectTask(models.Model):
         }
         if project != task.project_id:
             write_vals['project_id'] = project.id
-        if user_id and user_id not in task.user_ids.ids:
+        if user_id and (task.sh_is_step or task.parent_id) and task.user_ids.ids != [user_id]:
+            write_vals['user_ids'] = [(6, 0, [user_id])]  # a step has one assignee (task_one_assignee.py)
+        elif user_id and user_id not in task.user_ids.ids:
             write_vals['user_ids'] = [(4, user_id)]
         # sh_dept_chosen: the department in the form is the choice (models/task_department.py)
         task.with_context(sh_flow_internal=True, sh_dept_chosen=True).write(write_vals)
