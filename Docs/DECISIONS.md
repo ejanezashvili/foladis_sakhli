@@ -307,3 +307,20 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   `web.layout` (login page too) and removes Odoo's from `web.webclient_bootstrap`. Pictures: `static/img/app_icon`
   (drawn from the owner's photo of the mark, rendered sharp). 19.0.1.200.0.
 - Consequences: a phone that already has the old icon keeps it - remove it from the home screen and add the site again.
+
+### D-27: The people of the steps are assignees of the main task
+- Date: 2026-12-04. Status: accepted (owner, in chat, after the mockup on real screens: „კარგია გააკეთე“; removal rule
+  „ა2“; existing tasks: all of them, Excel imports included, with an easy undo per task).
+- Context: the main task of a sequence listed only the people put on by hand (e.g. ADM-0132: one assignee, 12 steps
+  done by 12 other people); 11 open main tasks missed the people of their steps.
+- Standard checked: `project.task` dependencies (`depend_on_ids`) do not touch `user_ids`; an automated action on
+  "updated" cannot follow the chain to its end nor tell who came from a step (needed to take them off again and to undo).
+- Decision: `models/task_step_assignees.py` - after a write / create / delete that changes a step's assignees, the links
+  or the state, the main task (`_sh_chain_main`) gets the people of its open steps; each one is written in the new
+  model `steelhouse.task.step.assignee`; a person no longer on any open step is taken off only if he came from a step
+  (ა2). No reason dialog; the change log gets the reason „ნაბიჯიდან ავტომატურად“. Steps do not take the main task's
+  assignees (unchanged). Tags from a step are green with „⛓“ (widget `sh_assignees`). Existing open main tasks filled
+  on upgrade (`migrations/19.0.1.201.0`, source „backfill“). Undo: `deploy/revert_step_assignees.py` (task numbers or
+  a department) - takes off the logged people and sets `sh_step_auto_off`. 19.0.1.201.0.
+- Consequences: a person taken off the main task by hand comes back while he is still on an open step; added
+  assignees see the task and join its chat; repeated copies keep the marks.

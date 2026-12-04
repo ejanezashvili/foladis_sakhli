@@ -27,4 +27,25 @@
         </Dialog>
     </t>
 
+    <!-- D-27: a person of a step cannot be taken off the main task; this says where he is -->
+    <t t-name="steelhouse_task_flow.StepWarnDialog">
+        <Dialog title="'⛓ შემსრულებელი თანმიმდევრობაშია'" size="'md'">
+            <div class="o_sh_step_warn">
+                <p class="mb-2"><b t-esc="props.user"/> ამ დავალების თანმიმდევრობაში ნაბიჯის შემსრულებელია:</p>
+                <div t-foreach="props.steps" t-as="step" t-key="step_index" class="o_sh_step_warn_step mb-2" style="background:#f1edf4;border-left:4px solid #714b67;border-radius:6px;padding:8px 12px">
+                    ⛓ <b t-esc="step.number"/> „<t t-esc="step.name"/>“ <span class="text-muted">· <t t-esc="step.stage"/></span>
+                </div>
+                <p class="mt-3 mb-1">მთავარი დავალებიდან ვერ მოიხსნება, სანამ ნაბიჯს ასრულებს. მოსახსნელად ჯერ ჩანართ <b>„თანმიმდევრობაში“</b>:</p>
+                <ul class="mb-1">
+                    <li>ნაბიჯზე შეცვალეთ შემსრულებელი, ან</li>
+                    <li>ნაბიჯი მოხსენით / გააუქმეთ.</li>
+                </ul>
+                <p class="text-muted small mb-0">ამის შემდეგ ის მთავარი დავალებიდანაც ავტომატურად მოიხსნება.</p>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="props.close">გასაგებია</button>
+            </t>
+        </Dialog>
+    </t>
+
 </templates>

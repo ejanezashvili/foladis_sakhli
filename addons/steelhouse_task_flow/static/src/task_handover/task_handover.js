@@ -55,6 +55,12 @@ export class ShHandoverDialog extends Component {
     }
 }
 
+export class ShStepWarnDialog extends Component {
+    static template = "steelhouse_task_flow.StepWarnDialog";
+    static components = { Dialog };
+    static props = { user: String, steps: Array, close: Function };
+}
+
 export class ShResponsibleField extends Many2OneAvatarUserField {
     static template = "steelhouse_task_flow.ResponsibleField";
 
@@ -136,6 +142,16 @@ export class ShAssigneesField extends Many2ManyTagsAvatarUserField {
         };
     }
 
+    // D-27: a person put on from a step of the sequence is marked "⛓" (green)
+    getTagProps(record) {
+        const props = super.getTagProps(...arguments);
+        const fromStep = this.props.record.data.sh_step_user_ids?.currentIds || [];
+        if (fromStep.includes(record.resId)) {
+            return { ...props, text: props.text + " ⛓", colorIndex: 10 };
+        }
+        return props;
+    }
+
     get shAsks() {
         const { record, name } = this.props;
         return record.resId && !record.data.is_template && record.data[name].records.length > 0;
@@ -156,6 +172,23 @@ export class ShAssigneesField extends Many2ManyTagsAvatarUserField {
     }
 
     async deleteTag(id) {
+        // D-27: a person who came from a step stays while he is on an open step
+        const { record, name } = this.props;
+        const rec = record.data[name].records.find((r) => r.id === id);
+        const fromStep = record.data.sh_step_user_ids?.currentIds || [];
+        if (rec && record.resId && fromStep.includes(rec.resId)) {
+            const steps = await this.env.services.orm.call("project.task", "sh_step_steps_of_user", [
+                [record.resId],
+                rec.resId,
+            ]);
+            if (steps.length) {
+                this.env.services.dialog.add(ShStepWarnDialog, {
+                    user: rec.data.display_name || "",
+                    steps,
+                });
+                return;
+            }
+        }
         if (!this.shAsks) {
             return super.deleteTag(id);
         }
@@ -170,6 +203,7 @@ registry.category("fields").add("sh_assignees", {
     fieldDependencies: [
         { name: "sh_handover_reason", type: "char" },
         { name: "is_template", type: "boolean" },
+        { name: "sh_step_user_ids", type: "many2many", relation: "res.users" },
     ],
     extractProps(staticInfo, dynamicInfo) {
         // no "assign to me" shortcut: it would change the field without the reason
