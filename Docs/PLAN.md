@@ -80,7 +80,10 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-12-03: `steelhouse_task_flow` 195-196 (D-23, D-24) committed and pushed after a teammate's 5 commits (`steelhouse_hr` 69, D-22 - our numbers moved to D-23 / D-24); not deployed / not checked on the server (no VPN); training files in `Docs/` left untracked (attendance sheet - personal data);
+Last session 2026-12-03: user manuals one per app in `Docs/სახელმძღვანელო/` (+ „Odoo პროგრამა კომპიუტერზე“, „Odoo ტელეფონზე“ with drawn phone screens), teammate's style applied to all;
+next: owner checks the manuals; HTTPS for tasks.poladissakhli.ge (`deploy/https/`, needs owner OK) - then push + Android „Install app“; desktop manual still shows the IP;
+watch out: შვებულება manual has one yellow placeholder (სურ. 20); თანამშრომლები manual may keep admin leftovers (TOC, refs 2.3-2.6) - owner edits it.
+Session before, 2026-12-03: `steelhouse_task_flow` 195-196 (D-23, D-24) committed and pushed after a teammate's 5 commits (`steelhouse_hr` 69, D-22 - our numbers moved to D-23 / D-24); not deployed / not checked on the server (no VPN); training files in `Docs/` left untracked (attendance sheet - personal data);
 next: check the server version, deploy 196 with a backup, look at it as a demo user;
 Session before, 2026-12-02: `steelhouse_task_flow` 186-194 on the server and in git (D-19, D-20, D-21: whole card lists, „მთავარი დავალებები“, own step in the sequence and on the card, short chat message, app „დავალებების მართვა“); training task ADM-0132 with 12 steps made, user შალვა თეთრაძე added; 56 test tasks deleted (backups in `/var/backups/odoo`, `*_before_*`);
 next: look at 186-194 in the browser as demo users, then the owner's answers on the open items of Milestone 1;
