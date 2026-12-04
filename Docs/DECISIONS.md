@@ -295,3 +295,15 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   removed; a task that has several assignees and is later linked into a sequence is not checked.
 - Update 2026-12-04 (19.0.1.198.0, owner in chat): on the form a second person picked for a sub-task / step
   replaces the first one (onchange with a notice) instead of failing on save.
+
+### D-26: The app icon is the company's mark
+- Date: 2026-12-04. Status: accepted (owner, in chat: picked variant 1 - the four-square mark on dark blue - „ეს დააყენე, ოღონდ კარგი ხარისხის“).
+- Context: added to a phone's home screen, the site showed a grey letter / Odoo's icon instead of ფოლადის სახლი's.
+- Standard checked: Odoo 19 has the parameter `web.web_app_name` (name only); the manifest icons, the iPhone
+  `apple-touch-icon` and the offline page picture are fixed paths under `web/static/img` - no setting, no
+  automated action, no OCA module installed here for it.
+- Decision: `controllers/app_icon.py` inherits `WebManifest` (icons 192/512/1024, theme colour #0f2a4a, offline page
+  picture) and sends `/apple-touch-icon.png` to the icon; `views/app_icon_templates.xml` adds the iPhone icon to
+  `web.layout` (login page too) and removes Odoo's from `web.webclient_bootstrap`. Pictures: `static/img/app_icon`
+  (drawn from the owner's photo of the mark, rendered sharp). 19.0.1.200.0.
+- Consequences: a phone that already has the old icon keeps it - remove it from the home screen and add the site again.

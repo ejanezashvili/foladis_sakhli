@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- the app icon on an iPhone's home screen (D-26, controllers/app_icon.py): every page, the login page too -->
+    <template id="sh_layout_app_icon" inherit_id="web.layout" name="ფოლადის სახლი - აპლიკაციის ხატულა">
+        <xpath expr="//head/link[@rel='shortcut icon']" position="after">
+            <link rel="apple-touch-icon" href="/steelhouse_task_flow/static/img/app_icon/app_icon_ios.png"/>
+        </xpath>
+    </template>
+    <!-- the backend page had Odoo's own iPhone icon -->
+    <template id="sh_webclient_app_icon" inherit_id="web.webclient_bootstrap" name="ფოლადის სახლი - ხატულა (backend)">
+        <xpath expr="//link[@rel='apple-touch-icon']" position="replace"/>
+    </template>
+</odoo>
