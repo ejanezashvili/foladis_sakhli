@@ -7,7 +7,8 @@ for the reason (static/src/task_handover); a change made on a form without a rea
 - The former responsible stops seeing the task - unless he still takes part in the job (assignee,
   reviewer, creator, another step) - and leaves its shared chat.
 - Assignees ("შემსრულებლები") changed on the form by those who may edit the task: the reason is
-  asked when the task is saved (a task that had no assignees - no reason), and the change is logged
+  asked at once in the same dialog (widget "sh_assignees"; changed elsewhere - when the task is saved;
+  a task that had no assignees - no reason), and the change is logged
   the same way (kind "assignee": one row per person taken off / put on).
 - Every change of the main responsible, whichever way it was made, is kept in
   `steelhouse.task.responsible.change` (who, when, from whom, to whom, why): the report

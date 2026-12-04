@@ -1,4 +1,8 @@
 import {
+    Many2ManyTagsAvatarUserField,
+    many2ManyTagsAvatarUserField,
+} from "@mail/views/web/fields/many2many_avatar_user_field/many2many_avatar_user_field";
+import {
     Many2OneAvatarUserField,
     many2OneAvatarUserField,
 } from "@mail/views/web/fields/many2one_avatar_user_field/many2one_avatar_user_field";
@@ -10,7 +14,9 @@ import { FormController } from "@web/views/form/form_controller";
 
 // Task form, field "მთავარი პასუხისმგებელი": choosing another person on a saved task asks for the
 // reason first; with the reason given the task is handed over at once (saved), without it nothing
-// changes. Changed assignees ("შემსრულებლები"): the same dialog opens when the task is saved.
+// changes. Assignees ("შემსრულებლები"): adding or removing a person on a saved task that already has
+// assignees asks for the reason at once, the same way (widget "sh_assignees"); a change made some
+// other way (e.g. the list) is asked for when the task is saved.
 // The server refuses a change without a reason as well (models/task_handover.py).
 
 export class ShHandoverDialog extends Component {
@@ -108,6 +114,66 @@ registry.category("fields").add("sh_responsible", {
     extractProps(staticInfo, dynamicInfo) {
         // no "assign to me" shortcut: it would change the field without the reason
         return { ...many2OneAvatarUserField.extractProps(staticInfo, dynamicInfo), withCommand: false };
+    },
+});
+
+// Field "შემსრულებლები" on the task form: a person added or removed on a saved task that already has
+// assignees - the reason is asked first; with it the change is saved at once, without it nothing changes.
+// The first assignees of a task need no reason.
+export class ShAssigneesField extends Many2ManyTagsAvatarUserField {
+    setup() {
+        super.setup();
+        const update = this.update;
+        this.update = (recordlist) => {
+            const list = (recordlist || []).filter(
+                (element) => !this.tags.some((record) => record.resId === element.id)
+            );
+            if (!list.length || !this.shAsks) {
+                return update(recordlist);
+            }
+            const names = list.map((r) => r.display_name || r.name || "").join(", ");
+            this.shAskReason("+ " + names, () => update(list));
+        };
+    }
+
+    get shAsks() {
+        const { record, name } = this.props;
+        return record.resId && !record.data.is_template && record.data[name].records.length > 0;
+    }
+
+    shAskReason(what, change) {
+        const { record } = this.props;
+        this.env.services.dialog.add(ShHandoverDialog, {
+            title: "შემსრულებლების შეცვლა",
+            note: what + ". მოხსნილი შემსრულებელი დავალებას ვეღარ ნახავს; ცვლილება და მიზეზი ინახება რეპორტში.",
+            button: "შენახვა",
+            confirm: async (reason) => {
+                await change();
+                await record.update({ sh_handover_reason: reason });
+                await record.save();
+            },
+        });
+    }
+
+    async deleteTag(id) {
+        if (!this.shAsks) {
+            return super.deleteTag(id);
+        }
+        const tag = this.props.record.data[this.props.name].records.find((r) => r.id === id);
+        this.shAskReason("- " + (tag?.data.display_name || ""), () => super.deleteTag(id));
+    }
+}
+
+registry.category("fields").add("sh_assignees", {
+    ...many2ManyTagsAvatarUserField,
+    component: ShAssigneesField,
+    fieldDependencies: [
+        { name: "sh_handover_reason", type: "char" },
+        { name: "is_template", type: "boolean" },
+    ],
+    extractProps(staticInfo, dynamicInfo) {
+        // no "assign to me" shortcut: it would change the field without the reason
+        return { ...many2ManyTagsAvatarUserField.extractProps(staticInfo, dynamicInfo), withCommand: false };
     },
 });
 

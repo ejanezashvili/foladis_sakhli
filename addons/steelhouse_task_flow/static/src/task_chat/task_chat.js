@@ -17,7 +17,10 @@ export class TaskChatButton extends Component {
 
     async onClick() {
         const record = this.props.record;
-        if (record.isNew || (await record.isDirty())) {
+        // only a task that is not saved yet is saved first; unsaved edits of a saved task stay on the
+        // form - saving them here could be refused (a person who may not edit the task) and the chat
+        // would not open
+        if (record.isNew) {
             if (!(await record.save())) {
                 return;
             }

@@ -36,7 +36,7 @@
                         <field name="sh_responsible_id" widget="sh_responsible" options="{'no_create': True}"
                                invisible="is_template" readonly="not sh_can_handover"/>
                         <field name="user_ids" class="o_task_user_field" options="{'no_open': True, 'no_quick_create': True}"
-                               required="not project_id" widget="many2many_avatar_user"/>
+                               required="not project_id" widget="sh_assignees"/>
                         <field name="role_ids" invisible="not has_project_template or is_template" widget="many2many_tags"
                                options="{'color_field': 'color', 'no_create_edit': True}" placeholder="Assign at project creation"/>
                         <!-- left empty - the creator of the task (models/task_approvals.py). Chosen by whoever

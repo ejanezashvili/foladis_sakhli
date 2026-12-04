@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-03, commit: 5265772 -->
+<!-- last-synced: 2026-12-04, commit: 0e43a6a -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -293,3 +293,5 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   replaces the assignee of a step with the chosen responsible. Main tasks keep several assignees. 19.0.1.197.0.
 - Consequences: steps saved before the rule keep their assignees until someone edits them - then one must be
   removed; a task that has several assignees and is later linked into a sequence is not checked.
+- Update 2026-12-04 (19.0.1.198.0, owner in chat): on the form a second person picked for a sub-task / step
+  replaces the first one (onchange with a notice) instead of failing on save.
