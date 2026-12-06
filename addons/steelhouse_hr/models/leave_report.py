@@ -3,6 +3,10 @@ filters (period, department, employee, statuses), three cuts - by month (paid / 
 by type, by status - rows by employee or by department, each row opens its requests; Excel and PDF of
 exactly what is on the screen.
 
+2026-12-06 (D-28): a fourth cut "სიით" - one line per request: first name, last name (the name split at the first
+space), position (`job_id`, else `job_title`), period, status and the direct head's approval (the first approval:
+who approved, who is still awaited, refused).
+
 Days are counted inside the period: a request spanning several months is split by its days (unpaid -
 "კალენდარული დღეებით" - every calendar day, other types the employee's working days without public
 holidays; the request's own total is kept, so half days stay right)."""
@@ -25,7 +29,9 @@ STATES = [('validate', 'დამტკიცებული'), ('waiting', 'დ
           ('cancel', 'გაუქმებული')]
 STATE_OF = {'validate': 'validate', 'confirm': 'waiting', 'validate1': 'waiting', 'refuse': 'refuse',
             'cancel': 'cancel'}
-VIEWS = {'month': 'თვეების მიხედვით', 'type': 'ტიპების მიხედვით', 'state': 'სტატუსების მიხედვით'}
+VIEWS = {'month': 'თვეების მიხედვით', 'type': 'ტიპების მიხედვით', 'state': 'სტატუსების მიხედვით', 'list': 'სიით'}
+LIST_COLUMNS = [('first_name', 'სახელი'), ('last_name', 'გვარი'), ('job', 'თანამდებობა'), ('period', 'შვებულების პერიოდი'),
+                ('state', 'სტატუსი'), ('head_approval', 'უშუალო ხელმძღვანელის დასტური')]
 
 
 class HrLeaveType(models.Model):
@@ -106,6 +112,28 @@ class ShLeaveReport(models.AbstractModel):
         weight = (leave.number_of_days or len(counted)) / len(counted)
         return {day: weight for day in counted}
 
+    @api.model
+    def _sh_head_approval(self, leave):
+        """The direct head's approval = the first approval: (text, key ok / wait / refuse / '')."""
+        leave = leave.sudo()
+        if leave.state == 'cancel':
+            return '', ''
+        if leave.state == 'refuse':
+            return '✖ უარყოფილია', 'refuse'
+        done = leave.sh_head_approved_user_ids
+        if leave.state == 'confirm':
+            waiting = leave.with_context(sh_all_heads=True)._get_responsible_for_approval() - done
+            parts = []
+            if done:
+                parts.append('✔ ' + ', '.join(done.mapped('name')))
+            if waiting:
+                parts.append('⏳ ელოდება: ' + ', '.join(waiting.mapped('name')))
+            return ' · '.join(parts) or '⏳ ელოდება', 'wait'
+        names = done.mapped('name')
+        if leave.first_approver_id and leave.first_approver_id.name not in names:
+            names.append(leave.first_approver_id.name)
+        return '✔ ' + (', '.join(names) or 'დადასტურებულია'), 'ok'
+
     # ------------------------------------------------------------------ data
     @api.model
     def sh_lists(self):
@@ -149,6 +177,7 @@ class ShLeaveReport(models.AbstractModel):
         kinds_used, types_used = set(), {}
         kpi = dict({k: 0.0 for k, _l in KINDS}, days=0.0, other=0.0)
         employees_used = set()
+        list_items = []
         for leave in leaves:
             days = {d: w for d, w in self._sh_leave_days(leave, cache).items() if date_from <= d <= date_to}
             if not days:
@@ -172,7 +201,7 @@ class ShLeaveReport(models.AbstractModel):
             elif p['view'] == 'type':
                 types_used[leave.holiday_status_id.id] = leave.holiday_status_id.name
                 cells['t%s' % leave.holiday_status_id.id] = in_period
-            else:
+            elif p['view'] == 'state':
                 cells[state] = in_period
             for col, value in cells.items():
                 row['values'][col] = row['values'].get(col, 0.0) + value
@@ -182,7 +211,7 @@ class ShLeaveReport(models.AbstractModel):
                 kpi['days'] += in_period
                 kpi[kind] += in_period
             employees_used.add(employee.id)
-            row['items'].append({
+            item = {
                 'id': leave.id,
                 'employee': employee.name,
                 'type': leave.holiday_status_id.name,
@@ -192,7 +221,19 @@ class ShLeaveReport(models.AbstractModel):
                 'state': dict(STATES).get(state, state),
                 'state_key': state,
                 'approvers': ', '.join(n for n in (leave.first_approver_id.name, leave.second_approver_id.name) if n),
-            })
+            }
+            row['items'].append(item)
+            if p['view'] == 'list':
+                first, _sp, last = (employee.name or '').strip().partition(' ')
+                head_text, head_key = self._sh_head_approval(leave)
+                item.update({
+                    'first_name': first, 'last_name': last.strip(),
+                    'job': employee.job_id.name or employee.job_title or '',
+                    'period': '%s (%s, %s დღე)' % (item['dates'], item['type'], _num(leave.number_of_days) or '0'),
+                    'head_approval': head_text, 'head_key': head_key,
+                    'sort': (leave.request_date_from, employee.name or ''),
+                })
+                list_items.append(item)
 
         # columns
         groups, columns = [], []
@@ -211,8 +252,11 @@ class ShLeaveReport(models.AbstractModel):
             columns = [{'key': 't%s' % t.id, 'label': t.name} for t in shown]
             columns += [{'key': 't%s' % tid, 'label': name}
                         for tid, name in sorted(types_used.items(), key=lambda x: x[1]) if tid not in shown.ids]
-        else:
+        elif p['view'] == 'state':
             columns = [{'key': k, 'label': v} for k, v in STATES]
+        else:
+            columns = [{'key': k, 'label': v} for k, v in LIST_COLUMNS]
+        list_items.sort(key=lambda i: i.pop('sort'))
 
         result_rows = sorted(rows.values(), key=lambda r: (r['label'] or ''))
         for row in result_rows:
@@ -231,6 +275,7 @@ class ShLeaveReport(models.AbstractModel):
             'kpi': {'days': round(kpi['days'], 2), 'paid': round(kpi['paid'], 2), 'unpaid': round(kpi['unpaid'], 2),
                     'employees': len(employees_used), 'requests': sum(len(r['items']) for r in result_rows)},
             'group_label': 'დეპარტამენტი' if p['group'] == 'department' else 'თანამშრომელი',
+            'list': list_items,
         }
 
     def _sh_filter_label(self, p):
@@ -267,6 +312,17 @@ class ShLeaveReport(models.AbstractModel):
         sheet = book.add_worksheet(data['view_label'][:31])
         sheet.write(0, 0, 'შვებულების რეპორტი - %s' % data['view_label'], title)
         sheet.write(1, 0, '%s · %s' % (data['period'], data['filter_label']), muted)
+        if data['params']['view'] == 'list':
+            for i, column in enumerate(data['columns']):
+                sheet.write(3, i, column['label'], head)
+            for line, item in enumerate(data['list'], 4):
+                for i, column in enumerate(data['columns']):
+                    sheet.write(line, i, item[column['key']], cell)
+            for i, width in enumerate((16, 20, 28, 46, 16, 44)):
+                sheet.set_column(i, i, width)
+            sheet.freeze_panes(4, 0)
+            book.close()
+            return self._sh_excel_download(buffer, data)
         row = 3
         first_col = 2 if data['params']['group'] == 'employee' else 1
         if data['groups']:
@@ -328,7 +384,9 @@ class ShLeaveReport(models.AbstractModel):
         sheet.set_column(3, 4, 15)
         sheet.set_column(5, 5, 34)
         book.close()
+        return self._sh_excel_download(buffer, data)
 
+    def _sh_excel_download(self, buffer, data):
         name = 'შვებულება - %s - %s.xlsx' % (data['view_label'], data['period'])
         attachment = self.env['ir.attachment'].create({
             'name': name, 'datas': base64.b64encode(buffer.getvalue()),

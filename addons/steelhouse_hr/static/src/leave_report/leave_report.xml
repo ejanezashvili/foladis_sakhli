@@ -69,7 +69,7 @@
                                 t-att-class="state.params.view === v.key ? 'active' : ''"
                                 t-on-click="() => this.setParam('view', v.key)" t-esc="v.label"/>
                     </div>
-                    <div class="o_sh_lr_seg o_sh_lr_seg_small">
+                    <div class="o_sh_lr_seg o_sh_lr_seg_small" t-if="state.params.view !== 'list'">
                         <span class="o_sh_lr_muted me-1">რიგები:</span>
                         <button t-att-class="state.params.group === 'employee' ? 'active' : ''" t-on-click="() => this.setParam('group', 'employee')">თანამშრომლები</button>
                         <button t-att-class="state.params.group === 'department' ? 'active' : ''" t-on-click="() => this.setParam('group', 'department')">დეპარტამენტები</button>
@@ -87,8 +87,28 @@
                         <div class="o_sh_lr_kpi"><b t-esc="d.kpi.requests"/><span>მოთხოვნა</span></div>
                     </div>
 
+                    <!-- "სიით": one line per request (D-28) -->
+                    <div t-if="d.params.view === 'list'" class="o_sh_lr_card o_sh_lr_tablebox">
+                        <table class="o_sh_lr_table o_sh_lr_list">
+                            <thead>
+                                <tr><th t-foreach="d.columns" t-as="c" t-key="c.key" t-esc="c.label"/></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-if="!d.list.length"><td t-att-colspan="d.columns.length" class="o_sh_lr_empty">ამ პერიოდში და ფილტრებით შვებულება არ არის.</td></tr>
+                                <tr t-foreach="d.list" t-as="it" t-key="it.id" class="o_sh_lr_row" t-on-click="() => this.openLeave(it.id)">
+                                    <td t-esc="it.first_name"/>
+                                    <td><b t-esc="it.last_name"/></td>
+                                    <td t-esc="it.job"/>
+                                    <td t-esc="it.period"/>
+                                    <td><span t-att-class="'o_sh_lr_badge o_sh_lr_st_' + it.state_key" t-esc="it.state"/></td>
+                                    <td t-att-class="'o_sh_lr_head_' + it.head_key" t-esc="it.head_approval"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
                     <!-- table -->
-                    <div class="o_sh_lr_card o_sh_lr_tablebox">
+                    <div t-else="" class="o_sh_lr_card o_sh_lr_tablebox">
                         <t t-set="emp" t-value="d.params.group === 'employee'"/>
                         <table class="o_sh_lr_table">
                             <thead>

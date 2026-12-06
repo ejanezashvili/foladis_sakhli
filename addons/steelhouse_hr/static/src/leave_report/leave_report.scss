@@ -171,3 +171,11 @@ $lr-red: #d64550;
         &.o_sh_lr_st_cancel { color: $lr-muted; background: #f1eef8; }
     }
 }
+
+// "სიით" cut (D-28): plain text columns, left aligned
+.o_sh_lr .o_sh_lr_list {
+    td, th { text-align: left; white-space: normal; }
+    .o_sh_lr_head_ok { color: #2f855a; }
+    .o_sh_lr_head_wait { color: #b7791f; }
+    .o_sh_lr_head_refuse { color: #c53030; }
+}

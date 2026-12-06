@@ -66,7 +66,19 @@
                         </tr>
                     </table>
                     <t t-set="emp" t-value="d['params']['group'] == 'employee'"/>
-                    <table class="table table-sm table-bordered" style="font-size: 8px;">
+                    <!-- "სიით": one line per request (D-28) -->
+                    <table t-if="d['params']['view'] == 'list'" class="table table-sm table-bordered" style="font-size: 8.5px;">
+                        <thead>
+                            <tr><th t-foreach="d['columns']" t-as="c" t-esc="c['label']"/></tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="d['list']" t-as="it">
+                                <td t-foreach="d['columns']" t-as="c" t-esc="it[c['key']]"/>
+                            </tr>
+                            <tr t-if="not d['list']"><td t-att-colspan="len(d['columns'])">ამ პერიოდში შვებულება არ არის.</td></tr>
+                        </tbody>
+                    </table>
+                    <table t-else="" class="table table-sm table-bordered" style="font-size: 8px;">
                         <thead>
                             <t t-if="d['groups']">
                                 <tr>

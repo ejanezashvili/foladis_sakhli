@@ -327,3 +327,17 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   a department) - takes off the logged people and sets `sh_step_auto_off`. 19.0.1.201.0.
 - Consequences: a person taken off the main task by hand comes back while he is still on an open step; added
   assignees see the task and join its chat; repeated copies keep the marks.
+
+### D-28: The time off report gets a list cut („სიით“)
+- Date: 2026-12-06. Status: accepted (owner, in chat: „გააკეთე“; format given by HR: first name, last name, position,
+  period, status, the direct head's approval - "enough for now").
+- Context: the report had three cuts (months / types / statuses) with numbers of days; HR needs a plain list of the
+  requests with the position and the head's approval.
+- Standard checked: „შვებულება → მენეჯმენტი“ list + Odoo's export (saved export template) gives employee, position,
+  dates, status and the first approver, but one name field (no first / last name), Excel only, and the equal heads'
+  partial approvals (`sh_head_approved_user_ids`) and who is still awaited are not exportable.
+- Decision: a fourth cut in the existing report (`models/leave_report.py`, `VIEWS['list']`): one line per request;
+  the name split at the first space; position = `job_id`, else `job_title`; period = dates (type, days); status;
+  the direct head's approval = the first approval: „✔ who approved“, „⏳ ელოდება: who“, „✖ უარყოფილია“ (no date).
+  Same filters; Excel and PDF of the same table. No new field or model. 19.0.1.71.0.
+- Consequences: a name of three words puts the last two in „გვარი“; a refused request does not say at which step.

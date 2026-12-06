@@ -80,7 +80,8 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-12-03: user manuals one per app in `Docs/სახელმძღვანელო/` (+ „Odoo პროგრამა კომპიუტერზე“, „Odoo ტელეფონზე“ with drawn phone screens), teammate's style applied to all;
+Last session 2026-12-06: `steelhouse_hr` 19.0.1.71.0 on the server (D-28: time off report cut „სიით“ - first name, last name, position, period, status, the direct head's approval; backup `steelhouse_20261206_1907_before_hr71_leave_list.dump`; old asset bundles deleted so the page got the new template); not committed yet.
+Session before, 2026-12-03: user manuals one per app in `Docs/სახელმძღვანელო/` (+ „Odoo პროგრამა კომპიუტერზე“, „Odoo ტელეფონზე“ with drawn phone screens), teammate's style applied to all;
 next: owner checks the manuals; HTTPS for tasks.poladissakhli.ge (`deploy/https/`, needs owner OK) - then push + Android „Install app“; desktop manual still shows the IP;
 watch out: შვებულება manual has one yellow placeholder (სურ. 20); თანამშრომლები manual may keep admin leftovers (TOC, refs 2.3-2.6) - owner edits it.
 Session before, 2026-12-03: `steelhouse_task_flow` 195-196 (D-23, D-24) committed and pushed after a teammate's 5 commits (`steelhouse_hr` 69, D-22 - our numbers moved to D-23 / D-24); not deployed / not checked on the server (no VPN); training files in `Docs/` left untracked (attendance sheet - personal data);

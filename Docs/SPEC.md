@@ -531,7 +531,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 |---|---|---|---|---|
 | `sh_report_kind` | Selection |  |  |  |
 
-- `sh.leave.report` - NEW (abstract) - `models/leave_report.py`: no fields (methods only)
+- `sh.leave.report` - NEW (abstract) - `models/leave_report.py`: no fields (methods only); cuts month / type / state / list (D-28: one line per request - first name, last name, position, period, status, the direct head's approval)
 - `report.steelhouse_hr.report_sh_leave` - NEW (abstract) - `models/leave_report.py`: no fields (methods only)
 
 **`hr.leave.type`** - MODIFIED - `models/leave_rules.py`
