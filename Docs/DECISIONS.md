@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-04, commit: 0e43a6a -->
+<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.

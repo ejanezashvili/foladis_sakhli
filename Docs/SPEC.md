@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-03, commit: 5265772 -->
+<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -390,6 +390,25 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 
 
 - `project.task` - MODIFIED - `models/task_chat_progress.py`: no fields (OdooBot progress message in the shared chat)
+- `project.task` - MODIFIED - `models/task_one_assignee.py` (D-25, 197-199): no fields; constraint `_check_sh_one_assignee` (a sub-task / step is saved with at most one assignee, skipped for `sh_flow_internal`), onchange `_onchange_sh_one_assignee` (a second person picked replaces the first)
+
+**`steelhouse.task.step.assignee`** - NEW - `models/task_step_assignees.py` (who was put on a main task from a step, D-27)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `task_id` | Many2one | yes |  | -> `project.task` (the main task), cascade |
+| `user_id` | Many2one | yes |  | -> `res.users`, cascade |
+| `source` | Selection |  |  | `auto` / `backfill` (filled once on upgrade 201) |
+| `date` | Datetime | yes |  | default now |
+
+
+**`project.task`** - MODIFIED - `models/task_step_assignees.py` (D-27, 201)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_step_auto_off` | Boolean |  |  | the rule is switched off for this main task (set by the undo `_sh_step_assignees_revert`) |
+| `sh_step_user_ids` | Many2many |  | compute `_compute_sh_step_user_ids` | -> `res.users`, the people of the open steps (green „⛓“ tags of `sh_assignees`) |
+
 
 ### Module `steelhouse_hr`
 
@@ -453,6 +472,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_head_user_ids` | Many2many |  | compute `_compute_sh_head_user_ids` | -> `res.users` |
 | `sh_under_me` | Boolean |  | compute `_compute_sh_under_me` |  |
 | `sh_extra_job_ids` | Many2many |  |  | -> `hr.job` |
+| `sh_leave_approval_path` | Char |  | compute `_compute_sh_leave_approval_path` (`leave_approval_flow.py`) | group `hr.group_hr_user`; „ახლა ამტკიცებს“ - who approves the employee's time off now (D-22 update, `steelhouse_hr` 70) |
 | `sh_leave_approver_ids` | Many2many |  |  | -> `res.users` (internal), group `hr.group_hr_user`, table `sh_hr_employee_leave_approver_rel`; filled -> exactly these people (a person on leave -> his deputy) give the first approval of the employee's time off, then the type's responsible; empty -> chart rules (D-22, `steelhouse_hr` 69) |
 
 
@@ -742,6 +762,10 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | HR names who approves one employee's time off first | the card's `leave_manager_id` (one person, rewritten when the manager changes), `leave_validation_type` (per type) | no | `hr.employee.sh_leave_approver_ids` (D-22) |
 | Every employee chooses any department on a new task | record rule on `project.project` (configuration) | yes | one more leaf in `rule_sh_project_department`, no code (D-23) |
 | The creator chooses the reviewers of a task | standard field `reviewer_ids` | yes | `readonly` removed from our own view, no code (D-24) |
+| A sub-task / a sequence step has one assignee | `user_ids` (many2many, no maximum), `many2many_avatar_user` (no limit), automated action (cannot refuse with a message) | no | constraint + onchange in `models/task_one_assignee.py` (D-25) |
+| The app icon is the company's mark | `web.web_app_name` (name only); manifest / iPhone icons are fixed paths | no | `controllers/app_icon.py` + `views/app_icon_templates.xml` (D-26) |
+| The people of the steps are assignees of the main task | dependencies do not touch `user_ids`; automated action cannot follow the chain nor undo | no | `steelhouse.task.step.assignee` + `models/task_step_assignees.py` (D-27) |
+| HR's list of time off requests with position and the head's approval | „მენეჯმენტი“ list + saved export (one name field, Excel only, no partial approvals) | partial | fourth cut „სიით“ of `sh.leave.report`, no new field (D-28) |
 
 ## Views / UI
 
@@ -881,6 +905,7 @@ Groups: no new groups. Used: `base.group_user`, `base.group_system`, `project.gr
 | task_flow | `steelhouse.task.responsible.change` | `base.group_user` | 1 | 0 | 0 | 0 |
 | task_flow | `steelhouse.task.responsible.change` | `base.group_system` | 1 | 1 | 1 | 1 |
 | task_flow | `steelhouse.project.hold.wizard` | `project.group_project_user` | 1 | 1 | 1 | 1 |
+| task_flow | `steelhouse.task.step.assignee` | `base.group_user` / `base.group_system` | 1 | 0 / 1 | 0 / 1 | 0 / 1 |
 | hr | `steelhouse.leave.delegation` | `base.group_user` | 1 | 1 | 1 | 1 |
 | hr | `steelhouse.leave.balance` | `base.group_user` | 1 | 0 | 0 | 0 |
 | project | `steelhouse.task.extension.request` | `project.group_project_user` | 1 | 1 | 1 | 0 |
@@ -911,7 +936,7 @@ Record rules
 ## Integrations
 
 - No external systems. Outgoing e-mail is not configured (SMTP pending); notifications go through Odoo Discuss.
-- Controllers: `steelhouse_hr/controllers/org_chart.py` (overrides two `hr_org_chart` routes), `controllers/thread.py` (overrides `_get_thread_with_access_for_post`, no route of its own).
+- Controllers: `steelhouse_hr/controllers/org_chart.py` (overrides two `hr_org_chart` routes), `controllers/thread.py` (overrides `_get_thread_with_access_for_post`, no route of its own), `steelhouse_task_flow/controllers/app_icon.py` (D-26: inherits `WebManifest._get_webmanifest` / `_icon_path`, routes `/apple-touch-icon.png`, `/apple-touch-icon-precomposed.png`).
 
 ## Scheduled jobs
 
@@ -940,13 +965,14 @@ Server cron (outside Odoo): `/etc/cron.d/steelhouse-backup` - backup 02:00 daily
 | task_flow | 19.0.1.180.0 | `post-migrate.py` | tasks in a „მიღებული“ stage moved to „მიმდინარე“, the emptied stages archived; `sh_work_start` filled from the first acceptance |
 | task_flow | 19.0.1.181.0 - 183.0 | - | new table `steelhouse_task_responsible_change` (+ `reason`, `kind`); earlier changes are not in it |
 | task_flow | 19.0.1.186.0 | - | `sh_main_task_id`, `sh_step_foreign` computed for every task on upgrade |
+| task_flow | 19.0.1.201.0 | `post-migrate.py` | open main tasks get the people of their open steps (`_sh_step_sync('backfill')`, D-27) |
 | hr | 19.0.1.38.0, 46.0, 54.0 | `post-migrate.py` | see the scripts |
 | hr | 19.0.1.66.0 | `post-migrate.py` | `_sh_store_approvers()` on every existing time off request |
 | hr_tasks | 19.0.1.10.0, 11.0, 15.0 | `post-migrate.py` | `_sh_defaults()` (kinds, field records, default required lists and sub-task rules); `sh_hr_kind_id` recomputed |
 | hr_tasks | 19.0.1.14.0 | `pre-migrate.py` | lawyer / accountant sub-task rules converted to chosen people |
 | hr_tasks | 19.0.1.22.0 | `pre-migrate.py`, `post-migrate.py` | `kind_id` filled on fields and sub-task rules by SQL; required fields copied from the old `sh_hrt_cfg_reqf_<kind>_rel` tables (kept, unused) to the template; built-in templates get order 1-3, settings and their XML menu items |
 
-One-off data scripts: `deploy/setup_*.py` (Odoo shell); `deploy/setup_finance_analytics_tasks.py` (48 questionnaire tasks, saved 2026-11-28); `deploy/move_steps_to_responsible_department.py` (74 open steps moved 2026-11-30, undo list on the server in `/var/backups/odoo/`); `deploy/hide_unused_menus.py` (+ the apps To-do, Contacts, Apps). The client's visibility list: `deploy/setup_task_visibility.py`.
+One-off data scripts: `deploy/setup_*.py` (Odoo shell); `deploy/setup_finance_analytics_tasks.py` (48 questionnaire tasks, saved 2026-11-28); `deploy/move_steps_to_responsible_department.py` (74 open steps moved 2026-11-30, undo list on the server in `/var/backups/odoo/`); `deploy/hide_unused_menus.py` (+ the apps To-do, Contacts, Apps); `deploy/assign_sales_control.py` (a daily „SAL-0022“ control task per sales team member, 2026-12-04); `deploy/revert_step_assignees.py` (undo of D-27 for chosen tasks or a department); `deploy/setup_contact_creation.py` (internal users imply the standard „Contact Creation“ right, 2026-12-03). The client's visibility list: `deploy/setup_task_visibility.py`.
 
 ## Tests
 
@@ -987,10 +1013,12 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 5. B-32 - B-41 (chat progress, change of the responsible / assignees with a reason, department follows the responsible, „მთავარი დავალებები“, the user's own step on the card and in the sequence) have no acceptance criterion in `Docs/PRD.md`.
 6. 19.0.1.186.0 - 194.0 were deployed on 2026-12-01 / 02 and checked by server-side reads and by the live JS / CSS bundles; in a browser only the task form (repeat fields) and „ჩემი დავალებები“ were looked at (test account) - the rest waits for a look as demo users.
 7. `_sh_home_project_ids` (190) and `_sh_home_project` answer the same question in two places - the single-user one could call the batch one.
-8. 195 - 196 (D-23, D-24) are in git (5265772); whether they are on the server was not checked on 2026-12-03 (no VPN).
+8. 195 - 196 (D-23, D-24) are in git (5265772); whether they are on the server was not checked on 2026-12-03 (no VPN). 2026-12-06: the server has `steelhouse_task_flow` 19.0.1.201.0, so they are installed.
+10. `steelhouse_hr` 71 (D-28, list cut) was checked on the server by a shell call and the Excel export; the page and the PDF were not looked at in a browser; no pending request existed to see „⏳ ელოდება“.
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-06: `steelhouse_task_flow` 197 - 201 (D-25 - D-27: `task_one_assignee.py`, `steelhouse.task.step.assignee`, `controllers/app_icon.py`, migration 201, three deploy scripts) and `steelhouse_hr.sh_leave_approval_path` (70) were missing - added.
 - 2026-12-03: `hr.employee.sh_leave_approver_ids` (`steelhouse_hr` 69, D-22) was missing from the data model - added; a teammate's commit 8f58370 had used the number D-22, so the task_flow decisions of 195 / 196 are D-23 / D-24.
 - 2026-12-02: the row of `action_sh_all_tasks` and B-37 said the page shows the viewer's own steps and the steps of another department; since 19.0.1.189.0 it shows main tasks only (D-20) - corrected. B-32 described the old long chat message - corrected (193).
 - 2026-11-30: B-2 said accepting moves a task to `accepted`; since 19.0.1.180.0 the code moves it to `in_progress` - corrected.

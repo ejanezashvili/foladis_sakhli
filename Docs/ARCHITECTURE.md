@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-03, commit: 5265772 -->
+<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
 # Architecture
 
 ## Components
@@ -73,6 +73,8 @@ Overridden entry points:
 - JS: field widget `sh_responsible` and a patch of `FormController.onWillSaveRecord` (reason dialog, `static/src/task_handover/`); the step form of `sh_task_chain` fills the department from the chosen responsible; `sh_task_chain` draws the viewer's own steps (`mine` from `sh_chain_data`) bold, opens scrolled to them and opens them as tasks (D-20); `sh_card_lists` lists every item (D-19).
 - `project.task._compute_state`, `is_blocked_by_dependences` - main task never waits; permission to start after a held step.
 - `hr_org_chart` controller routes - `steelhouse_hr/controllers/org_chart.py`.
+- `web` `WebManifest` (manifest icons, offline page picture) + `/apple-touch-icon.png` - `steelhouse_task_flow/controllers/app_icon.py`; `web.layout` / `web.webclient_bootstrap` icon links - `views/app_icon_templates.xml` (D-26).
+- `project.task.write` / `create` / `unlink` also keep the people of open steps on the main task (`task_step_assignees.py`, D-27); `user_ids` of a sub-task / step limited to one (`task_one_assignee.py`, D-25); JS widget `sh_assignees` marks them „⛓“ and warns before removing (`static/src/task_handover/`).
 - Global record rules on `project.task` and `project.project` - `security/project_rules.xml`.
 
-New models: `steelhouse.task.responsible.change` (log + report, D-17), `steelhouse.task.section`, `sh.task.flow.event`, wizards (`steelhouse.task.flow.wizard`, `steelhouse.task.final.wizard`, `steelhouse.task.template.wizard`, `steelhouse.project.hold.wizard`), `steelhouse.leave.delegation`, `steelhouse.leave.balance`, `sh.leave.report`.
+New models: `steelhouse.task.responsible.change` (log + report, D-17), `steelhouse.task.step.assignee` (D-27), `steelhouse.task.section`, `sh.task.flow.event`, wizards (`steelhouse.task.flow.wizard`, `steelhouse.task.final.wizard`, `steelhouse.task.template.wizard`, `steelhouse.project.hold.wizard`), `steelhouse.leave.delegation`, `steelhouse.leave.balance`, `sh.leave.report`.

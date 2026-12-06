@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-03, commit: 5265772 -->
+<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -80,7 +80,8 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-12-06: `steelhouse_hr` 19.0.1.71.0 on the server (D-28: time off report cut „სიით“ - first name, last name, position, period, status, the direct head's approval; backup `steelhouse_20261206_1907_before_hr71_leave_list.dump`; old asset bundles deleted so the page got the new template); not committed yet.
+Last session 2026-12-06: `steelhouse_hr` 19.0.1.71.0 on the server (D-28: time off report cut „სიით“ - first name, last name, position, period, status, the direct head's approval; backup `steelhouse_20261206_1907_before_hr71_leave_list.dump`; old asset bundles deleted so the page got the new template); committed 8a4bd85, not pushed (5 commits ahead of origin);
+next: owner looks at the „სიით“ cut in the browser (page + PDF); redraw the phone manual pictures with the new app icon (D-26) if wanted; owner should change the `odoosupport` password (sent in chat).
 Session before, 2026-12-03: user manuals one per app in `Docs/სახელმძღვანელო/` (+ „Odoo პროგრამა კომპიუტერზე“, „Odoo ტელეფონზე“ with drawn phone screens), teammate's style applied to all;
 next: owner checks the manuals; HTTPS for tasks.poladissakhli.ge (`deploy/https/`, needs owner OK) - then push + Android „Install app“; desktop manual still shows the IP;
 watch out: შვებულება manual has one yellow placeholder (სურ. 20); თანამშრომლები manual may keep admin leftovers (TOC, refs 2.3-2.6) - owner edits it.
