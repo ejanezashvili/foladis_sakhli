@@ -1,3 +1,4 @@
+<!-- last-synced: 2026-12-07, commit: aab0d22 -->
 # steelhouse_elearning - სასწავლო კურსების დამატებები (D-33)
 
 სტანდარტული eLearning-ის (`website_slides`) თავზე; კურსების საერთო პარამეტრები - `deploy/setup_elearning.py` (D-29).
@@ -32,6 +33,11 @@
   რამდენიმე პასუხს ნიშნავს და კითხვა ჩაითვლება მხოლოდ ზუსტად ყველა სწორის მონიშვნისას (`controllers/main.py`);
   გამორთვისას კითხვას ზუსტად ერთი სწორი პასუხი უნდა ჰქონდეს. ასეთი კითხვა საიტის ფანქრით არ რედაქტირდება
   (საიტის რედაქტორი ერთ სწორ პასუხს იცნობს) - მხოლოდ backend-ში.
+- **სახე** (Milestone 5, D-34, 19.0.1.18.0 - 21.0): საიტი - `static/src/website_theme/website_theme.scss` (მხოლოდ
+  `body.o_wslides_body`), `views/website_theme_templates.xml` (ყდა `sh_course_cover`, მასალის ტიპის ფილა); კურსის ყდა
+  სურათის გარეშე - კურსის ფერის (`color`, „ყდის ფერი“) გრადიენტი და „ყდის ხატულა“ (`sh_cover_icon`, `models/channel_cover.py`);
+  backend - დავალებების მართვის სახე (`static/src/backend_theme/`, მხოლოდ როცა „კურსების მართვა“ ღიაა: JS სერვისი
+  `sh_elearning_app_class` body-ზე სვამს `o_sh_elearning_app`-ს), კანბანები - `views/backend_theme_views.xml`.
 
 ## დაყენება
 `-i steelhouse_elearning` (depends: `website_slides`, `hr`, `mass_mailing_slides`).

@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: c8ab618 -->
+<!-- last-synced: 2026-12-07, commit: aab0d22 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -410,6 +410,8 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_step_user_ids` | Many2many |  | compute `_compute_sh_step_user_ids` | -> `res.users`, the people of the open steps (green „⛓“ tags of `sh_assignees`) |
 
 
+**2026-12-07 (202 - 205):** `project.task.sh_step_wait` (Boolean, compute - a step of the sequence is open, the main task cannot be accepted, `models/task_step_wait.py`, D-31); `project.project.name_create` with context `sh_task_project` creates / reuses a concrete project, `create` refuses a department board or a template to non-administrators (`models/project_project.py`, D-30); step sheet hides the main task's fields (`views/project_task_views.xml`, D-32).
+
 ### Module `steelhouse_hr`
 
 
@@ -631,6 +633,25 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 
 **`steelhouse.hr.refuse.wizard`** - NEW (transient): `task_id`, `reason` (required).
 
+### Module `steelhouse_elearning`
+
+Courses on top of standard eLearning (`website_slides`, `hr`, `mass_mailing_slides`). D-33 (features), D-34 (look). 19.0.1.21.0.
+
+| model | field / method | type | notes |
+|---|---|---|---|
+| `slide.channel` | `sh_deadline`, `sh_reminder_days` (3), `sh_reminder_sent_for` | Date / Integer / Date | `models/channel_deadline.py`; `_sh_notify_members` (Odoo notification by the user's setting), `_sh_cron_deadline_reminder` |
+| `slide.channel` | `sh_enroll_all_employees` | Boolean, compute / inverse | over `enroll_group_ids` + `base.group_user`; hidden in the form |
+| `slide.channel` | `visibility` | Selection redefined | without „link“ (`models/channel_visibility.py`) |
+| `slide.channel` | `sh_cover_icon` | Selection (cap, users, user, question, document, book, video, shield, cogs, star) | cover without image: gradient by `color` + icon, `_sh_cover_classes()` (`models/channel_cover.py`) |
+| `slide.slide` | `sh_publish_date` | Datetime | a future date keeps `is_published` off; `_sh_cron_publish_scheduled` (`models/slide_publish_date.py`) |
+| `slide.slide` | `sh_quiz_feedback` (always / after / never), `sh_quiz_feedback_after` (3) | Selection / Integer | `_sh_quiz_feedback_hidden(attempts)` (`models/slide_quiz_feedback.py`) |
+| `slide.slide` | `sh_channel_color` | Integer, related `channel_id.color` | content kanban tile |
+| `slide.question` | `sh_multiple_answers` | Boolean | several answers; constraint: off = exactly one right answer (`models/slide_question_multi.py`) |
+| `slide.channel.invite` | `sh_all_employees`, `sh_department_ids` (child_of), `sh_employee_ids`, `sh_recipient_count` | wizard fields | `action_invite` enrolls and notifies (`wizard/channel_invite_people.py`) |
+| `steelhouse.course.message` | `channel_id`, `sh_only_unfinished`, `body` (Text), `recipient_count`, `action_send` | NEW transient | replaces „Contact Attendees“ (`action_mass_mailing_attendees`) |
+
+Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens in the fullscreen player (the only place that tracks its end), a non-video documentation content is marked done on opening; `_get_slide_quiz_data` adds `sh_multiple_answers`; `slide_quiz_submit` - a several-answers question is right only with exactly all right answers, per-question result hidden by `sh_quiz_feedback`, `sh_total` / `sh_wrong` for the score line.
+
 ### Module `steelhouse_project`
 
 
@@ -767,6 +788,12 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | The people of the steps are assignees of the main task | dependencies do not touch `user_ids`; automated action cannot follow the chain nor undo | no | `steelhouse.task.step.assignee` + `models/task_step_assignees.py` (D-27) |
 | Knowledge base: videos, company information, internal rules, manuals | Knowledge (Enterprise), OCA `document_page` (no video / progress), files on the home page | yes | standard eLearning `website_slides` + `deploy/setup_elearning.py`, no code (D-29) |
 | HR's list of time off requests with position and the head's approval | „მენეჯმენტი“ list + saved export (one name field, Excel only, no partial approvals) | partial | fourth cut „სიით“ of `sh.leave.report`, no new field (D-28) |
+| Invite by department / everyone, publish switch and time, course deadline + reminder | „Add Attendees“ (partners one by one), „Auto Enroll Groups“, `is_published` on the website page, automated actions | partial | `steelhouse_elearning` (D-33) |
+| Completion only by the system; quiz answers not shown by try; several right answers | `can_self_mark_completed`, quiz shows right / wrong after every try, one answer per question; survey „Certification“ (multiple choice, separate app) | no | controller + template inherits in `steelhouse_elearning` (D-33 updates) |
+| Courses look as the owner's visuals / the task app | website theme options, backend has no per-app theme | no | SCSS + kanban / template inherits, body class only in the app (D-34) |
+| An employee creates a project from the task field | many2one quick create (needs create right) | partial | `name_create` with context + create row for users (D-30) |
+| The main task waits for its steps | dependencies „waiting“ (main task taken out of it on purpose) | no | `models/task_step_wait.py` (D-31) |
+| A step's sheet without the main task's fields | `invisible` on the inherited view | yes | view only (D-32) |
 
 ## Views / UI
 
@@ -880,6 +907,20 @@ Menus: `menu_sh_task_dashboard`, `menu_sh_approvals_root`, `menu_sh_recurring_ta
 Actions / menus: `action_sh_hr_board`, `action_sh_hr_new_vacancy` / `_hire` / `_dismissal`, `action_sh_hr_new_kind`, `action_sh_hr_task_config` (server action); app menu „კადრები“ (მოთხოვნები / ახალი მოთხოვნა / პარამეტრები - `hr.group_hr_user`); `menu_sh_hr_new_kind` „+ ახალი შაბლონი“ (`hr.group_hr_user`); the items of the templates HR creates are records made by `steelhouse.hr.kind` (no xml id).
 Assets: `static/src/hr_tasks.scss` (red * on required labels, created fields styled like the others), `static/src/hr_field_create.js` (patch of `Many2XAutocomplete`, only for `steelhouse.hr.field`: „+ ახალი ველი“ always offered - D-13), `static/src/hr_kind_menu.js` (patch of `FormController` for `steelhouse.hr.kind` / `steelhouse.hr.task.config`: after a save the top menu and the cached views reload; deleting a template returns to the settings - D-14).
 
+### Module `steelhouse_elearning`
+
+| file | xml id | model | type | inherits |
+|---|---|---|---|---|
+| `views/slide_channel_views.xml` | `view_slide_channel_form_sh_course` | `slide.channel` | extension: no „Invite“, prerequisites hidden, deadline / reminder, publish switch, „ყდის ფერი“ / „ყდის ხატულა“, „შეტყობინება მონაწილეებს“ | `website_slides.view_slide_channel_form` |
+| `views/slide_channel_views.xml` | `view_slide_slide_form_sh_publish` | `slide.slide` | extension: publish switch + time, „პასუხების ჩვენება“, article editor under the title, question list column | `website_slides.view_slide_slide_form` |
+| `views/slide_channel_views.xml` | `view_slide_question_form_sh_multiple` | `slide.question` | extension: „რამდენიმე პასუხის არჩევა“ | `website_slides.slide_question_view_form` |
+| `views/backend_theme_views.xml` | `slide_channel_view_kanban_sh_look`, `slide_slide_view_kanban_sh_look` | `slide.channel`, `slide.slide` | kanban: top colour bar, icon tile, „გამოქვეყნებულია“ pill; content tile in the course colour | standard kanbans |
+| `views/website_slides_templates.xml` | `lesson_content_quiz_question_sh_hide_correct` and the done-button templates | QWeb | no manual done, right answer not in the page, several-answers inputs | `website_slides.*` |
+| `views/website_theme_templates.xml` | `sh_course_cover`, `course_card_sh_cover`, `course_main_sh_cover`, `course_slides_list_slide_sh_type`, `course_promoted_slide_sh_cover`, `lesson_card_sh_cover` | QWeb | cover without image, content type tile | `website_slides.*` |
+| `wizard/*_views.xml` | invite window (people group), `steelhouse.course.message` form | wizard | | `website_slides.slide_channel_invite_view_form` |
+
+Assets: frontend `quiz_feedback.js` + `quiz_multi.xml` (quiz page / fullscreen), `website_theme.scss` (body `.o_wslides_body` only); embed `pdf_fit_width.js`; backend `elearning_app_class.js` (body class `o_sh_elearning_app` while „კურსების მართვა“ is open) + `backend_theme.scss` (task-app look). Course kanban labels Invited / Ongoing / Finished / Total translated in the DB + `i18n/ka/website_slides.po`.
+
 ### Module `steelhouse_project`
 
 | file | xml id | model | type | inherits | groups |
@@ -917,6 +958,8 @@ Groups: no new groups. Used: `base.group_user`, `base.group_system`, `project.gr
 | hr_tasks | `steelhouse.legal.entity`, `steelhouse.hr.subtask.rule`, `steelhouse.hr.field` | `base.group_user` / `hr.group_hr_user` | 1 | 0 / 1 | 0 / 1 | 0 / 1 |
 | hr_tasks | `steelhouse.hr.kind` | `base.group_user` / `hr.group_hr_user` | 1 | 0 / 1 | 0 / 1 | 0 / 1 |
 | hr_tasks | `steelhouse.hr.refuse.wizard` | `base.group_user` | 1 | 1 | 1 | 1 |
+| elearning | `steelhouse.course.message` | `website_slides.group_website_slides_officer` | 1 | 1 | 1 | 1 |
+| task_flow | `project.project` (`access_sh_project_project_employee_create`, D-30) | `base.group_user` | 1 | 0 | 1 | 0 |
 
 Record rules
 
@@ -937,7 +980,7 @@ Record rules
 ## Integrations
 
 - No external systems. Outgoing e-mail is not configured (SMTP pending); notifications go through Odoo Discuss.
-- Controllers: `steelhouse_hr/controllers/org_chart.py` (overrides two `hr_org_chart` routes), `controllers/thread.py` (overrides `_get_thread_with_access_for_post`, no route of its own), `steelhouse_task_flow/controllers/app_icon.py` (D-26: inherits `WebManifest._get_webmanifest` / `_icon_path`, routes `/apple-touch-icon.png`, `/apple-touch-icon-precomposed.png`).
+- Controllers: `steelhouse_hr/controllers/org_chart.py` (overrides two `hr_org_chart` routes), `controllers/thread.py` (overrides `_get_thread_with_access_for_post`, no route of its own), `steelhouse_task_flow/controllers/app_icon.py` (D-26: inherits `WebManifest._get_webmanifest` / `_icon_path`, routes `/apple-touch-icon.png`, `/apple-touch-icon-precomposed.png`), `steelhouse_elearning/controllers/main.py` (inherits `WebsiteSlides.slide_view`, `slide_quiz_submit`, `_get_slide_quiz_data`).
 
 ## Scheduled jobs
 
@@ -950,6 +993,8 @@ Record rules
 | `cron_sync_leave_approvals` | hr | 1 h | `_sh_sync_approval_activities()` |
 | `cron_quarter_allocations` | hr | 1 day | `_sh_sync_quarter_allocations()` |
 | `cron_mandatory_days_monthly` | hr | 1 day | `_sh_generate_monthly()` |
+| `ir_cron_sh_slide_publish` | elearning | 15 min | `_sh_cron_publish_scheduled()` |
+| `ir_cron_sh_course_deadline` | elearning | 1 day | `_sh_cron_deadline_reminder()` |
 | `ir_cron_deadline_notifications` | project (not installed) | - | - |
 
 Server cron (outside Odoo): `/etc/cron.d/steelhouse-backup` - backup 02:00 daily, restore test on the 2nd of each month 03:30 (`deploy/backup/`).
@@ -1005,6 +1050,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 | AC-16 | `hr.leave`, `sh_stage1_user_ids`, `steelhouse.leave.delegation`, `leave_approval_flow.py`, `security/leave_co_head_rules.xml` | shell test with rollback (2026-11-27) |
 | AC-17 | `deploy/manual_video/` | frames checked by hand |
 | - (no AC yet) | `steelhouse_hr_tasks` | shell scripts with rollback + screenshots, by hand |
+| - (no AC yet) | `steelhouse_elearning` (D-33, D-34) | shell tests with rollback, owner / HR in the browser |
 
 ## Open questions
 1. Standard-first rows marked "not recorded": the reason for custom code was not written down at the time.
@@ -1017,9 +1063,11 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 8. 195 - 196 (D-23, D-24) are in git (5265772); whether they are on the server was not checked on 2026-12-03 (no VPN). 2026-12-06: the server has `steelhouse_task_flow` 19.0.1.201.0, so they are installed.
 10. `steelhouse_hr` 71 (D-28, list cut) was checked on the server by a shell call and the Excel export; the page and the PDF were not looked at in a browser; no pending request existed to see „⏳ ელოდება“.
 11. eLearning (D-29) was checked on the server by the setup script output, the login page and `/` (headless browser), both JS bundles (`node --check`); „სასწავლო კურსები“ was not opened as an employee or as HR (no password). Regression check after the install (2026-12-07, Odoo shell as an employee and as HR, rolled back): home page, approvals, board read, sequence data, deadline report, own time off, „ჩემთან დასამტკიცებელი“, a new time off request (-> confirm) and a new task (-> „ახალი“) - all OK; `/`, `/odoo`, `/web/login` on the domain and the IP reach the login (an English browser gets the website prefix `/en/`); manifest and iPhone icon still the company's (D-26).
+12. `steelhouse_elearning` (D-33, D-34) has no acceptance criterion in `Docs/PRD.md`; the look (19.0.1.18.0 - 21.0) was checked by server-side renders and bundles only - not seen in a browser by us (no test session).
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-07: `steelhouse_elearning` (whole module, 19.0.1.0.0 - 21.0) and `steelhouse_task_flow` 202 - 205 (D-30 - D-32: `name_create`, create row on `project.project`, `task_step_wait.py`, step sheet view) were missing - added.
 - 2026-12-06: `steelhouse_task_flow` 197 - 201 (D-25 - D-27: `task_one_assignee.py`, `steelhouse.task.step.assignee`, `controllers/app_icon.py`, migration 201, three deploy scripts) and `steelhouse_hr.sh_leave_approval_path` (70) were missing - added.
 - 2026-12-03: `hr.employee.sh_leave_approver_ids` (`steelhouse_hr` 69, D-22) was missing from the data model - added; a teammate's commit 8f58370 had used the number D-22, so the task_flow decisions of 195 / 196 are D-23 / D-24.
 - 2026-12-02: the row of `action_sh_all_tasks` and B-37 said the page shows the viewer's own steps and the steps of another department; since 19.0.1.189.0 it shows main tasks only (D-20) - corrected. B-32 described the old long chat message - corrected (193).

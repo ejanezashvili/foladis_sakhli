@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: c8ab618 -->
+<!-- last-synced: 2026-12-07, commit: aab0d22 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -428,3 +428,17 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   Attendees“ (`mass_mailing_slides`, opens the e-mail marketing builder - e-mail only, templates, A/B tests) is
   replaced by a plain window `steelhouse.course.message` (text, „only unfinished“) sent as an Odoo notification -
   owner: „მხოლოდ სიტყვიერად ჩაწერონ რაც უნდათ და ის გაუშვან“.
+- Update 2026-12-07 (owner testing, 19.0.1.5.0-19.0.1.17.0):
+  - completion only by the system („თავად უნდა ნიშნავდეს პროგრამა“): the manual done circle / „Mark Done“ / „Mark To Do“ are removed from the templates; a non-video content of a documentation course is marked done on opening (standard does it for training courses only); a material with questions only after the quiz is passed;
+  - a video is opened in the fullscreen player (`?fullscreen=1`), the only place where Odoo tracks the end of a YouTube / Vimeo video;
+  - quiz feedback per material: after every try / after N tries / never („მეორე ცდაზე ყველა ჩააბარებს“); the right answer is no longer written into the page for employees; score line „N-დან M არასწორია, სწორია X%“;
+  - several-answers questions („რამდენიმე პასუხის არჩევა“): standard checked - one answer per question; survey „Certification“ supports multiple choice but is a separate app with its own editor - not used; a question is right only with exactly all right answers; a one-answer question must have exactly one right answer; such a question is edited in the backend only (the website editor knows one right answer);
+  - PDF fitted to the width; Article text edited in the backend form under the title; visibility without „link“; the course's followers limited to its members (setup script).
+
+### D-34: Courses look - the owner's visuals on the website, the task-app look in the backend
+- Date: 2026-12-07. Status: accepted (owner, in chat: „დაიწყე“ on Milestone 5; then „ისეთი როგორიც გვაქვს დავალებების მართვაში“, „რომ საერთო სურათში არ იყოს ამოვარდნილი სტილიდან“).
+- Context: the owner gave 46 mockups (`ვიზუალი/kursebi_vizualebi_v2`) of the courses pages; answers: only the courses change, other apps keep their colours; a course without an image gets a coloured cover with an icon.
+- Standard checked: website theme options (colours, fonts) change the whole site, not the eLearning layout; the backend has no per-app theme; the course image is an upload only.
+- Decision: in `steelhouse_elearning` - website: `website_theme.scss` under `body.o_wslides_body` + template inherits (cover block `sh_course_cover`, content type tile); field `slide.channel.sh_cover_icon` with the standard `color`; backend: values of `steelhouse_task_flow` task form / task card in `backend_theme.scss` under `body.o_sh_elearning_app` (a menu-service JS sets it while „კურსების მართვა“ is open), course / content kanban inherits (colour bar, icon tile, „გამოქვეყნებულია“ pill, content tile in the course colour). The first backend version (light-purple top bar, mockup tables) was replaced by the task-app look at the owner's request. 19.0.1.18.0 - 21.0.
+- Consequences: no data or flow change; a new Odoo version may move eLearning classes - the look is checked after upgrades; content kanban always shows the type tile (not the PDF thumbnail).
+

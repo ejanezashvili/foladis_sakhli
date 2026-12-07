@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: c8ab618 -->
+<!-- last-synced: 2026-12-07, commit: aab0d22 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -103,11 +103,12 @@ All in `addons/steelhouse_elearning` (SCSS + small template / view inherits); co
 - [x] 5.2 Course cover (19.0.1.18.0; the three courses set as in the visuals: violet/users, blue/user, orange/question): when a course has no image - gradient by the course colour (standard `color` field) and an
       icon (new course field „ყდის ხატულა“, a short list: people, person, question, document, cap...). Used on the
       website cards / course page and in the backend kanban.
-- [x] 5.3 Backend, eLearning only (19.0.1.20.0: owner - same look as „დავალებების მართვა“, not apart from the rest: standard top bar, task form / task card values; content kanban tile in the course colour) (m01-m23, r01-r11, c01-c02): light-purple top bar, rounded cards, coloured line on
-      top of forms, section titles with a bar, rounded tables, status pills (Joined / Finished), progress bars,
-      content kanban with type tiles. Scoped: the views get a class `o_sh_elearning`; the top bar colour changes
-      only while the „კურსების მართვა“ app is open (small JS on the menu).
-- [ ] 5.4 Check: front-end and back-end JS bundles `node --check`; side-by-side screenshots of every mockup screen
+- [x] 5.3 Backend, eLearning only (m01-m23, r01-r11, c01-c02), 19.0.1.19.0 - 21.0. Owner changed it on 2026-12-07
+      („ისეთი როგორიც დავალებების მართვაში“, „საერთო სურათში არ იყოს ამოვარდნილი“): the look of „დავალებების მართვა“ -
+      standard top bar, the task form (white rounded sheet, purple strip, section bars, filled fields, tabs) and the
+      task cards; course kanban with a colour bar, icon tile and „გამოქვეყნებულია“ pill; content kanban tile in the
+      course colour. Scoped by the body class `o_sh_elearning_app` (small JS on the menu service).
+- [ ] 5.4 Check: front-end and back-end JS bundles `node --check` (done 2026-12-07); side-by-side screenshots of every mockup screen
       by the owner / HR; other apps look unchanged.
 - Limits: real data / content stays (mockups show sample counts); English text in the mockups is shown in Georgian.
 
@@ -123,6 +124,9 @@ All in `addons/steelhouse_elearning` (SCSS + small template / view inherits); co
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-07 (2): `steelhouse_elearning` 19.0.1.0.0 - 21.0 on the server (D-33 features, D-34 look; backups `*_before_elearning_next.dump`, `*_before_ka_website_slides.dump`); website + eLearning translated (`i18n/ka`, 13 files); committed 33c44eb, aab0d22 (with 4b64c02) - not pushed;
+next: owner / HR look at the courses in the browser (website k01-k10, backend in the task-app style), test several-answers questions and the video completion (fullscreen player); HR guide for courses after the owner says so;
+watch out: we have no browser session on the server (creating one was refused) - every look check is the owner's; an upgrade that fails leaves the new files on disk with the old DB (19.0.1.19.0 broke the courses for ~2 min) - fix and redeploy at once; ტესტ ვასაძე has no known password; 2027 Christmas holiday (calendar leave id 5) still waits for HR's answer.
 Last session 2026-12-07: eLearning installed (`website_slides` + `website`, D-29; backup `steelhouse_20261207_0912_before_elearning.dump`), configured by `deploy/setup_elearning.py`: homepage `/odoo`, login page kept (`website.login_layout` off), HR = time off officers manage courses, menu „სასწავლო კურსები“, courses „ახალი თანამშრომლისთვის“ (4 PDF) and „HR-ისთვის“ (2 PDF);
 next: owner / HR open „სასწავლო კურსები“ as an employee and as HR; videos uploaded to YouTube (unlisted) or Google Drive and added by link; company info / internal rules as articles;
 watch out: a first run gave every user the eLearning officer group (all have `hr.group_hr_user`) - undone the same hour; after an upgrade of `website` run the script again (login layout); public demo pages of the website (`/contactus`...) exist.
