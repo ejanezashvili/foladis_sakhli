@@ -360,3 +360,19 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: the module `website` is hard to uninstall cleanly - backup before; the login page and `/` now go
   through the website layer; video files (mp4) cannot be uploaded - they go to YouTube (unlisted) / Google Drive and
   are added by link.
+
+### D-30: Every employee creates a concrete project on the task form
+- Date: 2026-12-07. Status: accepted (owner, in chat: „უნდა შეეძლოთ ხელით შექმნა პროექტის“).
+- Context: the field „პროექტი“ of a task (`sh_project_id`) only chose from a list (`no_create`); the list was empty -
+  no concrete project existed, and only project administrators (9 people) may create one, on a page with no menu
+  (`/odoo/sh-projects`). Employees could not put a project name on a task.
+- Standard checked: Odoo's quick create of a many2one („შექმნა …“) needs the create right on `project.project`,
+  which only „პროექტი / ადმინისტრატორი“ has; giving that group to everyone also gives every board and task.
+  A separate access row with create for all users would let them create departments and projects anywhere.
+- Decision: the field allows quick create only (`no_create_edit`, context `sh_task_project`);
+  `project.project.name_create` with that context creates the concrete project with sudo, the employee is its
+  project manager; a project with the same name (letter case aside) is reused instead of a second one. Outside
+  the field the rights are unchanged. `models/project_project.py`, `views/project_task_views.xml`. 19.0.1.202.0.
+- Consequences: a name typed differently makes a second project; an employee sees in the list only the projects
+  of `rule_sh_project_department` (his own, those with a job of his) - another one is reached by typing its
+  exact name; projects are renamed / merged by administrators on `/odoo/sh-projects`.

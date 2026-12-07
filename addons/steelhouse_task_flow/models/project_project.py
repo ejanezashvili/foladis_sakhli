@@ -1,4 +1,5 @@
-from odoo import api, fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
 
 
 class ProjectProject(models.Model):
@@ -12,6 +13,26 @@ class ProjectProject(models.Model):
         'hr.department', string='HR დეპარტამენტი', index=True,
         help="რომელ დეპარტამენტს შეესაბამება (წვდომის წესებისთვის): თანამშრომლები და ხელმძღვანელები.")
     sh_task_ids = fields.One2many('project.task', 'sh_project_id', string='პროექტის დავალებები')
+
+    @api.model
+    def name_create(self, name):
+        """D-30: on the task form every employee creates a concrete project by typing its name in the field
+        „პროექტი“ (context `sh_task_project`). Standard Odoo lets only project administrators create a
+        project, so this one case is created with sudo; the employee is its project manager. A project with
+        the same name (letter case aside) is taken instead of a second one, also when the employee does not
+        see it in the list."""
+        if not self.env.context.get('sh_task_project') or self.env.user.share:
+            return super().name_create(name)
+        name = (name or '').strip()
+        if not name:
+            raise UserError(_("ჩაწერეთ პროექტის სახელი."))
+        like = name.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_')
+        Project = self.sudo()
+        project = Project.search([('sh_is_department', '=', False), ('is_template', '=', False),
+                                  ('name', '=ilike', like)], limit=1)
+        if not project:
+            project = Project.create({'name': name, 'sh_is_department': False, 'user_id': self.env.uid})
+        return project.id, project.display_name
 
     def _sh_dept_tree_ids(self):
         """Ids of these department projects and all their sub-departments

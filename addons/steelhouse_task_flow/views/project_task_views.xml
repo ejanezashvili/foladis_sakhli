@@ -19,7 +19,7 @@
                         <field name="sh_department_project_ids" string="დეპარტამენტი" widget="many2many_tags"
                                options="{'no_create': True}" required="not is_template"
                                domain="[('active', '=', True), ('sh_is_department', '=', True), ('is_template', '=', False), '|', ('company_id', '=', False), ('company_id', '=?', company_id)]"/>
-                        <field name="sh_project_id" options="{'no_create': True}" placeholder="არ ეკუთვნის პროექტს"/>
+                        <field name="sh_project_id" options="{'no_create_edit': True}" context="{'sh_task_project': True}" placeholder="არ ეკუთვნის პროექტს"/>
                         <field name="milestone_id" placeholder="e.g. Product Launch" context="{'default_project_id': project_id}"
                                invisible="not project_id or not allow_milestones"/>
                         <field name="partner_id" widget="res_partner_many2one" class="o_task_customer_field"
