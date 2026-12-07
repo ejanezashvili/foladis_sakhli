@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
+<!-- last-synced: 2026-12-07, commit: c8ab618 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -341,3 +341,22 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   the direct head's approval = the first approval: „✔ who approved“, „⏳ ელოდება: who“, „✖ უარყოფილია“ (no date).
   Same filters; Excel and PDF of the same table. No new field or model. 19.0.1.71.0.
 - Consequences: a name of three words puts the last two in „გვარი“; a refused request does not say at which step.
+
+### D-29: Knowledge base = Odoo eLearning (`website_slides`)
+- Date: 2026-12-07. Status: accepted (owner, in chat: „ახლა გვინდა რომ elearning დავამატოთ“, content managed by HR and
+  the administrator - „კი“, „დაიწყე“).
+- Context: the company wants one place for video lessons (or links to them), useful information about the company,
+  internal rules and the user manuals.
+- Standard checked: Odoo „Knowledge“ - Enterprise only; OCA `document_page` (wiki pages, no video, no progress,
+  19.0 port not checked); files / links on the home page - no structure, no progress. eLearning (`website_slides`,
+  Community, with Georgian translation) has courses with sections, videos by link (YouTube / Google Drive / Vimeo),
+  articles, PDF documents, access for signed-in users or members only, who finished what, quizzes.
+- Decision: install the standard `website_slides` (pulls `website`, `website_mail`, `website_profile`); no custom code.
+  Configuration by `deploy/setup_elearning.py` (Odoo shell): the website's homepage is `/odoo` (employees still land
+  on the login / the backend); the login page keeps Odoo's own look (`website.login_layout` switched off); the time
+  off officers (`hr_holidays.group_hr_holidays_user` - every user has `hr.group_hr_user` here) imply the eLearning
+  officer group (they and the administrator add content); a menu „სასწავლო კურსები“ (`/slides`) for every employee; first courses with the
+  user manuals as PDF, visible to signed-in users only.
+- Consequences: the module `website` is hard to uninstall cleanly - backup before; the login page and `/` now go
+  through the website layer; video files (mp4) cannot be uploaded - they go to YouTube (unlisted) / Google Drive and
+  are added by link.

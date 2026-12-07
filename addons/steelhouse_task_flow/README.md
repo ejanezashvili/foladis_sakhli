@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
+<!-- last-synced: 2026-12-07, commit: c8ab618 -->
 # steelhouse_task_flow
 
 Task management for ფოლადის სახლი on Odoo 19.0 Community: stages with a fixed meaning, review by the author, sequences of steps across departments, hold / resume, visibility by a list, boards, home page, approvals app, reports.

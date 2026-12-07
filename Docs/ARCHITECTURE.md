@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
+<!-- last-synced: 2026-12-07, commit: c8ab618 -->
 # Architecture
 
 ## Components
@@ -12,6 +12,7 @@
 | `steelhouse_project` | `addons/steelhouse_project` | earlier task module (stages, deadline extension requests) - not installed |
 | OCA `auditlog` | `addons/oca/auditlog` | audit log of tasks, projects, users (rules loaded by `deploy/setup_auditlog.py`) |
 | OCA `web_responsive` | `addons/oca/web_responsive` | apps home screen, mobile layout |
+| eLearning (standard `website_slides` + `website`) | server, configured by `deploy/setup_elearning.py` | knowledge base: courses with the manuals (PDF), videos by link, internal rules (D-29); homepage `/odoo`, `website.login_layout` off, app „ვებსაიტი“ developer mode only |
 | Georgian translation | `i18n/ka/*.po` | standard modules' interface in Georgian (`deploy/apply_ka_translations.sh`) |
 | Setup scripts | `deploy/setup_*.py` | one-off data: structure, automation rules, task properties, visibility list (Odoo shell) |
 | Backup | `deploy/backup/` | nightly dump + filestore, monthly restore test (server cron) |

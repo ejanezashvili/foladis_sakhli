@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
+<!-- last-synced: 2026-12-07, commit: c8ab618 -->
 # ფოლადის სახლი — დავალებების მართვის სისტემა
 
 წყარო: `Docs/ფუნქციონალი (2).docx` (კლიენტის მოთხოვნები), მოთხოვნების რუკა — `Docs/გეგმა.md`.
@@ -94,3 +94,4 @@
    უფლებების აბზაცი („თანამშრომელი ხედავს მხოლოდ თავის საქმეს“) - დაფების სია ახლა ყველასთვის ერთია; დასაზუსტებელია.
 10. 2026-12-02 (`steelhouse_hr` 19.0.1.69.0, D-22): HR ბარათზე ასახელებს შვებულების პირველ დამმტკიცებლებს - AC არ აქვს.
 11. 2026-12-04 - 06 (`task_flow` 197 - 201, D-25 - D-27: one assignee on a sub-task / step, the company's app icon, step people on the main task; `steelhouse_hr` 71, D-28: time off report „სიით“ with position and the direct head's approval) - AC არ აქვს.
+12. 2026-12-07 (D-29): ცოდნის ბაზა - სტანდარტული eLearning (`website_slides`), კურსები „ახალი თანამშრომლისთვის“ და „HR-ისთვის“ - PRD-ში მოთხოვნა / AC არ არის.

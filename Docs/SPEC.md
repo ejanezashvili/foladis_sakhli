@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
+<!-- last-synced: 2026-12-07, commit: c8ab618 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -765,6 +765,7 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 | A sub-task / a sequence step has one assignee | `user_ids` (many2many, no maximum), `many2many_avatar_user` (no limit), automated action (cannot refuse with a message) | no | constraint + onchange in `models/task_one_assignee.py` (D-25) |
 | The app icon is the company's mark | `web.web_app_name` (name only); manifest / iPhone icons are fixed paths | no | `controllers/app_icon.py` + `views/app_icon_templates.xml` (D-26) |
 | The people of the steps are assignees of the main task | dependencies do not touch `user_ids`; automated action cannot follow the chain nor undo | no | `steelhouse.task.step.assignee` + `models/task_step_assignees.py` (D-27) |
+| Knowledge base: videos, company information, internal rules, manuals | Knowledge (Enterprise), OCA `document_page` (no video / progress), files on the home page | yes | standard eLearning `website_slides` + `deploy/setup_elearning.py`, no code (D-29) |
 | HR's list of time off requests with position and the head's approval | „მენეჯმენტი“ list + saved export (one name field, Excel only, no partial approvals) | partial | fourth cut „სიით“ of `sh.leave.report`, no new field (D-28) |
 
 ## Views / UI
@@ -972,7 +973,7 @@ Server cron (outside Odoo): `/etc/cron.d/steelhouse-backup` - backup 02:00 daily
 | hr_tasks | 19.0.1.14.0 | `pre-migrate.py` | lawyer / accountant sub-task rules converted to chosen people |
 | hr_tasks | 19.0.1.22.0 | `pre-migrate.py`, `post-migrate.py` | `kind_id` filled on fields and sub-task rules by SQL; required fields copied from the old `sh_hrt_cfg_reqf_<kind>_rel` tables (kept, unused) to the template; built-in templates get order 1-3, settings and their XML menu items |
 
-One-off data scripts: `deploy/setup_*.py` (Odoo shell); `deploy/setup_finance_analytics_tasks.py` (48 questionnaire tasks, saved 2026-11-28); `deploy/move_steps_to_responsible_department.py` (74 open steps moved 2026-11-30, undo list on the server in `/var/backups/odoo/`); `deploy/hide_unused_menus.py` (+ the apps To-do, Contacts, Apps); `deploy/assign_sales_control.py` (a daily „SAL-0022“ control task per sales team member, 2026-12-04); `deploy/revert_step_assignees.py` (undo of D-27 for chosen tasks or a department); `deploy/setup_contact_creation.py` (internal users imply the standard „Contact Creation“ right, 2026-12-03). The client's visibility list: `deploy/setup_task_visibility.py`.
+One-off data scripts: `deploy/setup_*.py` (Odoo shell); `deploy/setup_finance_analytics_tasks.py` (48 questionnaire tasks, saved 2026-11-28); `deploy/move_steps_to_responsible_department.py` (74 open steps moved 2026-11-30, undo list on the server in `/var/backups/odoo/`); `deploy/hide_unused_menus.py` (+ the apps To-do, Contacts, Apps); `deploy/assign_sales_control.py` (a daily „SAL-0022“ control task per sales team member, 2026-12-04); `deploy/revert_step_assignees.py` (undo of D-27 for chosen tasks or a department); `deploy/setup_contact_creation.py` (internal users imply the standard „Contact Creation“ right, 2026-12-03); `deploy/setup_elearning.py` (D-29, 2026-12-07: website homepage `/odoo`, `website.login_layout` off, time off officers imply the eLearning officer group, menu „სასწავლო კურსები“, two courses with the manuals as PDF). The client's visibility list: `deploy/setup_task_visibility.py`.
 
 ## Tests
 
@@ -1015,6 +1016,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 7. `_sh_home_project_ids` (190) and `_sh_home_project` answer the same question in two places - the single-user one could call the batch one.
 8. 195 - 196 (D-23, D-24) are in git (5265772); whether they are on the server was not checked on 2026-12-03 (no VPN). 2026-12-06: the server has `steelhouse_task_flow` 19.0.1.201.0, so they are installed.
 10. `steelhouse_hr` 71 (D-28, list cut) was checked on the server by a shell call and the Excel export; the page and the PDF were not looked at in a browser; no pending request existed to see „⏳ ელოდება“.
+11. eLearning (D-29) was checked on the server by the setup script output, the login page and `/` (headless browser), both JS bundles (`node --check`); „სასწავლო კურსები“ was not opened as an employee or as HR (no password). Regression check after the install (2026-12-07, Odoo shell as an employee and as HR, rolled back): home page, approvals, board read, sequence data, deadline report, own time off, „ჩემთან დასამტკიცებელი“, a new time off request (-> confirm) and a new task (-> „ახალი“) - all OK; `/`, `/odoo`, `/web/login` on the domain and the IP reach the login (an English browser gets the website prefix `/en/`); manifest and iPhone icon still the company's (D-26).
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log

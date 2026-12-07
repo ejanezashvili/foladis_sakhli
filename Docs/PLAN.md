@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-06, commit: 8a4bd85 -->
+<!-- last-synced: 2026-12-07, commit: c8ab618 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -16,7 +16,7 @@ One step per requirement whose reason for custom code was not recorded. Check th
 ## Milestone 1 — Open items (risky / unknown first)
 - [x] Deploy `steelhouse_task_flow` 19.0.1.201.0 - deployed 2026-12-04, checked on the server (add / block / reassign / delete / undo) (D-27: people of the steps become assignees of the main task; one-time fill of the open main tasks, about 11; undo `deploy/revert_step_assignees.py`) - then check ADM-0132 in the browser (green „⛓“ tags) and the change log.
 - [x] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`) - deployed 2026-12-01 together with 187; 187 - 194 deployed 2026-12-01 / 02 (D-19, D-20, D-21) as an overlay of the changed files only.
-- [ ] Deploy `steelhouse_task_flow` 19.0.1.195.0 - 196.0 (D-23: any department on a new task; D-24: reviewers chosen on the form) - in git (5265772), server not checked; then as a demo user: another department in „დეპარტამენტი“ of a new task, its board empty for him, he cannot edit that board; the creator changes „შემმოწმებლები“.
+- [x] Deploy `steelhouse_task_flow` 19.0.1.195.0 - 196.0 (D-23: any department on a new task; D-24: reviewers chosen on the form) - in git (5265772), server not checked; then as a demo user: another department in „დეპარტამენტი“ of a new task, its board empty for him, he cannot edit that board; the creator changes „შემმოწმებლები“. - done: the server has 19.0.1.201.0 (checked 2026-12-06)
 - [ ] Look at 186 - 194 in the browser as demo users: a head filtering his department board finds a step of another department; the whole list on a card, two-digit numbers; „მთავარი დავალებები“ without steps; the own step in „თანმიმდევრობა“ (colour, tag, scroll, click opens the task); the line on the main task's card in its three states; the short chat message after a step is confirmed.
 - [ ] Asked by the owner on 2026-12-01, not started (needs her answers): in „ჩემი დავალებები“ one card per main task with the person's own steps inside instead of a card per step - which deadline places the card, where „შენი ჯერია“ goes, what happens to the D-18 card of a foreign step.
 - [ ] Asked, not decided: a click on a task notification in the bell menu opens the task itself (standard Odoo opens the inbox) - a patch of the `mail` messaging menu, to be tried in a browser first.
@@ -80,8 +80,12 @@ not edited - no version / file clashes with the teammates.
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-12-06: `steelhouse_hr` 19.0.1.71.0 on the server (D-28: time off report cut „სიით“ - first name, last name, position, period, status, the direct head's approval; backup `steelhouse_20261206_1907_before_hr71_leave_list.dump`; old asset bundles deleted so the page got the new template); committed 8a4bd85, not pushed (5 commits ahead of origin);
-next: owner looks at the „სიით“ cut in the browser (page + PDF); redraw the phone manual pictures with the new app icon (D-26) if wanted; owner should change the `odoosupport` password (sent in chat).
+Last session 2026-12-07: eLearning installed (`website_slides` + `website`, D-29; backup `steelhouse_20261207_0912_before_elearning.dump`), configured by `deploy/setup_elearning.py`: homepage `/odoo`, login page kept (`website.login_layout` off), HR = time off officers manage courses, menu „სასწავლო კურსები“, courses „ახალი თანამშრომლისთვის“ (4 PDF) and „HR-ისთვის“ (2 PDF);
+next: owner / HR open „სასწავლო კურსები“ as an employee and as HR; videos uploaded to YouTube (unlisted) or Google Drive and added by link; company info / internal rules as articles;
+watch out: a first run gave every user the eLearning officer group (all have `hr.group_hr_user`) - undone the same hour; after an upgrade of `website` run the script again (login layout); public demo pages of the website (`/contactus`...) exist.
+Session before, 2026-12-06: `steelhouse_hr` 19.0.1.71.0 on the server (D-28: time off report cut „სიით“; backup `steelhouse_20261206_1907_before_hr71_leave_list.dump`); docs synced with task_flow 197-201 / hr 70-71; all pushed (c8ab618);
+next: owner looks at the „სიით“ cut in the browser (page + PDF, a pending request for „⏳ ელოდება“); then the open items of Milestone 1 / HTTPS (`deploy/https/`, needs owner OK);
+watch out: after a deploy Odoo kept serving the old JS bundle - old `/web/assets/%` attachments had to be deleted; phone manual pictures still show Odoo's old icon (D-26); `odoosupport` password was sent in chat - to be changed.
 Session before, 2026-12-03: user manuals one per app in `Docs/სახელმძღვანელო/` (+ „Odoo პროგრამა კომპიუტერზე“, „Odoo ტელეფონზე“ with drawn phone screens), teammate's style applied to all;
 next: owner checks the manuals; HTTPS for tasks.poladissakhli.ge (`deploy/https/`, needs owner OK) - then push + Android „Install app“; desktop manual still shows the IP;
 watch out: შვებულება manual has one yellow placeholder (სურ. 20); თანამშრომლები manual may keep admin leftovers (TOC, refs 2.3-2.6) - owner edits it.
