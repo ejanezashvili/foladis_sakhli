@@ -6,6 +6,10 @@
 - the login page keeps Odoo's own look: the view `website.login_layout` (website header / footer around the login,
   Odoo's demo texts „Your Logo“, a fake phone, „Contact Us“) is switched off - run again after an upgrade of `website`;
 - the app „ვებსაიტი“ (site builder, not used) is shown in developer mode only;
+- the website speaks Georgian only (no `/en/` in the addresses); Odoo's demo pages (contact us, thank you, task
+  submitted) are unpublished; the header / footer of the course pages show the company logo and one line
+  „© ფოლადის სახლი“ (no demo phone, e-mail, links, Odoo social links, copyright bar);
+- the eLearning management menu is called „კურსების მართვა“ (employees use „სასწავლო კურსები“);
 - HR gets the eLearning officer group: HR and the administrator add courses and content. HR here = the time off
   officers (hr_holidays.group_hr_holidays_user) - every employee has hr.group_hr_user / hr_manager on this database,
   so that group must not be used (2026-12-07: the first run did, every user became an officer - undone below);
@@ -33,6 +37,38 @@ menu_groups = 'group_ids' if 'group_ids' in env['ir.ui.menu']._fields else 'grou
 if site_menu:
     site_menu.write({menu_groups: [(6, 0, [env.ref('base.group_no_one').id])]})
     print('website app menu: developer mode only')
+
+# Georgian only, demo pages off
+ka = env['res.lang']._lang_get('ka_GE')
+website.write({'default_lang_id': ka.id, 'language_ids': [(6, 0, [ka.id])]})
+demo = env['website.page'].search([('url', 'in', ['/contactus', '/contactus-thank-you', '/your-task-has-been-submitted']),
+                                   ('is_published', '=', True)])
+demo.write({'is_published': False})
+print('website languages', website.language_ids.mapped('code'), '- demo pages unpublished', len(demo))
+
+# header / footer of the course pages without Odoo's demo content (what the website editor's options do):
+# company logo instead of „Your Logo“; no phone, „Contact us“ button, search; footer = one line, no Odoo links
+website.write(dict({f: False for f in website._fields if f.startswith('social_') and f != 'social_default_image'},
+                    logo=website.company_id.logo))
+for key in ('website.header_call_to_action', 'website.header_text_element', 'website.header_search_box'):
+    view = env.ref(key, raise_if_not_found=False)
+    if view and view.active:
+        view.active = False
+footer = env.ref('website.footer_custom')
+footer.with_context(website_id=website.id).write({'arch_db': """
+<data inherit_id="website.layout" name="Default" active="True">
+    <xpath expr="//div[@id='footer']" position="replace">
+        <div id="footer" class="oe_structure oe_structure_solo" t-ignore="true" t-if="not no_footer">
+            <section class="s_text_block pt16 pb16">
+                <div class="container"><p class="text-center text-muted mb-0">© ფოლადის სახლი</p></div>
+            </section>
+        </div>
+    </xpath>
+</data>"""})
+no_copyright = env.ref('website.footer_no_copyright', raise_if_not_found=False)
+if no_copyright and not no_copyright.active:
+    no_copyright.active = True
+print('header / footer cleaned')
 
 # --- HR adds content
 officer = env.ref('website_slides.group_website_slides_officer')
@@ -70,6 +106,11 @@ if menu:
 else:
     menu = Menu.create(vals)
 print('menu', menu.id)
+manage = env.ref('website_slides.website_slides_menu_root')
+for lang in ('ka_GE', 'en_US'):
+    manage.with_context(lang=lang).name = 'კურსების მართვა'
+manage.sequence = 96
+print('management menu', manage.with_context(lang='ka_GE').name)
 
 # --- courses
 Channel, Slide = env['slide.channel'], env['slide.slide']
