@@ -1,5 +1,5 @@
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 
 class ProjectProject(models.Model):
@@ -13,6 +13,18 @@ class ProjectProject(models.Model):
         'hr.department', string='HR დეპარტამენტი', index=True,
         help="რომელ დეპარტამენტს შეესაბამება (წვდომის წესებისთვის): თანამშრომლები და ხელმძღვანელები.")
     sh_task_ids = fields.One2many('project.task', 'sh_project_id', string='პროექტის დავალებები')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """D-30: every employee has the create right on projects (security/ir.model.access.csv) - the web client
+        offers „შექმნა …“ in a field only to users with that right. It is meant for concrete projects: a
+        department board or a template is still created by project administrators only."""
+        if not self.env.su and not self.env.user.has_group('project.group_project_manager'):
+            default_department = self.env.context.get('default_sh_is_department')
+            for vals in vals_list:
+                if vals.get('sh_is_department', default_department) or vals.get('is_template'):
+                    raise AccessError(_("დეპარტამენტს ან შაბლონს ქმნის მხოლოდ ადმინისტრატორი."))
+        return super().create(vals_list)
 
     @api.model
     def name_create(self, name):

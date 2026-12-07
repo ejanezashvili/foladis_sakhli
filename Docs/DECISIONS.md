@@ -373,6 +373,10 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   `project.project.name_create` with that context creates the concrete project with sudo, the employee is its
   project manager; a project with the same name (letter case aside) is reused instead of a second one. Outside
   the field the rights are unchanged. `models/project_project.py`, `views/project_task_views.xml`. 19.0.1.202.0.
+  Update 19.0.1.204.0 (owner: „ყველას უნდა ჰქონდეს უფლება შექმნის, როგორც ადმინს“): the web client hides „შექმნა …“
+  from a user without the create right on the model (`can_create` in the view), so the field did not offer it;
+  every internal user now has read + create on `project.project` (`access_sh_project_project_employee_create`),
+  also on the projects page; `create` refuses a department board or a template to non-administrators.
 - Consequences: a name typed differently makes a second project; an employee sees in the list only the projects
   of `rule_sh_project_department` (his own, those with a job of his) - another one is reached by typing its
   exact name; projects are renamed / merged by administrators on `/odoo/sh-projects`.
