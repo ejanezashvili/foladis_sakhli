@@ -266,18 +266,9 @@ class ProjectTask(models.Model):
         return True
 
     def sh_chain_unlink_edge(self, prev_id, next_id):
-        """Remove one arrow of the chain (prev_id -> next_id)."""
-        self._sh_chain_check_rights()
-        chain = self._sh_chain_tasks()
-        prev = chain.filtered(lambda t: t.id == prev_id)
-        nxt = chain.filtered(lambda t: t.id == next_id)
-        if not prev or not nxt:
-            raise UserError(_("კავშირი ვერ მოიძებნა."))
-        nxt.write({'depend_on_ids': [(3, prev.id)]})
-        for task, other in ((prev, nxt), (nxt, prev)):
-            task.message_post(body=Markup("⛓ %s: <b>%s</b>") % (_("კავშირი მოიხსნა"), self._sh_label(other)),
-                              message_type='notification', subtype_xmlid='mail.mt_note')
-        return True
+        """Removing one arrow of the chain is switched off for everyone (owner, 2026-12-07): the „×“ on the
+        arrow is gone from the widget; a step is moved by drag and drop or cancelled instead."""
+        raise UserError(_("ნაბიჯებს შორის კავშირის მოხსნა გამორთულია. ნაბიჯი გადაიტანეთ ან გააუქმეთ."))
 
     def sh_chain_unlink(self, direction, task_id):
         self._sh_chain_check_rights()

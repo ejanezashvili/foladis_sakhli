@@ -603,20 +603,6 @@ export class TaskChain extends Component {
         const x = d.level === 0 ? PAD + SLOT + GX / 2 : this.colX(d.level) - GX / 2;
         return `left:${x - 3}px;top:${top}px;width:6px;height:${height}px;`;
     }
-
-    unlinkEdge(arrow) {
-        this.dialog.add(ConfirmationDialog, {
-            title: "დარწმუნებული ხარ?",
-            body: `„${this.nodeName(arrow.from)}“ → „${this.nodeName(arrow.to)}“ - კავშირი მოიხსნება (დავალებები არ წაიშლება).`,
-            confirmLabel: "კი, მოიხსნას",
-            cancelLabel: "არა",
-            confirm: async () => {
-                await this.call("sh_chain_unlink_edge", [arrow.from, arrow.to]);
-                await this.refresh();
-            },
-            cancel: () => {},
-        });
-    }
 }
 
 registry.category("fields").add("sh_task_chain", {

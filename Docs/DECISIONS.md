@@ -376,3 +376,19 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: a name typed differently makes a second project; an employee sees in the list only the projects
   of `rule_sh_project_department` (his own, those with a job of his) - another one is reached by typing its
   exact name; projects are renamed / merged by administrators on `/odoo/sh-projects`.
+
+### D-31: The main task of a sequence is accepted only after all its steps are finished
+- Date: 2026-12-07. Status: accepted (owner, in chat, with a screenshot of CALL-0028: „მთავარ დავალებაზეც არ უნდა
+  გაჩნდეს მიღების ღილაკი, სანამ ყველა ქვედავალება არ შესრულდება და შემოწმდება“).
+- Context: the main task never waited (it is the whole job) and the people of the steps are its assignees (D-27).
+  The person of a locked second step saw „მიღება“ on the main task and moved it to „მიმდინარე“ while the first
+  step was still on review.
+- Standard checked: Odoo's dependencies give „waiting“ (`04_waiting_normal`) to a task whose previous tasks are
+  open, but the module takes the main task out of it on purpose (`task_chain_main.py`); no setting ties a
+  button to the state of other tasks.
+- Decision: `models/task_step_wait.py` - while a step of the sequence is open (not done and confirmed, not
+  cancelled) the main task cannot be accepted by anyone: the button „მიღება“ is hidden (`sh_step_wait`) and the
+  stage change to „მიღებული“ / „მიმდინარე“ is refused in `_sh_check_not_waiting`. Unchanged: the main task still
+  goes to „მიმდინარე“ by itself when its first step is started (`task_phase.py`, internal flow); a step starts
+  when the tasks before it are finished or with „▶ შემდეგის დაშვება“. 19.0.1.203.0.
+- Consequences: a main task is not started by hand before its steps; main tasks accepted before the rule stay.

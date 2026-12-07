@@ -175,8 +175,9 @@
             <xpath expr="//header" position="inside">
                 <field name="sh_kind" invisible="1"/>
                 <field name="sh_is_admin" invisible="1"/>
+                <field name="sh_step_wait" invisible="1"/>
                 <button name="action_sh_accept" type="object" string="✋ მიღება" class="btn-primary"
-                        invisible="is_template or not project_id or uid not in user_ids or sh_kind != 'new' or state == '04_waiting_normal'"/>
+                        invisible="is_template or not project_id or uid not in user_ids or sh_kind != 'new' or state == '04_waiting_normal' or sh_step_wait"/>
                 <button name="action_sh_review_ok" type="object" string="☐ შემოწმებულია" class="o_sh_btn_review"
                         confirm="დავალება დადასტურდება და გადავა დასრულებულში." confirm-title="დარწმუნებული ხარ?"
                         confirm-label="კი, დადასტურდეს" cancel-label="არა"
