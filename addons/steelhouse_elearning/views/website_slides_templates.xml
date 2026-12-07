@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Course page sidebar: the deadline under „Members“ -->
+    <template id="course_sidebar_sh_deadline" inherit_id="website_slides.course_sidebar" name="Course deadline (steelhouse)">
+        <xpath expr="//div[@id='o_wslides_sidebar_collapse']/table" position="inside">
+            <tr t-if="channel.sh_deadline">
+                <th>ბოლო ვადა</th>
+                <td><span class="fw-bold" t-out="channel.sh_deadline" t-options="{'widget': 'date'}"/></td>
+            </tr>
+        </xpath>
+    </template>
+
+    <!-- Done circle of a material: never clickable - the system marks a material done (opened / video ended / quiz).
+         data-can-self-mark-completed stays: the video player checks it before marking a watched video done -->
+    <template id="slide_sidebar_done_button_sh_auto" inherit_id="website_slides.slide_sidebar_done_button" name="Done circle read-only (steelhouse)">
+        <xpath expr="//button[hasclass('o_wslides_button_complete')][1]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wslides_sidebar_done_button')]" position="attributes">
+            <attribute name="t-att-data-can-self-mark-uncompleted">False</attribute>
+        </xpath>
+    </template>
+
+    <!-- Material page of a documentation course: no „Mark To Do“ / „Mark Done“ (the quiz button stays) -->
+    <template id="slide_content_detailed_sh_auto" inherit_id="website_slides.slide_content_detailed" name="No manual done (steelhouse)">
+        <xpath expr="//a[hasclass('o_wslides_undone_button')]" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <xpath expr="//a[hasclass('o_wslides_done_button')][contains(@t-attf-href, 'set_completed')]" position="replace"/>
+    </template>
+
+    <!-- Quiz answers: which answer is right is not written into the page for employees (only for course managers) -->
+    <template id="lesson_content_quiz_question_sh_hide_correct" inherit_id="website_slides.lesson_content_quiz_question" name="Quiz: no right answer in the page (steelhouse)">
+        <xpath expr="//a[@t-att-data-answer-id]" position="attributes">
+            <attribute name="t-att-data-is-correct">answer['is_correct'] if slide.channel_id.can_publish else None</attribute>
+        </xpath>
+        <!-- Several-answers question: own input name per answer (several can be ticked), a hint under the question;
+             the website pencil is hidden (the website question editor knows one right answer only - edit in the backend) -->
+        <xpath expr="//div[@t-att-data-question-id]" position="attributes">
+            <attribute name="t-att-data-sh-multiple">'1' if question['sh_multiple_answers'] else None</attribute>
+        </xpath>
+        <xpath expr="//span[@t-out=&quot;question['question']&quot;]" position="after">
+            <div t-if="question['sh_multiple_answers']" class="small text-muted mt-1">შეიძლება რამდენიმე სწორი პასუხი იყოს - მონიშნეთ ყველა სწორი.</div>
+        </xpath>
+        <xpath expr="//input[@type='radio']" position="attributes">
+            <attribute name="t-att-name">'%s_%s' % (question['id'], answer['id']) if question['sh_multiple_answers'] else question['id']</attribute>
+        </xpath>
+        <xpath expr="//i[hasclass('o_wslides_js_quiz_edit_question')]" position="attributes">
+            <attribute name="t-if">not question['sh_multiple_answers']</attribute>
+        </xpath>
+    </template>
+</odoo>

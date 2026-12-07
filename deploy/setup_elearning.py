@@ -10,7 +10,7 @@
   submitted) are unpublished; the header / footer of the course pages show the company logo and one line
   „© ფოლადის სახლი“ (no demo phone, e-mail, links, Odoo social links, copyright bar);
 - the eLearning management menu is called „კურსების მართვა“ (employees use „სასწავლო კურსები“);
-- HR gets the eLearning officer group: HR and the administrator add courses and content. HR here = the time off
+- HR gets the eLearning manager group (edits every course; an officer edits only his own): HR and the administrator add courses and content. HR here = the time off
   officers (hr_holidays.group_hr_holidays_user) - every employee has hr.group_hr_user / hr_manager on this database,
   so that group must not be used (2026-12-07: the first run did, every user became an officer - undone below);
 - menu „სასწავლო კურსები“ (/slides) for every employee;
@@ -69,6 +69,14 @@ no_copyright = env.ref('website.footer_no_copyright', raise_if_not_found=False)
 if no_copyright and not no_copyright.active:
     no_copyright.active = True
 print('header / footer cleaned')
+# the header menu „Contact us“ leads to the unpublished /contactus page
+contact_menu = env['website.menu'].search([('url', '=', '/contactus'), ('website_id', '=', website.id)])
+contact_menu.unlink()
+# „Your Account has not yet been verified“ banner on the course pages shows while karma == 0 (website_profile);
+# employees are known users - give them the karma the e-mail verification would give
+unverified = env['res.users'].search([('share', '=', False), ('karma', '=', 0)])
+unverified.write({'karma': 1})
+print('contact menu removed', len(contact_menu), '- karma set for', len(unverified), 'users')
 
 # --- HR adds content
 officer = env.ref('website_slides.group_website_slides_officer')
@@ -76,20 +84,27 @@ hr = env.ref('hr_holidays.group_hr_holidays_user')
 wrong = env.ref('hr.group_hr_user')
 if officer in wrong.implied_ids:  # first run of 2026-12-07
     wrong.write({'implied_ids': [(3, officer.id)]})
-if officer not in hr.implied_ids:
-    hr.write({'implied_ids': [(4, officer.id)]})
+# eLearning „Manager“, not „Officer“: an officer edits only the courses where he is the responsible
+# (rule_slide_slide_officer_cw) - HR edits every course (2026-12-07: officer could not edit the admin's course)
+manager = env.ref('website_slides.group_website_slides_manager')
+if officer in hr.implied_ids:
+    hr.write({'implied_ids': [(3, officer.id)]})
+if manager not in hr.implied_ids:
+    hr.write({'implied_ids': [(4, manager.id)]})
 users_field = 'user_ids' if 'user_ids' in env['res.groups']._fields else 'users'
 internal = env['res.users'].search([('share', '=', False)])
 hr_users = internal.filtered(lambda u: u.has_group('hr_holidays.group_hr_holidays_user') or u.has_group('base.group_system'))
-not_hr = officer[users_field] - hr_users
-if not_hr:
-    officer.write({users_field: [(3, u.id) for u in not_hr]})
-missing = hr_users - officer[users_field]
+for group in (officer, manager):
+    not_hr = group[users_field] - hr_users
+    if not_hr:
+        group.write({users_field: [(3, u.id) for u in not_hr]})
+missing = hr_users - manager[users_field]
 if missing:
-    officer.write({users_field: [(4, u.id) for u in missing]})
+    manager.write({users_field: [(4, u.id) for u in missing]})
 env.invalidate_all()
-print('HR users', ', '.join(hr_users.mapped('name')), '- officers now',
-      len(internal.filtered(lambda u: u.has_group('website_slides.group_website_slides_officer'))))
+print('HR users', ', '.join(hr_users.mapped('name')), '- eLearning managers now',
+      len(internal.filtered(lambda u: u.has_group('website_slides.group_website_slides_manager'))),
+      '- officers', len(internal.filtered(lambda u: u.has_group('website_slides.group_website_slides_officer'))))
 
 # --- menu for every employee
 Menu = env['ir.ui.menu']
@@ -156,5 +171,12 @@ course('HR-ისთვის',
            ('თანამშრომლები', 'employees.pdf'),
        ], members=hr_users)
 
+# followers = members only: „HR-ისთვის“ had all 97 users as followers (first run of 2026-12-07), so every published
+# material notified the whole company
+for course in env['slide.channel'].search([]):
+    extra = course.message_partner_ids - course.channel_partner_ids.partner_id
+    if extra:
+        course.message_unsubscribe(partner_ids=extra.ids)
+    print('course followers', course.name, len(course.message_partner_ids))
 env.cr.commit()
 print('done')

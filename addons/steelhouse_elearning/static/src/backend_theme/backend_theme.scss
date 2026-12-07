@@ -1,0 +1,237 @@
+// Courses backend look = the look of „დავალებების მართვა“ (owner 2026-12-07: „ისეთი როგორიც დავალებების მართვაში“;
+// values from steelhouse_task_flow/static/src/task_form/task_form_design.scss and task_card/task_card.scss):
+// standard top bar, white rounded form with a purple strip, section titles with a purple bar, filled rounded
+// fields, tabs with a purple mark, white rounded cards. Under body.o_sh_elearning_app only (elearning_app_class.js).
+
+
+// cover / tile colours by the course colour index (same list as the website)
+$o-sh-covers: (
+    0: (#7562a8, #b9b0d8),
+    1: (#d9474f, #f19a98),
+    2: (#e85d22, #f4a67d),
+    3: (#e0a10b, #f5d27a),
+    4: (#2f86dd, #8fc2f0),
+    5: (#5b3d8f, #a58cd0),
+    6: (#e0675c, #f6b3a4),
+    7: (#14928c, #79d1c6),
+    8: (#2e4a9e, #8ea3dd),
+    9: (#b8327c, #ec95c3),
+    10: (#2f9a55, #8fd6a4),
+    11: (#7b3fc4, #c39af0),
+);
+
+@each $index, $pair in $o-sh-covers {
+    .o_sh_cover_c#{$index} {
+        background: linear-gradient(135deg, nth($pair, 1) 0%, nth($pair, 2) 100%);
+    }
+    .o_sh_tile_c#{$index} {
+        background: rgba(nth($pair, 1), .12);
+        color: nth($pair, 1);
+    }
+    .o_sh_text_c#{$index} {
+        color: nth($pair, 1) !important;
+    }
+}
+
+$sh-tp: #6f63a6;
+$sh-tp-soft: #efedf7;
+$sh-tp-dark: #5b5093;
+$sh-tp-page: #f6f6f8;
+$sh-tp-line: #eeedf3;
+$sh-tp-field: #f5f4f9;
+$sh-tp-muted: #6e6a7c;
+$sh-tp-text: #2b2838;
+
+body.o_sh_elearning_app {
+    // ---------- form: same as the task form
+    .o_form_view {
+        .o_form_sheet_bg {
+            background-color: $sh-tp-page;
+        }
+        .o_form_sheet {
+            position: relative;
+            border: 0 !important;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #faf9ff 0, #fff 150px);
+            box-shadow: 0 4px 18px rgba(40, 30, 80, 0.08);
+            &::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 5px;
+                border-radius: 18px 18px 0 0;
+                background: linear-gradient(90deg, $sh-tp, #a79ad6);
+            }
+        }
+        .oe_title h1 input, .oe_title h1 textarea, .oe_title h1 .o_field_widget {
+            font-weight: 700;
+            color: $sh-tp-text;
+        }
+        .o_horizontal_separator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            padding-left: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: none !important;
+            color: $sh-tp-text;
+            &::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 15%;
+                bottom: 15%;
+                width: 4px;
+                border-radius: 2px;
+                background-color: $sh-tp;
+            }
+            &::after {
+                content: "";
+                flex: 1 1 auto;
+                height: 1px;
+                background-color: $sh-tp-line;
+            }
+        }
+        .o_inner_group .o_form_label, .o_wrap_label .o_form_label {
+            font-size: 13px;
+            font-weight: 500;
+            color: $sh-tp-muted;
+        }
+        .o_inner_group .o_field_widget:not(.o_field_boolean):not(.o_field_boolean_toggle):not(.o_field_radio):not(.o_field_many2many_tags) {
+            input:not(.form-check-input), select {
+                padding: 7px 12px;
+                border: 1px solid transparent !important;
+                border-radius: 10px;
+                background-color: $sh-tp-field;
+                &:focus {
+                    border-color: $sh-tp !important;
+                    background-color: #fff;
+                    box-shadow: 0 0 0 3px rgba(111, 99, 166, 0.12);
+                }
+            }
+        }
+        .o_field_many2many_tags .o_tag {
+            border-radius: 10px;
+        }
+        .o_m2o_avatar img, .o_field_many2one_avatar_user img {
+            border-radius: 6px !important;
+        }
+        .o_notebook .nav-tabs {
+            border-bottom: 1px solid $sh-tp-line;
+            .nav-link {
+                margin-right: 6px;
+                padding: 9px 18px;
+                border: 0 !important;
+                border-radius: 10px 10px 0 0;
+                color: $sh-tp-muted;
+                &.active {
+                    font-weight: 600;
+                    color: $sh-tp-dark;
+                    background-color: $sh-tp-soft;
+                    box-shadow: inset 0 -2px 0 $sh-tp;
+                }
+            }
+        }
+        .o_field_boolean_toggle .form-check-input:checked {
+            background-color: $sh-tp;
+            border-color: $sh-tp;
+        }
+    }
+    .o-mail-Chatter-topbar .btn {
+        border-radius: 10px;
+        font-weight: 600;
+    }
+    .o-mail-Message-bubble {
+        border-radius: 12px !important;
+    }
+
+    // ---------- status pills (Joined / Ongoing / Finished) and progress, soft like the task pills
+    .o_field_badge .badge {
+        border-radius: 999px;
+        font-weight: 600;
+        &.text-bg-success { background: #e5f6ea !important; color: #1f8a46 !important; }
+        &.text-bg-warning { background: #fdeee2 !important; color: #c25a17 !important; }
+        &.text-bg-info { background: #e3f1fb !important; color: #1b78b8 !important; }
+    }
+    .o_progressbar .progress-bar {
+        background-color: $sh-tp !important;
+    }
+
+    // ---------- kanban cards: same as the task cards
+    .o_kanban_view .o_kanban_record {
+        border: 1px solid #e9e8ef !important;
+        border-radius: 14px !important;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(30, 20, 60, 0.05);
+        overflow: hidden;
+        transition: box-shadow 0.15s, transform 0.15s;
+        &:hover {
+            box-shadow: 0 6px 16px rgba(30, 20, 60, 0.10);
+        }
+        &::after {
+            display: none; // the standard left colour bar - the course card has a top bar instead
+        }
+    }
+    .o_sh_card_topbar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+    }
+    .o_sh_kanban_tile {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 18px;
+    }
+    .o_sh_pill_published {
+        background: #e5f6ea;
+        color: #1f8a46;
+        border-radius: 999px;
+        font-size: .78rem;
+        font-weight: 600;
+        padding: .2rem .6rem;
+        white-space: nowrap;
+    }
+    .o_slide_channel_kanban {
+        .o_kanban_record {
+            padding-top: 1rem;
+        }
+        div[name="card_content"] {
+            border-top: 1px solid $sh-tp-line;
+            padding-top: .6rem;
+            margin-top: .6rem;
+        }
+    }
+    .o_sh_kanban_cover {
+        width: 100%;
+        height: 100%;
+        min-height: 74px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 26px;
+    }
+    .o_slide_kanban:not(.o_slide_channel_kanban) .o_kanban_aside_full {
+        padding: .6rem;
+        width: 96px;
+    }
+}
+
+// empty kanban fillers (ghost cards) stay invisible
+body.o_sh_elearning_app .o_kanban_view .o_kanban_record.o_kanban_ghost {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}

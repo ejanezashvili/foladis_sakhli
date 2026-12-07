@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Courses backend look from the owner's visuals (Milestone 5): kanban cards. Colours / shapes:
+     static/src/backend_theme/backend_theme.scss (only while the app „კურსების მართვა“ is open). -->
+<odoo>
+    <!-- course kanban (m01): coloured top bar, icon tile, title and a „გამოქვეყნებულია“ pill instead of the ribbon -->
+    <record id="slide_channel_view_kanban_sh_look" model="ir.ui.view">
+        <field name="name">slide.channel.kanban.sh.look</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.slide_channel_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website_published']" position="after">
+                <field name="color"/>
+                <field name="sh_cover_icon"/>
+                <field name="name"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']/widget[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//t[@t-name='card']/field[@name='name']" position="replace">
+                <div t-attf-class="o_sh_card_topbar o_sh_cover_c#{(record.color.raw_value or 0) % 12}"/>
+                <div class="d-flex align-items-center gap-2 ms-1 me-1 mb-2">
+                    <span t-attf-class="o_sh_kanban_tile o_sh_tile_c#{(record.color.raw_value or 0) % 12}">
+                        <i class="fa fa-graduation-cap" aria-hidden="true"/>
+                    </span>
+                    <span class="fw-bold fs-4 me-auto text-truncate" t-out="record.name.value"/>
+                    <span t-if="record.website_published.raw_value" class="o_sh_pill_published"><i class="fa fa-check me-1"/>გამოქვეყნებულია</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- content kanban (m15): a tile in the course colour with the type icon instead of the picture -->
+    <record id="slide_slide_view_kanban_sh_look" model="ir.ui.view">
+        <field name="name">slide.slide.kanban.sh.look</field>
+        <field name="model">slide.slide</field>
+        <field name="inherit_id" ref="website_slides.slide_slide_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//aside[hasclass('o_kanban_aside_full')]" position="inside">
+                <field name="sh_channel_color" invisible="1"/>
+                <field name="slide_category" invisible="1"/>
+            </xpath>
+            <xpath expr="//aside[hasclass('o_kanban_aside_full')]/t[@t-if]" position="attributes">
+                <attribute name="t-if">False</attribute>
+            </xpath>
+            <xpath expr="//aside[hasclass('o_kanban_aside_full')]/t[@t-else]" position="replace">
+                <t t-else="">
+                    <t t-set="sh_cat" t-value="record.slide_category.raw_value"/>
+                    <div t-attf-class="o_sh_kanban_cover o_sh_cover_c#{(record.sh_channel_color.raw_value or 0) % 12}">
+                        <i t-attf-class="fa #{sh_cat == 'video' and 'fa-video-camera' or sh_cat == 'quiz' and 'fa-question-circle-o' or sh_cat == 'article' and 'fa-file-code-o' or sh_cat == 'infographic' and 'fa-picture-o' or 'fa-file-text-o'}" aria-hidden="true"/>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+</odoo>

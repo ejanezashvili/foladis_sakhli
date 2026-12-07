@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Invite / add attendees: everyone / departments / employees instead of the e-mail composer -->
+    <record id="view_slide_channel_invite_form_sh_people" model="ir.ui.view">
+        <field name="name">slide.channel.invite.form.sh.people</field>
+        <field name="model">slide.channel.invite</field>
+        <field name="inherit_id" ref="website_slides.slide_channel_invite_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_ids']/.." position="before">
+                <group col="2" name="sh_people">
+                    <field name="sh_all_employees"/>
+                    <field name="sh_department_ids" widget="many2many_tags" invisible="sh_all_employees"
+                           options="{'no_create': True}"/>
+                    <field name="sh_employee_ids" widget="many2many_tags" invisible="sh_all_employees"
+                           options="{'no_create': True}"/>
+                    <field name="sh_recipient_count"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='partner_ids']/.." position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='partner_ids']" position="attributes">
+                <attribute name="required">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='subject']/.." position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='body']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='attachment_ids']/../.." position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_invite']" position="attributes">
+                <attribute name="string">დამატება</attribute>
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//footer/button[2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//footer/button[3]" position="attributes">
+                <attribute name="string">გაუქმება</attribute>
+                <attribute name="invisible">0</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

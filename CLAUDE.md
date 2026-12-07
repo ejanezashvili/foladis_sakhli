@@ -35,6 +35,7 @@ powershell -File deploy\manual_video\run.ps1 v4_sequence.py -Fast
 - `addons/steelhouse_task_flow` - tasks: stages, review, sequences, boards, reports (installed).
 - `addons/steelhouse_hr` - structure, several equal heads, time off (installed).
 - `addons/steelhouse_hr_tasks` - HR processes „კადრები“ on top of task_flow (installed; task_flow files not edited).
+- `addons/steelhouse_elearning` - courses (eLearning): invite by department, publish time, course deadline + reminder (installed).
 - `addons/steelhouse_project` - earlier task module, not installed (status: see PLAN open questions).
 - `addons/oca/` - OCA `auditlog`, `web_responsive` (installed, upstream code - do not edit).
 - `deploy/` - one-off Odoo shell scripts (`setup_*.py`), `backup/`, `manual_video/`, `https/` (prepared, off).

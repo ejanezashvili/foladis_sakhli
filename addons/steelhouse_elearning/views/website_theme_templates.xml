@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Courses website look from the owner's visuals (Milestone 5): the cover of a course without an image is a gradient
+     with an icon (models/channel_cover.py); the rest of the look is static/src/website_theme/website_theme.scss. -->
+<odoo>
+    <!-- cover block: channel, optional extra classes (sh_cover_extra) -->
+    <template id="sh_course_cover" name="Course cover without image (steelhouse)">
+        <t t-set="sh_cover" t-value="channel._sh_cover_classes()"/>
+        <div t-attf-class="o_sh_cover #{sh_cover[0]} #{sh_cover_extra or ''}">
+            <i t-attf-class="fa #{sh_cover[1]}" aria-hidden="true"/>
+        </div>
+    </template>
+
+    <!-- „კურსები“ page: course card -->
+    <template id="course_card_sh_cover" inherit_id="website_slides.course_card" name="Course card cover (steelhouse)">
+        <xpath expr="//div[@t-field='channel.image_1920']" position="attributes">
+            <attribute name="t-if">channel.image_1920</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='channel.image_1920']" position="after">
+            <div t-else="" class="ratio ratio-16x9">
+                <t t-call="steelhouse_elearning.sh_course_cover"/>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- course page: the picture in the header band -->
+    <template id="course_main_sh_cover" inherit_id="website_slides.course_main" name="Course header cover (steelhouse)">
+        <xpath expr="//div[@t-field='channel.image_1920']" position="attributes">
+            <attribute name="t-if">channel.image_1920</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='channel.image_1920']" position="after">
+            <t t-else="">
+                <t t-call="steelhouse_elearning.sh_course_cover">
+                    <t t-set="sh_cover_extra" t-value="'o_sh_cover_pict mb-2 mt-3 my-md-0'"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- course content list: type class on the icon (coloured tile by type) -->
+    <template id="course_slides_list_slide_sh_type" inherit_id="website_slides.course_slides_list_slide" name="Content type tile (steelhouse)">
+        <xpath expr="//i[contains(@t-attf-class, 'slide_icon_class')]" position="attributes">
+            <attribute name="t-attf-class">fa #{slide.slide_icon_class} o_sh_type_icon o_sh_type_#{slide.slide_category} mx-2</attribute>
+        </xpath>
+    </template>
+
+    <!-- documentation course: promoted content and content cards without an image -> course cover -->
+    <template id="course_promoted_slide_sh_cover" inherit_id="website_slides.course_promoted_slide" name="Promoted content cover (steelhouse)">
+        <xpath expr="//div[@t-field='slide_promoted.image_1920']" position="attributes">
+            <attribute name="t-if">slide_promoted.image_1920</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='slide_promoted.image_1920']" position="after">
+            <t t-else="">
+                <t t-call="steelhouse_elearning.sh_course_cover">
+                    <t t-set="sh_cover_extra" t-value="'h-100 o_sh_cover_big'"/>
+                </t>
+            </t>
+        </xpath>
+        <xpath expr="//div[@t-field='slide_promoted.channel_id.image_1920']" position="attributes">
+            <attribute name="t-if">channel.image_1920</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='slide_promoted.channel_id.image_1920']" position="after">
+            <t t-else="">
+                <t t-call="steelhouse_elearning.sh_course_cover">
+                    <t t-set="sh_cover_extra" t-value="'h-100 o_sh_cover_big'"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="lesson_card_sh_cover" inherit_id="website_slides.lesson_card" name="Content card cover (steelhouse)">
+        <xpath expr="//div[@t-field='slide.image_1920']" position="attributes">
+            <attribute name="t-if">slide.image_1920</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='slide.image_1920']" position="after">
+            <t t-else="">
+                <t t-call="steelhouse_elearning.sh_course_cover">
+                    <t t-set="sh_cover_extra" t-value="'h-100'"/>
+                </t>
+            </t>
+        </xpath>
+        <xpath expr="//div[@t-field='slide.channel_id.image_1920']" position="attributes">
+            <attribute name="t-if">channel.image_1920</attribute>
+        </xpath>
+        <xpath expr="//div[@t-field='slide.channel_id.image_1920']" position="after">
+            <t t-else="">
+                <t t-call="steelhouse_elearning.sh_course_cover">
+                    <t t-set="sh_cover_extra" t-value="'h-100'"/>
+                </t>
+            </t>
+        </xpath>
+    </template>
+</odoo>

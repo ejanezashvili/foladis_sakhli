@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Every 15 minutes: contents whose „გამოქვეყნების დრო“ has come are published -->
+    <record id="ir_cron_sh_slide_publish" model="ir.cron">
+        <field name="name">კურსები: მასალის გამოქვეყნება დროზე</field>
+        <field name="model_id" ref="website_slides.model_slide_slide"/>
+        <field name="state">code</field>
+        <field name="code">model._sh_cron_publish_scheduled()</field>
+        <field name="interval_number">15</field>
+        <field name="interval_type">minutes</field>
+    </record>
+
+    <!-- Daily: reminder before a course deadline to the members who have not finished -->
+    <record id="ir_cron_sh_course_deadline" model="ir.cron">
+        <field name="name">კურსები: შეხსენება ვადამდე</field>
+        <field name="model_id" ref="website_slides.model_slide_channel"/>
+        <field name="state">code</field>
+        <field name="code">model._sh_cron_deadline_reminder()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

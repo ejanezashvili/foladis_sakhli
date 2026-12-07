@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Course form: no „Invite“ button (only „Add Attendees“ is used); deadline and „everyone automatically“ at the top; publish switch and time in the content list -->
+    <record id="view_slide_channel_form_sh_course" model="ir.ui.view">
+        <field name="name">slide.channel.form.sh.course</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_channel_invite']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_mass_mailing_attendees']" position="attributes">
+                <attribute name="string">შეტყობინება მონაწილეებს</attribute>
+            </xpath>
+            <xpath expr="//field[@name='prerequisite_channel_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='prerequisite_of_channel_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <group name="sh_course">
+                    <group>
+                        <field name="sh_deadline"/>
+                        <field name="sh_reminder_days" invisible="not sh_deadline"/>
+                    </group>
+                    <!-- „ყველა თანამშრომელი ავტომატურად“ not shown (owner 2026-12-07: everyone is added by „Add Attendees“) -->
+                    <group>
+                        <!-- a course is seen by employees only when published - switch here, not on the website page -->
+                        <field name="is_published" string="გამოქვეყნებულია" widget="boolean_toggle"
+                               options="{'autosave': False}"/>
+                        <!-- cover without an image: colour + icon (models/channel_cover.py) -->
+                        <field name="color" string="ყდის ფერი" widget="color_picker"/>
+                        <field name="sh_cover_icon"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='slide_ids']/list/field[@name='is_published']" position="attributes">
+                <attribute name="widget">boolean_toggle</attribute>
+                <attribute name="string">გამოქვეყნებულია</attribute>
+            </xpath>
+            <xpath expr="//field[@name='slide_ids']/list/field[@name='is_published']" position="after">
+                <field name="sh_publish_date" invisible="is_category" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Course cards: no „Invite“ in the card menu (owner 2026-12-07: only „Add Attendees“ is used) -->
+    <record id="view_slide_channel_kanban_sh_no_invite" model="ir.ui.view">
+        <field name="name">slide.channel.kanban.sh.no.invite</field>
+        <field name="model">slide.channel</field>
+        <field name="inherit_id" ref="website_slides.slide_channel_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//a[@name='action_channel_invite']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Content form: article text tab; publish switch and publish time next to the duration -->
+    <record id="view_slide_slide_form_sh_publish" model="ir.ui.view">
+        <field name="name">slide.slide.form.sh.publish</field>
+        <field name="model">slide.slide</field>
+        <field name="inherit_id" ref="website_slides.view_slide_slide_form"/>
+        <field name="arch" type="xml">
+            <!-- Quiz tab: who sees right / wrong answers after a try -->
+            <xpath expr="//group[@name='quiz_rewards']" position="before">
+                <group name="sh_quiz_feedback" string="პასუხების ჩვენება">
+                    <field name="sh_quiz_feedback" widget="radio"/>
+                    <field name="sh_quiz_feedback_after" invisible="sh_quiz_feedback != 'after'"/>
+                </group>
+            </xpath>
+            <!-- Quiz questions list: one / several answers per question -->
+            <xpath expr="//field[@name='question_ids']/list/field[@name='answer_ids']" position="after">
+                <field name="sh_multiple_answers" string="რამდენიმე პასუხი"/>
+            </xpath>
+            <!-- Article: the text is written right under the title, no tab (standard: only on the website page) -->
+            <xpath expr="//notebook" position="before">
+                <div invisible="slide_category != 'article'" class="mb-3">
+                    <label for="html_content" string="ტექსტი"/>
+                    <field name="html_content" widget="html" class="border rounded p-2" style="min-height: 250px;"
+                           placeholder="დაწერეთ ტექსტი. „/“ - სათაური, ჩამონათვალი, სურათი, ცხრილი..."/>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='related_details']/field[@name='is_preview']" position="before">
+                <field name="is_published" string="გამოქვეყნებულია" widget="boolean_toggle"
+                       options="{'autosave': False}" invisible="is_category"/>
+                <field name="sh_publish_date" invisible="is_category"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Quiz question form: one answer or several answers (models/slide_question_multi.py) -->
+    <record id="view_slide_question_form_sh_multiple" model="ir.ui.view">
+        <field name="name">slide.question.form.sh.multiple</field>
+        <field name="model">slide.question</field>
+        <field name="inherit_id" ref="website_slides.slide_question_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='answer_ids']" position="before">
+                <group>
+                    <field name="sh_multiple_answers" widget="boolean_toggle"/>
+                </group>
+                <div class="text-muted mb-2">
+                    <span invisible="sh_multiple_answers">მონიშნეთ ერთი სწორი პასუხი - თანამშრომელი ირჩევს ერთ პასუხს.</span>
+                    <span invisible="not sh_multiple_answers">მონიშნეთ ყველა სწორი პასუხი - თანამშრომელმა ყველა უნდა მონიშნოს, კითხვა მხოლოდ მაშინ ჩაითვლება.</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

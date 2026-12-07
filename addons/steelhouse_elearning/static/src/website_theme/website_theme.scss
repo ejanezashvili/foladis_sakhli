@@ -1,0 +1,469 @@
+// Courses website look from the owner's visuals (ვიზუალი/kursebi_vizualebi_v2, k01-k10; Milestone 5).
+// Only the eLearning pages (body.o_wslides_body) - the rest of the website keeps its style.
+
+$o-sh-violet: #6f63a6;
+$o-sh-violet-dark: #5b5093;
+$o-sh-violet-soft: #efedf7;
+$o-sh-band: linear-gradient(100deg, #4b2fc0 0%, #6d45d9 45%, #a866e6 100%);
+$o-sh-page: #f6f6fa;
+$o-sh-border: #e9e8f1;
+$o-sh-text: #1f1d2b;
+$o-sh-muted: #757389;
+$o-sh-radius: 16px;
+$o-sh-shadow: 0 1px 2px rgba(31, 29, 43, .04), 0 6px 20px rgba(31, 29, 43, .05);
+
+// course cover gradients by the standard colour index (0 = no colour = violet)
+$o-sh-covers: (
+    0: (#7562a8, #b9b0d8),
+    1: (#d9474f, #f19a98),
+    2: (#e85d22, #f4a67d),
+    3: (#e0a10b, #f5d27a),
+    4: (#2f86dd, #8fc2f0),
+    5: (#5b3d8f, #a58cd0),
+    6: (#e0675c, #f6b3a4),
+    7: (#14928c, #79d1c6),
+    8: (#2e4a9e, #8ea3dd),
+    9: (#b8327c, #ec95c3),
+    10: (#2f9a55, #8fd6a4),
+    11: (#7b3fc4, #c39af0),
+);
+
+@each $index, $pair in $o-sh-covers {
+    .o_sh_cover_c#{$index} {
+        background: linear-gradient(135deg, nth($pair, 1) 0%, nth($pair, 2) 100%);
+    }
+}
+
+.o_sh_cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    width: 100%;
+    height: 100%;
+    min-height: 110px;
+    > .fa {
+        font-size: 44px;
+        opacity: .95;
+    }
+    &.o_sh_cover_pict {
+        width: 250px;
+        max-width: 100%;
+        height: 150px;
+        border-radius: $o-sh-radius;
+        border: 3px solid rgba(255, 255, 255, .45);
+        box-shadow: 0 14px 30px rgba(60, 40, 140, .25);
+    }
+    &.o_sh_cover_big > .fa {
+        font-size: 64px;
+    }
+}
+
+.o_wslides_body {
+    background-color: $o-sh-page;
+    color: $o-sh-text;
+
+    #wrapwrap > main {
+        background-color: $o-sh-page;
+    }
+
+    // --- buttons / badges
+    .btn-primary {
+        background-color: $o-sh-violet;
+        border-color: $o-sh-violet;
+        border-radius: 8px;
+        font-weight: 600;
+        &:hover, &:focus {
+            background-color: $o-sh-violet-dark;
+            border-color: $o-sh-violet-dark;
+        }
+    }
+    .btn-light, .btn-link.o_wslides_share {
+        border-radius: 8px;
+    }
+    .badge.text-bg-success {
+        background-color: #e5f6ea !important;
+        color: #1f8a46 !important;
+        border-radius: 999px;
+        font-weight: 600;
+    }
+    .badge.text-bg-info {
+        background-color: #e3f1fb !important;
+        color: #1b78b8 !important;
+        border-radius: 6px;
+    }
+    .badge.text-bg-warning {
+        background-color: #fdeee2 !important;
+        color: #d4621c !important;
+        border-radius: 6px;
+    }
+    .progress {
+        background-color: #e9e8f1;
+        border-radius: 999px;
+        .progress-bar {
+            background-color: $o-sh-violet;
+            border-radius: 999px;
+        }
+    }
+
+    // ===== „კურსები“ page (k01)
+    .o_wslides_wrap > .container > .d-flex > h1,
+    .o_wslides_wrap h1.h4 {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    .o_wslides_home_content_section {
+        background: #fff;
+        border: 1px solid $o-sh-border;
+        border-radius: $o-sh-radius;
+        box-shadow: $o-sh-shadow;
+        padding: 1.25rem 1.5rem 1rem;
+        h2.h5 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding-bottom: .75rem;
+            border-bottom: 1px solid $o-sh-border;
+            &::before {
+                content: "\f19d"; // graduation cap
+                font-family: FontAwesome;
+                color: $o-sh-violet;
+                margin-right: .5rem;
+                font-weight: 400;
+            }
+        }
+        hr {
+            border-color: $o-sh-border;
+            opacity: 1;
+        }
+        a:not(.btn) {
+            color: $o-sh-text;
+            font-weight: 500;
+        }
+    }
+    .o_wslides_home_main > h2.h5 {
+        font-weight: 700;
+        font-size: 1.25rem;
+        &::before {
+            content: "\f0e8"; // sitemap / layers
+            font-family: FontAwesome;
+            color: $o-sh-violet;
+            margin-right: .5rem;
+            font-weight: 400;
+        }
+    }
+    .o_wslides_course_card {
+        border: 1px solid $o-sh-border;
+        border-radius: $o-sh-radius;
+        overflow: hidden;
+        box-shadow: $o-sh-shadow;
+        transition: transform .15s ease, box-shadow .15s ease;
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(31, 29, 43, .10);
+        }
+        .card-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: $o-sh-text;
+        }
+        .card-text {
+            color: $o-sh-muted;
+        }
+        .card-footer {
+            background: #fafafd;
+            border-top: 1px solid $o-sh-border;
+            color: $o-sh-muted;
+        }
+        .o_wslides_background_image img {
+            object-fit: cover;
+        }
+    }
+    // „New Content“ ribbon on the cover
+    .o_wslides_course_card .o_ribbon, .o_wslides_lesson_card .o_ribbon {
+        border-radius: 999px;
+    }
+
+    // right panel: profile, badges, achievements, leaderboard
+    .o_wslides_home_main .o_wslides_home_aside_loggedin {
+        background: #fff !important;
+        border: 1px solid $o-sh-border;
+        border-radius: $o-sh-radius;
+        box-shadow: $o-sh-shadow;
+        padding: 1.25rem !important;
+        margin-top: 0;
+        h2, h3, h4, h5, .h5, .h6 {
+            font-weight: 700;
+        }
+    }
+
+    // ===== course page / lesson page header band (k04, k06, k07, k08)
+    .o_record_cover_container:has(.o_wslides_course_header),
+    .o_record_cover_container:has(.o_wslides_lesson_header) {
+        background: $o-sh-band !important;
+        .o_record_cover_image, .o_record_cover_filter {
+            display: none !important;
+        }
+        color: #fff;
+    }
+    .o_wslides_course_header, .o_wslides_lesson_header {
+        h1 {
+            color: #fff;
+            font-weight: 700;
+        }
+        .o_wslides_header_text, .text-muted {
+            color: rgba(255, 255, 255, .85) !important;
+        }
+    }
+    .o_wslides_course_nav {
+        background: transparent !important;
+        border: 0 !important;
+        .breadcrumb-item, .breadcrumb-item a {
+            color: rgba(255, 255, 255, .85);
+        }
+        .breadcrumb-item.fw-bold a, .breadcrumb-item:last-child a {
+            color: #fff;
+            font-weight: 600;
+        }
+        .breadcrumb-item + .breadcrumb-item::before {
+            content: "\203A";
+            color: rgba(255, 255, 255, .7);
+        }
+        .o_wslides_course_nav_search {
+            background: #fff !important;
+            border-radius: 10px;
+            border: 0;
+            overflow: hidden;
+            input {
+                color: $o-sh-text;
+            }
+            input::placeholder {
+                color: #a3a1b5;
+            }
+            .btn, .fa-search, .oi-search {
+                color: #a3a1b5 !important;
+            }
+        }
+    }
+    .o_wslides_course_pict {
+        border-radius: $o-sh-radius;
+        border: 3px solid rgba(255, 255, 255, .45);
+        box-shadow: 0 14px 30px rgba(60, 40, 140, .25);
+        object-fit: cover;
+    }
+
+    // tabs „კურსი / შეფასებები“ sit on the bottom of the band
+    .o_wslides_course_main {
+        background: transparent;
+        .o_wslides_nav_tabs {
+            border: 0;
+            margin-top: -48px;
+            position: relative;
+            z-index: 1;
+            .nav-link {
+                border: 0;
+                border-radius: 10px 10px 0 0;
+                color: rgba(255, 255, 255, .9);
+                background: transparent;
+                font-weight: 600;
+                padding: .6rem 1.2rem;
+                &.active {
+                    background: #fff;
+                    color: $o-sh-violet;
+                }
+            }
+        }
+        .o_wslides_tabs_content {
+            background: transparent !important;
+        }
+    }
+
+    // left card: enrolled / progress / responsible / dates / members / share
+    .o_wslides_course_sidebar {
+        background: #fff !important;
+        border: 1px solid $o-sh-border;
+        border-radius: $o-sh-radius;
+        box-shadow: $o-sh-shadow;
+        padding: 1rem !important;
+        margin-top: 1.5rem;
+        .table {
+            --bs-table-bg: transparent;
+            margin-bottom: .5rem;
+            th {
+                color: $o-sh-muted;
+                font-weight: 500;
+            }
+            td {
+                text-align: right;
+                font-weight: 600;
+            }
+            th, td {
+                border: 0;
+                padding: .35rem 0;
+            }
+        }
+        .o_wslides_share {
+            border: 1px solid $o-sh-border;
+            color: $o-sh-violet;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .alert-success, .o_wslides_js_channel_unsubscribe {
+            border-radius: 10px;
+        }
+    }
+
+    // content list (training course)
+    .o_wslides_slides_list {
+        .o_wslides_js_slides_list_container > li > ul {
+            background: #fff;
+            border: 1px solid $o-sh-border !important;
+            border-radius: $o-sh-radius;
+            box-shadow: $o-sh-shadow;
+            overflow: hidden;
+            padding-bottom: 0 !important;
+        }
+        .o_wslides_slide_list_category_header {
+            background: transparent !important;
+            box-shadow: none !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: .8rem;
+            letter-spacing: .03em;
+            color: $o-sh-muted;
+        }
+        .o_wslides_slides_list_slide {
+            min-height: 58px;
+            background: #fff !important;
+            &:not(:last-child) {
+                border-bottom: 1px solid #f0eff6 !important;
+            }
+            a.o_wslides_js_slides_list_slide_link {
+                color: $o-sh-text;
+                font-weight: 600;
+            }
+            .o_wslides_slides_list_slide_controls {
+                border-left: 0 !important;
+            }
+            .text-danger {
+                color: #b9b7c8 !important;
+            }
+            .text-primary {
+                color: $o-sh-violet !important;
+            }
+        }
+    }
+    .o_wslides_content_actions .btn {
+        border-radius: 8px;
+        padding: .45rem 1rem;
+    }
+
+    // type tile of a content (document blue, video pink, quiz orange, article green, infographic violet)
+    .o_sh_type_icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        background: #e8f1fd;
+        color: #2f7fd8;
+    }
+    .o_sh_type_video {
+        background: #fde8ee;
+        color: #d6335f;
+    }
+    .o_sh_type_quiz {
+        background: #fdeee2;
+        color: #e0651f;
+    }
+    .o_sh_type_article {
+        background: #e5f6ea;
+        color: #23934c;
+    }
+    .o_sh_type_infographic {
+        background: $o-sh-violet-soft;
+        color: $o-sh-violet;
+    }
+
+    // documentation course: promoted content + content cards (k06)
+    .o_wslides_promoted_slide .card, .o_wslides_lesson_card {
+        border: 1px solid $o-sh-border;
+        border-radius: $o-sh-radius;
+        overflow: hidden;
+        box-shadow: $o-sh-shadow;
+        .card-footer {
+            background: #fafafd !important;
+            border-top: 1px solid $o-sh-border;
+        }
+    }
+
+    // ===== lesson page (k08-k10)
+    .o_wslides_lesson_header {
+        padding-bottom: 1rem !important;
+    }
+    .o_wslides_lesson_main {
+        padding-top: 1.5rem;
+        .o_wslides_lesson_aside_list {
+            background: #fff !important;
+            border: 1px solid $o-sh-border !important;
+            border-radius: $o-sh-radius;
+            box-shadow: $o-sh-shadow;
+            overflow: hidden;
+            margin-top: 0 !important;
+            > .bg-100 {
+                background: #fff !important;
+                font-weight: 700;
+                padding: .5rem .5rem;
+            }
+            .o_wslides_lesson_aside_list_link {
+                padding-left: .75rem !important;
+                a {
+                    color: $o-sh-text;
+                }
+                &.active {
+                    background: $o-sh-violet-soft !important;
+                    box-shadow: inset 3px 0 0 $o-sh-violet;
+                    a {
+                        color: $o-sh-violet;
+                    }
+                }
+            }
+            .o_wslides_fs_sidebar_section > a {
+                color: $o-sh-muted !important;
+                letter-spacing: .03em;
+            }
+        }
+        .o_wslides_lesson_content {
+            .nav-tabs {
+                border-bottom: 1px solid $o-sh-border;
+                .nav-link {
+                    border: 0;
+                    color: $o-sh-muted;
+                    font-weight: 600;
+                    &.active {
+                        color: $o-sh-violet;
+                        background: transparent;
+                        box-shadow: inset 0 -2px 0 $o-sh-violet;
+                    }
+                }
+            }
+            iframe, .o_wslides_iframe_viewer, .embed-responsive, .ratio {
+                border-radius: $o-sh-radius;
+                overflow: hidden;
+            }
+            .btn-light, .o_wslides_nav_button {
+                background: #fff;
+                border: 1px solid $o-sh-border;
+                border-radius: 8px;
+            }
+        }
+    }
+
+    // quiz answers
+    .o_wslides_js_lesson_quiz_question .list-group {
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid $o-sh-border;
+    }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Quiz in the fullscreen player (client template): several-answers question - same as the page template
+     (views/website_slides_templates.xml): data-sh-multiple, own input name per answer, a hint under the question. -->
+<templates xml:space="preserve">
+    <t t-inherit="slide.slide.quiz" t-inherit-mode="extension">
+        <xpath expr="//div[@t-att-data-question-id='question.id']" position="attributes">
+            <attribute name="t-att-data-sh-multiple">question.sh_multiple_answers ? '1' : false</attribute>
+        </xpath>
+        <xpath expr="//span[@t-out='question.question']" position="after">
+            <div t-if="question.sh_multiple_answers" class="small text-muted mt-1">შეიძლება რამდენიმე სწორი პასუხი იყოს - მონიშნეთ ყველა სწორი.</div>
+        </xpath>
+        <xpath expr="//input[@type='radio']" position="attributes">
+            <attribute name="t-att-name">question.sh_multiple_answers ? question.id + '_' + answer.id : question.id</attribute>
+        </xpath>
+    </t>
+</templates>

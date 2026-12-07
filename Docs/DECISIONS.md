@@ -406,3 +406,25 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   `sh_extra_viewer_ids`, `sh_repeat`, the „დამატებით“ block, the button „შაბლონად შენახვა“ and the tab
   „თანმიმდევრობა“ are hidden; the sheet opens on „აღწერილობა“. Main tasks unchanged. 19.0.1.205.0.
 - Consequences: the sequence of a step is seen and changed only on its main task.
+
+### D-33: Courses - invitation by department, scheduled publishing, course deadline with a reminder
+- Date: 2026-12-07. Status: accepted (owner, in chat: „დავიწყოთ მე გავტესტავ“); installed on the live server
+  2026-12-07 (`steelhouse_elearning` 19.0.1.0.0).
+- Context: testing D-29 with HR, the owner found the standard flow too scattered (publishing a content needs the
+  website page) and asked for: invitations one by one / by department / everyone, a publish switch, publishing at a
+  set time, a deadline per course with a reminder to those who have not finished.
+- Standard checked: „Add Attendees“ / „Invite“ (`slide.channel.invite`) - partners one by one, no departments;
+  „Auto Enroll Groups“ (`enroll_group_ids`) - user groups, not departments; `is_published` - switch only on the
+  website page; no scheduled publishing, no course deadline, no reminder in `website_slides`; automated actions
+  (`base_automation`) could publish on a date field, but the field itself and the reminder to unfinished members
+  would still need code. OCA: nothing for 19.0 found.
+- Decision: new module `steelhouse_elearning` - the invite window extended (everyone / departments /
+  employees, a notification by the user's own setting), the content list's publish column as a switch,
+  `sh_publish_date` + cron, course `sh_deadline` + `sh_reminder_days` + daily cron.
+- Consequences: the standard invite e-mail (composer, needs the sender's e-mail and SMTP) is replaced by an Odoo
+  notification routed by each user's setting; e-mail users get it only once SMTP is set up; employees without a user
+  are skipped; the publish cron runs every 15 minutes (a content appears up to 15 minutes late).
+- Update 2026-12-07 (owner testing, 19.0.1.1.0-19.0.1.4.0): „Invite“ hidden (only „Add Attendees“ is used); „Contact
+  Attendees“ (`mass_mailing_slides`, opens the e-mail marketing builder - e-mail only, templates, A/B tests) is
+  replaced by a plain window `steelhouse.course.message` (text, „only unfinished“) sent as an Odoo notification -
+  owner: „მხოლოდ სიტყვიერად ჩაწერონ რაც უნდათ და ის გაუშვან“.

@@ -69,6 +69,48 @@ not edited - no version / file clashes with the teammates.
       delete on the tab) - 19.0.1.22.0-27.0, D-14.
 - [ ] Before launch: delete the test requests (HR-0001…) and test fields (field „ტესტ“ of „აყვანა“, 2026-11-26).
 
+## Milestone 4 — Courses: invitations, scheduled publishing, deadline — approved 2026-12-07 („დავიწყოთ“), installed (19.0.1.0.0)
+Source: owner in chat 2026-12-07 (HR runs back and forth between the backend and the website; wants: duration set by HR,
+invite one by one / by department / everyone, a publish switch, publishing at a set time, a course deadline with a
+reminder). Answers: deadline on the whole course; after the deadline the course stays visible; the reminder goes by
+the employee's own Odoo setting (inbox or e-mail); employees are told when HR adds them. D-33.
+New module `addons/steelhouse_elearning` (depends on `website_slides`, `hr`); no other module is edited.
+- [x] Duration: standard field „Duration“ of a content, HR fills it (no change; `deploy/setup_elearning.py` sets nothing).
+- [x] Invitation: the standard window „Add Attendees“ (`slide.channel.invite`) gets „ყველა თანამშრომელი“,
+      „დეპარტამენტები“ (with sub-departments) and „თანამშრომლები“; the chosen people are enrolled and get one
+      notification „თქვენ დაგემატათ კურსი …“ with a link (`message_notify` - inbox or e-mail by the user's setting).
+      Course option „ახალი თანამშრომლებიც ავტომატურად“ = standard „Auto Enroll Groups“ (`enroll_group_ids`).
+- [x] Publishing: the column „გამოქვეყნებულია“ in the course's content list becomes a switch (view inherit,
+      `boolean_toggle`); a content gets „გამოქვეყნების დრო“ (`sh_publish_date`); a cron every 15 min publishes the
+      contents whose time has come (the standard „new content“ message to the course followers stays).
+- [x] Deadline: course fields „ბოლო ვადა“ (`sh_deadline`) and „შეხსენება ვადამდე (დღე)“ (`sh_reminder_days`,
+      default 3); a daily cron notifies every member who has not finished the course (completion < 100 %); the
+      deadline is shown on the course card / page; after the deadline nothing is hidden.
+- [x] Checked in the Odoo shell as HR (rolled back): department invite 14 people + inbox notifications, publish time + cron, deadline reminder once, auto-enroll.
+- [ ] Owner / HR test in the browser; HR guide (one page) in `Docs/სახელმძღვანელო/`.
+- Limits: e-mail reminders go out only after SMTP is set up (Milestone 1); Odoo has one notification setting per
+  user (inbox OR e-mail), not both.
+
+## Milestone 5 — Courses: new look from the owner's visuals — approved 2026-12-07 („დაიწყე“)
+Source: owner's mockups `ვიზუალი/kursebi_vizualebi_v2/` (46 PNG, English labels - the Georgian translation stays).
+Owner's answers: the new look only on courses (other apps keep their colours); course cover = the uploaded image,
+a coloured gradient with an icon when there is none. Same screens and fields as today - style only, no new flow.
+All in `addons/steelhouse_elearning` (SCSS + small template / view inherits); core and other modules untouched.
+- [x] 5.1 Website pages (k01-k10) - installed 19.0.1.18.0, waiting for the owner's look in the browser: header (company logo + name, „მთავარი“, „კურსები“, user menu); „კურსები“ page -
+      „ჩემი კურსები“ table + course cards with cover, profile / badges panel on the right; course page - gradient
+      band with cover, title, rating, tabs, side card (enrolled, progress, responsible, dates, members, share),
+      content list with type icons; lesson page - band with breadcrumb, „კურსის მასალა“ list, viewer, tabs.
+- [x] 5.2 Course cover (19.0.1.18.0; the three courses set as in the visuals: violet/users, blue/user, orange/question): when a course has no image - gradient by the course colour (standard `color` field) and an
+      icon (new course field „ყდის ხატულა“, a short list: people, person, question, document, cap...). Used on the
+      website cards / course page and in the backend kanban.
+- [x] 5.3 Backend, eLearning only (19.0.1.20.0: owner - same look as „დავალებების მართვა“, not apart from the rest: standard top bar, task form / task card values; content kanban tile in the course colour) (m01-m23, r01-r11, c01-c02): light-purple top bar, rounded cards, coloured line on
+      top of forms, section titles with a bar, rounded tables, status pills (Joined / Finished), progress bars,
+      content kanban with type tiles. Scoped: the views get a class `o_sh_elearning`; the top bar colour changes
+      only while the „კურსების მართვა“ app is open (small JS on the menu).
+- [ ] 5.4 Check: front-end and back-end JS bundles `node --check`; side-by-side screenshots of every mockup screen
+      by the owner / HR; other apps look unchanged.
+- Limits: real data / content stays (mockups show sample counts); English text in the mockups is shown in Georgian.
+
 ## Milestone 2 — Housekeeping
 - [ ] Remove the demo department and the users `demo.manager` / `demo.employee` / `demo.employee2` from the live server when no more recordings are needed - `deploy/manual_video/cleanup_demo.py` (dry run first).
 - [x] Commit the pending changes: `README.md`, `Docs/გეგმა.md`, `deploy/manual_video/v4_sequence.py`, the new docs (c68096d).
