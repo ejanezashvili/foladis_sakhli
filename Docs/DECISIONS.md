@@ -396,3 +396,13 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   goes to „მიმდინარე“ by itself when its first step is started (`task_phase.py`, internal flow); a step starts
   when the tasks before it are finished or with „▶ შემდეგის დაშვება“. 19.0.1.203.0.
 - Consequences: a main task is not started by hand before its steps; main tasks accepted before the rule stay.
+
+### D-32: A sequence step's sheet shows only what its own work needs
+- Date: 2026-12-07. Status: accepted (owner, in chat, after the mockup on the real ADM-0054: „თანმიმდევრობა ... გააქრე არაა საჭირო“, „კი გააკეთე“).
+- Context: a step opened (also as a pop-up) showed the whole sequence editor, project, customer, extra viewers,
+  repeat, „დამატებით“ (category, branch) and the template button - all of them belong to the main task and confused people.
+- Standard checked: the task form has no per-kind layout; `invisible` on the inherited view is the standard way.
+- Decision: `views/project_task_views.xml` - with `sh_is_step` the fields `sh_project_id`, `partner_id`,
+  `sh_extra_viewer_ids`, `sh_repeat`, the „დამატებით“ block, the button „შაბლონად შენახვა“ and the tab
+  „თანმიმდევრობა“ are hidden; the sheet opens on „აღწერილობა“. Main tasks unchanged. 19.0.1.205.0.
+- Consequences: the sequence of a step is seen and changed only on its main task.

@@ -8,6 +8,9 @@
             <!-- Task form layout: blocks "ვინ" / "როდის და სად დგას" / "დამატებით" -->
             <xpath expr="//sheet/group[group/field[@name='project_id']]" position="replace">
                 <field name="active" invisible="1"/>
+                <!-- D-32: a sequence step shows only what its own work needs (no project, customer, extra viewers,
+                     repeat, "დამატებით", template button, "თანმიმდევრობა" tab) - those belong to the main task -->
+                <field name="sh_is_step" invisible="1"/>
                 <field name="allocated_hours" invisible="1"/>
                 <div class="mb-2" invisible="not sh_number"><span class="o_sh_num_pill">№ <field name="sh_number" class="d-inline"/></span></div>
                 <separator string="ვინ"/>
@@ -19,11 +22,11 @@
                         <field name="sh_department_project_ids" string="დეპარტამენტი" widget="many2many_tags"
                                options="{'no_create': True}" required="not is_template"
                                domain="[('active', '=', True), ('sh_is_department', '=', True), ('is_template', '=', False), '|', ('company_id', '=', False), ('company_id', '=?', company_id)]"/>
-                        <field name="sh_project_id" options="{'no_create_edit': True}" context="{'sh_task_project': True}" placeholder="არ ეკუთვნის პროექტს"/>
+                        <field name="sh_project_id" options="{'no_create_edit': True}" context="{'sh_task_project': True}" placeholder="არ ეკუთვნის პროექტს" invisible="sh_is_step"/>
                         <field name="milestone_id" placeholder="e.g. Product Launch" context="{'default_project_id': project_id}"
                                invisible="not project_id or not allow_milestones"/>
                         <field name="partner_id" widget="res_partner_many2one" class="o_task_customer_field"
-                               invisible="not project_id or has_template_ancestor or has_project_template"/>
+                               invisible="not project_id or has_template_ancestor or has_project_template or sh_is_step"/>
                     </group>
                     <group>
                         <div colspan="2" class="d-flex justify-content-end" invisible="not id or is_template">
@@ -43,7 +46,7 @@
                              creates the task; on a saved task by those who may edit it (task_edit_lock.py) - D-24 -->
                         <field name="reviewer_ids" widget="many2many_avatar_user" options="{'no_create': True, 'no_quick_create': True}" invisible="is_template"/>
                         <!-- people let in to this one job (models/task_visibility.py); they only see it -->
-                        <field name="sh_extra_viewer_ids" widget="many2many_avatar_user" invisible="is_template"
+                        <field name="sh_extra_viewer_ids" widget="many2many_avatar_user" invisible="is_template or sh_is_step"
                                options="{'no_create': True, 'no_quick_create': True}"/>
                     </group>
                 </group>
@@ -78,7 +81,7 @@
                     </group>
                     <group>
                         <field name="evidence_required" invisible="1"/>
-                        <field name="sh_repeat" invisible="is_template or parent_id"/>
+                        <field name="sh_repeat" invisible="is_template or parent_id or sh_is_step"/>
                         <label for="sh_repeat_interval" invisible="not sh_repeat"/>
                         <div class="d-flex" invisible="not sh_repeat">
                             <field name="sh_repeat_interval" class="me-2" style="max-width: 3rem;" required="sh_repeat"/>
@@ -93,8 +96,8 @@
                         </div>
                     </group>
                 </group>
-                <separator string="დამატებით"/>
-                <group name="sh_more">
+                <separator string="დამატებით" invisible="sh_is_step"/>
+                <group name="sh_more" invisible="sh_is_step">
                     <group>
                         <field name="sh_category"/>
                         <field name="sh_branch"/>
@@ -115,7 +118,7 @@
                 <field name="priority" widget="selection" class="o_sh_priority" style="min-width: 130px;"/>
                 <button name="action_sh_save_template" type="object" icon="fa-floppy-o" class="btn btn-link fs-4 ms-2 p-0"
                         title="შაბლონად შენახვა" aria-label="შაბლონად შენახვა"
-                        invisible="is_template or not id or not project_id"/>
+                        invisible="is_template or not id or not project_id or sh_is_step"/>
             </xpath>
             <xpath expr="//div[hasclass('o_state_container')]" position="attributes">
                 <attribute name="invisible">1</attribute>
@@ -134,6 +137,8 @@
             <!-- "Blocked By" -> "თანმიმდევრობა": chain of tasks with arrows (static/src/task_chain) -->
             <xpath expr="//page[@name='task_dependencies']" position="attributes">
                 <attribute name="string">თანმიმდევრობა</attribute>
+                <!-- D-32: not on a step's sheet - the sequence is seen and changed on the main task -->
+                <attribute name="invisible">not allow_task_dependencies or sh_is_step</attribute>
             </xpath>
             <xpath expr="//page[@name='task_dependencies']/field[@name='depend_on_ids']" position="attributes">
                 <attribute name="invisible">1</attribute>

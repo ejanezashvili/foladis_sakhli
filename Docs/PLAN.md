@@ -14,6 +14,7 @@ One step per requirement whose reason for custom code was not recorded. Check th
 - [ ] Overdue notifications, weekly digest, monthly mandatory days: standard automated actions / digests checked? (now: `models/task_overdue.py`, `task_notify.py`, `steelhouse_hr/models/mandatory_day_monthly.py`)
 
 ## Milestone 1 — Open items (risky / unknown first)
+- [x] Deployed `steelhouse_task_flow` 19.0.1.205.0 on 2026-12-07 (D-32: a step's sheet without the sequence tab, project, customer, extra viewers, repeat, „დამატებით“, template button) - then open ADM-0054 and a main task in the browser.
 - [x] Deploy `steelhouse_task_flow` 19.0.1.201.0 - deployed 2026-12-04, checked on the server (add / block / reassign / delete / undo) (D-27: people of the steps become assignees of the main task; one-time fill of the open main tasks, about 11; undo `deploy/revert_step_assignees.py`) - then check ADM-0132 in the browser (green „⛓“ tags) and the change log.
 - [x] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`) - deployed 2026-12-01 together with 187; 187 - 194 deployed 2026-12-01 / 02 (D-19, D-20, D-21) as an overlay of the changed files only.
 - [x] Deploy `steelhouse_task_flow` 19.0.1.195.0 - 196.0 (D-23: any department on a new task; D-24: reviewers chosen on the form) - in git (5265772), server not checked; then as a demo user: another department in „დეპარტამენტი“ of a new task, its board empty for him, he cannot edit that board; the creator changes „შემმოწმებლები“. - done: the server has 19.0.1.201.0 (checked 2026-12-06)
