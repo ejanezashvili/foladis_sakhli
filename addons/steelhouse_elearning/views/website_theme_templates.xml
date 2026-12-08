@@ -89,4 +89,16 @@
             </t>
         </xpath>
     </template>
+
+    <!-- No „Share“ (owner, 2026-12-08: a course link must not go outside the company): the course side card,
+         the content page and the fullscreen player lose the button that opens the share window -->
+    <template id="course_sidebar_sh_no_share" inherit_id="website_slides.course_sidebar" name="No share (steelhouse)">
+        <xpath expr="//button[hasclass('o_wslides_share')]" position="replace"/>
+    </template>
+    <template id="slide_content_detailed_sh_no_share" inherit_id="website_slides.slide_content_detailed" name="No share (steelhouse)">
+        <xpath expr="//a[hasclass('o_wslides_share')]" position="replace"/>
+    </template>
+    <template id="slide_fullscreen_sh_no_share" inherit_id="website_slides.slide_fullscreen" name="No share (steelhouse)">
+        <xpath expr="//a[hasclass('o_wslides_fs_share')]" position="replace"/>
+    </template>
 </odoo>

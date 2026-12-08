@@ -911,7 +911,7 @@ Assets: `static/src/hr_tasks.scss` (red * on required labels, created fields sty
 
 | file | xml id | model | type | inherits |
 |---|---|---|---|---|
-| `views/slide_channel_views.xml` | `view_slide_channel_form_sh_course` | `slide.channel` | extension: no „Invite“, prerequisites hidden, deadline / reminder, publish switch, „ყდის ფერი“ / „ყდის ხატულა“, „შეტყობინება მონაწილეებს“ | `website_slides.view_slide_channel_form` |
+| `views/slide_channel_views.xml` | `view_slide_channel_form_sh_course` | `slide.channel` | extension: no „Invite“, prerequisites hidden, deadline / reminder, publish switch, „ყდის ფერი“ („ყდის ხატულა“ hidden since 19.0.1.22.0, owner 2026-12-08), „შეტყობინება მონაწილეებს“ | `website_slides.view_slide_channel_form` |
 | `views/slide_channel_views.xml` | `view_slide_slide_form_sh_publish` | `slide.slide` | extension: publish switch + time, „პასუხების ჩვენება“, article editor under the title, question list column | `website_slides.view_slide_slide_form` |
 | `views/slide_channel_views.xml` | `view_slide_question_form_sh_multiple` | `slide.question` | extension: „რამდენიმე პასუხის არჩევა“ | `website_slides.slide_question_view_form` |
 | `views/backend_theme_views.xml` | `slide_channel_view_kanban_sh_look`, `slide_slide_view_kanban_sh_look` | `slide.channel`, `slide.slide` | kanban: top colour bar, icon tile, „გამოქვეყნებულია“ pill; content tile in the course colour | standard kanbans |

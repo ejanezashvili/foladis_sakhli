@@ -235,3 +235,16 @@ body.o_sh_elearning_app .o_kanban_view .o_kanban_record.o_kanban_ghost {
     box-shadow: none !important;
     background: transparent !important;
 }
+
+// Quiz tab „ქულების ჯილდოები“ (owner, 2026-12-08): the four numbers sit in a group inside a group - the value
+// column is too narrow for the filled field, the digits were cut
+body.o_sh_elearning_app .o_field_widget {
+    &[name="quiz_first_attempt_reward"], &[name="quiz_second_attempt_reward"],
+    &[name="quiz_third_attempt_reward"], &[name="quiz_fourth_attempt_reward"] {
+        min-width: 7rem;
+        input {
+            min-width: 7rem;
+            text-align: center;
+        }
+    }
+}

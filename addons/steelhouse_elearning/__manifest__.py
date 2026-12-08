@@ -1,6 +1,6 @@
 {
     'name': 'Steelhouse: სასწავლო კურსები',
-    'version': '19.0.1.21.0',
+    'version': '19.0.1.25.0',
     'summary': 'კურსებზე მოწვევა დეპარტამენტებით, მასალის გამოქვეყნება დროზე, კურსის ვადა შეხსენებით',
     'description': """
 სტანდარტული eLearning-ის (website_slides) დამატებები (D-33):
@@ -25,6 +25,7 @@
         'web.assets_backend': [
             'steelhouse_elearning/static/src/backend_theme/elearning_app_class.js',
             'steelhouse_elearning/static/src/backend_theme/backend_theme.scss',
+            'steelhouse_elearning/static/src/website_no_edit/website_no_edit.xml',
         ],
         'web.assets_frontend': [
             'steelhouse_elearning/static/src/quiz_feedback/quiz_feedback.js',

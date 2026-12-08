@@ -467,3 +467,13 @@ $o-sh-covers: (
         border: 1px solid $o-sh-border;
     }
 }
+
+// Content is added only in „კურსების მართვა“ (owner, 2026-12-08): no „Add Content“ / „Add Section“ on the course
+// pages and no article pencil that opens the website editor (the backend pencil and the delete stay)
+.o_wslides_body {
+    .o_wslides_js_slide_upload,
+    .o_wslides_js_slide_section_add,
+    a[href*="enable_editor=1"] {
+        display: none !important;
+    }
+}

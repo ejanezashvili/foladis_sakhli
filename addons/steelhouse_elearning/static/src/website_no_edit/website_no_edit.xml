@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Website top bar (owner, 2026-12-08): HR edits courses in „კურსების მართვა“ only - „+ ახალი“, „რედაქტირება“
+         and the phone preview are for the website designers (the administrator); HR gets the website editor only
+         because the eLearning groups imply „website.group_website_restricted_editor“ -->
+    <t t-inherit="website.WebsiteSystrayItem" t-inherit-mode="extension">
+        <xpath expr="//MobilePreviewSystrayItem" position="attributes">
+            <attribute name="t-if">this.isRestrictedEditor and this.website.isDesigner</attribute>
+        </xpath>
+        <xpath expr="//NewContentSystrayItem" position="attributes">
+            <attribute name="t-if">this.isRestrictedEditor and this.website.isDesigner</attribute>
+        </xpath>
+        <xpath expr="//EditWebsiteSystrayItem" position="attributes">
+            <attribute name="t-if">this.isRestrictedEditor and this.canEdit and this.website.isDesigner</attribute>
+        </xpath>
+    </t>
+</templates>

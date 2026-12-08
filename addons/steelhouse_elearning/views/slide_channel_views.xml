@@ -29,9 +29,8 @@
                         <!-- a course is seen by employees only when published - switch here, not on the website page -->
                         <field name="is_published" string="გამოქვეყნებულია" widget="boolean_toggle"
                                options="{'autosave': False}"/>
-                        <!-- cover without an image: colour + icon (models/channel_cover.py) -->
+                        <!-- cover without an image: colour (models/channel_cover.py); the icon field is hidden (owner, 2026-12-08) -->
                         <field name="color" string="ყდის ფერი" widget="color_picker"/>
-                        <field name="sh_cover_icon"/>
                     </group>
                 </group>
             </xpath>
