@@ -97,6 +97,7 @@ $ap-red: #a8123e;
         &.o_sh_ap_days_late { background: #fdebd9; color: #7a3000; }
         &.o_sh_ap_days_ok { background: #dff2e5; color: $ap-green; }
         &.o_sh_ap_days_no { background: #e1edfa; color: #184f8c; }
+        &.o_sh_ap_days_start { background: #f3eaf0; color: #714b67; }
     }
     .o_sh_ap_main { flex: 999 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
     .o_sh_ap_chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
@@ -107,6 +108,7 @@ $ap-red: #a8123e;
         &.o_sh_ap_chip_again { background: #e1edfa; color: #184f8c; }
         &.o_sh_ap_chip_late { background: #fdebd9; color: #7a3000; }
         &.o_sh_ap_chip_ok { background: #dff2e5; color: #14552a; }
+        &.o_sh_ap_chip_start { background: #f3eaf0; color: #5b3b53; }
     }
     .o_sh_ap_title {
         border: 0; background: transparent; padding: 0; text-align: left; color: $ap-ink;

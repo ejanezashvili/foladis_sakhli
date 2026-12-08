@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
+<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -136,6 +136,78 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 - Limits: days corrected by hand on the existing quarters stay as they are; if HR changes an employee's quarter start, the
   future quarters already made are not moved.
 
+## Milestone 8 — One font and one style in every app (the Time Off look) — NOT approved yet
+Owner, 2026-12-08: „ყველა აპლიკაცია უნდა იყოს ერთ შრიფტში და ერთ სტილში“; Time Off stays as it is and the tasks part
+follows it („დავალებების ნაწილი რომ იყოს მის სტილში“); no big change, nothing moves. Rejected on the way: dark plum
+filled board columns, a dark-blue accent with Time Off recoloured. Pictures: `Docs/დავალებები შვებულებების სტილში.html`.
+Found: no custom module sets a font (the Georgian text falls to the device's own font, so it differs between Windows,
+phones and the website); colours are local variables in about 90 scss files - there is no shared palette.
+Standard checked: Odoo Community has no backend theme setting (colours / font); the website theme options cover the
+website only; OCA `web_responsive` does not style apps.
+- [ ] 8.1 New module `steelhouse_theme` (depends on `web`): one palette (plum `#714b67`, soft `#f3eaf0`, page `#f6f5f7`,
+      muted `#8c838b`, card radius / shadow, pill buttons) as shared scss variables, and one font with Georgian letters
+      bundled in the module (proposal: Noto Sans Georgian, open licence) for the backend, the login page and the website.
+- [ ] 8.2 `steelhouse_task_flow`: accent colours -> the shared palette (9 scss files, ~50 places); board column header
+      white with a thin coloured bar („დღეს“ red). Status colours and the overdue red stay.
+- [ ] 8.3 `steelhouse_hr`, `steelhouse_hr_tasks`, `steelhouse_elearning` (backend), later `steelhouse_access`: their local
+      colour variables -> the shared palette, so a later change is made in one place. Time Off must look the same after it.
+- [ ] 8.4 Deploy: `steelhouse_task_flow` holds undeployed work (`task_edit_lock.py`, commit f87e3a6) - decide with the
+      owner whether it goes out together. Look check by the owner on every app; video manuals differ by colour afterwards.
+Open: the font (owner picks from 2-3 samples); whether the top bar and the website (courses) take the same accent.
+
+## Milestone 9 — Access app „წვდომები“: roles, access by position for new employees — NOT approved yet
+Owner, 2026-12-08: a separate app where access is controlled and a new employee gets access too. Answers: managed by the
+system administrator for now; access = what a person sees and what they may do; a new employee gets it by position, automatically.
+Standard checked: Odoo „პარამეტრები -> მომხმარებლები“ - rights are set user by user, no template by position, English group
+names; OCA `base_user_role` 19.0 (server-backend, Production/Stable, version 19.0.1.3.5) - a role = a set of groups, given
+to users with from / to dates; `base_user_role_history` 19.0 keeps who changed what. Neither links a role to a position.
+- [ ] 9.1 Install OCA `base_user_role` + `base_user_role_history` into `addons/oca/` (upstream code, not edited).
+- [ ] 9.2 New module `steelhouse_access` (depends on `base_user_role`, `hr`): app „წვდომები“ for the administrator, Georgian
+      labels; menus „როლები“, „მომხმარებლები“, „თანამდებობები“, „ისტორია“.
+- [ ] 9.3 Roles of the company made by a setup script from the groups people have today (თანამშრომელი, განყოფილების უფროსი,
+      HR, კურსების მმართველი, ადმინისტრატორი ...) - the list is agreed with the owner first; nobody's access changes on install.
+- [ ] 9.4 Position -> roles: field on `hr.job` (and optionally on the department); when an employee gets a user, or the
+      position changes, the roles of the position are given; a role added by hand stays.
+- [ ] 9.5 Screen „ვის რა აქვს“: a list of people x roles with filters by department / position, and a check
+      „თანამდებობის როლი აკლია / ზედმეტია“.
+- [ ] 9.6 Leaving (owner 2026-12-08: „კი ესეც გვინდა“): when the „კადრები -> გათავისუფლება“ process of an employee is
+      closed (or the employee is archived with a departure reason) - the roles are taken off and the user is archived,
+      on the last working day (`sh_hr_last_day`), not earlier. A note is written on the employee card.
+- [ ] 9.7 Leaving - tasks (owner: „მისი დავალებები ვისზე გადავა“): a step in the dismissal process „დავალებების გადაბარება“ -
+      the list of the person's open tasks (main responsible / assignee / reviewer / open sequence steps / recurring
+      templates), a successor chosen for all at once or task by task (default: the department head); the change goes
+      through the existing handover (`task_handover.py`), so it is in the report „პასუხისმგებლის ცვლილებები“ with the
+      reason „თანამშრომელი წავიდა“. The user is not archived while an open task is still on him. Closed tasks keep his name.
+      To decide with the owner: who chooses the successor (HR or the department head), and what happens with time off
+      approvals and the deputy role he held.
+- [ ] 9.8 Proposed extras (each needs the owner's yes): a temporary role with an end date (deputy, probation); a role
+      request that the administrator approves; a monthly list „who has administrator / HR rights“.
+Open: 11 files of a teammate on the server in `steelhouse_task_flow` (`conf_role*`, `task_conf_*`, not in git) look like
+earlier work on roles - ask the team before 9.2 so the work is not done twice. What a person sees inside tasks (which
+departments' tasks) is decided by the task rules of `steelhouse_task_flow`, not by roles - out of scope unless asked.
+
+## Milestone 10 — „დაწყების მოთხოვნა“ decided by the main responsible in „დადასტურებები“ — approved 2026-12-09 (owner in chat), D-39
+Owner, 2026-12-09: „იქნებ დადასტურებებში გავუშვათ?“, „მთავარ პასუხისმგებელს უნდა მიუვიდეს დასადასტურებლად“, „წინა თუ
+იქნება ღია და დაუდასტურა, შეუძლია მანაც დაიწყოს“. On the live server: 19.0.1.209.0, 2026-12-09 (owner: „ატვირთე“).
+- [x] 10.1 The request waits for a decision: asker, date, state (waiting / allowed / refused), who decided, when, refusal
+      reason - fields on `project.task` in `models/task_start_request.py`.
+- [x] 10.2 Who decides: the main responsible of the main task the step belongs to; a task outside a main task - the main
+      responsible of its open previous tasks; without one - the reviewers, then the author; an administrator always.
+      Only that person is notified. The asker who is the deciding person gets the permission at once.
+- [x] 10.3 „დადასტურებები“: group „დაწყების მოთხოვნები“ in „ჩემი დასადასტურებელი“ (counted in the tab badge) with
+      „დაშვება“ / „უარი“ (reason required); my own waiting requests in „ჩემი გაგზავნილი“; decisions in „ისტორია“.
+- [x] 10.4 „დაშვება“ = the open previous tasks no longer block the task (start, review, done); the main task still
+      waits for all its steps. „უარი“ = it keeps waiting, the asker is told the reason, may ask again after an hour.
+- [x] 10.5 Task form: the asker sees who decides / the refusal reason; the deciding person sees „▶ დაშვება“ and a
+      button to „დადასტურებები“ for the refusal. Card: „დაწყება მოთხოვნილია“ / „დაწყება დაშვებულია“.
+- [x] 10.6 Deployed 2026-12-09: backup `steelhouse_20261208_2209_before_task_flow_209.dump`, the six changed files only
+      (old copies in `/var/backups/odoo/task_flow_208_files_*`), `-u` clean, bundle `node --check` ok; a rolled-back run
+      on the training test copy: ask -> waits for the main responsible -> refuse -> ask again -> allow -> the step
+      starts and finishes while the previous one is open, the main task still waits.
+- [ ] 10.6a The owner looks at „დადასტურებები“ in the browser as the main responsible (nobody has seen the screen yet).
+- [x] 10.7 Docs synced 2026-12-09 (SPEC B-12 / B-44, data model, standard-first, README, PRD open question 16).
+- [ ] 10.8 User manual and video manual 4 still describe the old request (a notification only) - update the text / record again.
+
 ## Milestone 2 — Housekeeping
 - [ ] Remove the demo department and the users `demo.manager` / `demo.employee` / `demo.employee2` from the live server when no more recordings are needed - `deploy/manual_video/cleanup_demo.py` (dry run first).
 - [x] Commit the pending changes: `README.md`, `Docs/გეგმა.md`, `deploy/manual_video/v4_sequence.py`, the new docs (c68096d).
@@ -148,6 +220,9 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-09: on the server - `steelhouse_snow` 19.0.1.1.0 installed (D-38; backup `*_before_snow.dump`), the corrupted `login_brand.png` restored, app icon = the snow-covered logo; `steelhouse_task_flow` 19.0.1.209.0 (D-39, start request decided in „დადასტურებები“; backup `*_before_task_flow_209.dump`); training group 6: tasks SAL-0649 / SAL-0647 (test) with 4 steps (`deploy/setup_training_g6.py`), first step checked by სოფიკო ერაძე; Desktop files `მომხმარებლები და დასწრება.xlsx`, `ტრენინგი 6 - დასწრება.xlsx`; team page „შესათანხმებელი - ერთი სტილი და წვდომები“ (html / pdf / artifact). NOTHING committed or pushed.
+next: commit + push after pulling the team's 3 commits - their D-37 / Milestone 7 (quiz from Word) are already taken, ours are D-38, D-39 and Milestones 8 - 10, PRD open question numbers will clash too; owner looks at the snow, the icon and „დაწყების მოთხოვნები“ in the browser; Milestones 8 (one style) and 9 (access app) wait for the owner's approval; delete the „[ტრენინგი]“ tasks after the training;
+watch out: the server holds 209 and `steelhouse_snow`, git does not - a teammate who deploys the whole folder from git would roll them back; the test copy's first step (SAL-0646) is already done.
 Last session 2026-12-08 (2): `steelhouse_task_flow` 19.0.1.207.0 - 208.0 on the server (backups `*_before_task_flow_207.dump`, `*_before_task_flow_208.dump`), pushed (9e1626a, cf0c0c5); training tasks of group 5 created on the live server (main + 4 steps, each step reviewed by its own doer; a second copy „ტესტი“);
 next: owner looks at the switch and the automatic confirmation in the browser (as a step's doer, not as an administrator); delete the „[ტრენინგი]“ tasks after the training;
 watch out: D-36 works for every task, not only steps - a doer who is one of several reviewers closes the task alone; the VPN dropped once during the work (the site stayed up).

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- a waiting task: its performer asks the people of the previous tasks to let it start (models/task_start_request.py) -->
+    <!-- a waiting task: its performer asks to start it, the main responsible decides in „დადასტურებები“
+         (models/task_start_request.py) -->
     <record id="view_task_form_sh_start_request" model="ir.ui.view">
         <field name="name">project.task.form.sh.start.request</field>
         <field name="model">project.task</field>
@@ -11,11 +12,26 @@
                 <div class="alert alert-light border mb-0 d-flex align-items-center gap-3 o_sh_start_request" role="alert"
                      invisible="not sh_can_request_start">
                     <div class="flex-grow-1">
-                        <span invisible="sh_start_request_date">თუ დაწყება გჭირდებათ, სთხოვეთ წინა დავალების შემსრულებელს - ის მიიღებს შეტყობინებას.</span>
-                        <span invisible="not sh_start_request_date"><i class="fa fa-check me-1"/>დაწყება მოთხოვნილია:
-                            <field name="sh_start_request_date" readonly="1" class="d-inline"/></span>
+                        <span invisible="sh_start_request_state">თუ დაწყება წინა დავალების დასრულებამდე გჭირდებათ, მოითხოვეთ - გადაწყვეტს მთავარი პასუხისმგებელი „დადასტურებებში“.</span>
+                        <span invisible="sh_start_request_state != 'waiting'"><i class="fa fa-clock-o me-1"/>დაწყება მოთხოვნილია
+                            <field name="sh_start_request_date" readonly="1" class="d-inline"/> - ელოდება გადაწყვეტილებას:
+                            <field name="sh_start_decider_names" readonly="1" class="d-inline fw-bold"/></span>
+                        <span invisible="sh_start_request_state != 'refused'"><i class="fa fa-hand-paper-o me-1"/>დაწყებაზე უარი:
+                            <field name="sh_start_refuse_reason" readonly="1" class="d-inline"/></span>
                     </div>
-                    <button name="action_sh_request_start" type="object" string="🙋 დაწყების მოთხოვნა" class="btn btn-primary btn-sm"/>
+                    <button name="action_sh_request_start" type="object" string="🙋 დაწყების მოთხოვნა" class="btn btn-primary btn-sm"
+                            invisible="sh_start_request_state == 'waiting'"/>
+                </div>
+                <field name="sh_can_decide_start" invisible="1"/>
+                <field name="sh_start_request_state" invisible="1"/>
+                <div class="alert alert-warning mb-0 d-flex align-items-center gap-3 o_sh_start_decide" role="alert"
+                     invisible="not sh_can_decide_start">
+                    <div class="flex-grow-1"><i class="fa fa-hand-paper-o me-1"/>
+                        <field name="sh_start_request_user_id" readonly="1" class="d-inline fw-bold" options="{'no_open': True}"/>
+                        ითხოვს ამ დავალების დაწყებას წინა დავალების დასრულებამდე - გადაწყვეტილება თქვენია.</div>
+                    <button name="sh_start_allow" type="object" string="▶ დაშვება" class="btn btn-success btn-sm"
+                            confirm="დავალება დაიწყება, თუმცა წინა დავალება ჯერ ღიაა. დაუშვათ?"/>
+                    <button name="action_sh_open_approvals" type="object" string="უარი - „დადასტურებებში“" class="btn btn-light btn-sm"/>
                 </div>
             </xpath>
         </field>
@@ -31,8 +47,12 @@
             <xpath expr="//main/widget[@name='sh_card_lists']" position="before">
                 <field name="sh_can_request_start" invisible="1"/>
                 <field name="sh_start_request_date" invisible="1"/>
-                <div t-if="record.sh_can_request_start.raw_value and record.sh_start_request_date.raw_value" class="o_sh_start_request_card">
-                    <span class="text-muted small"><i class="fa fa-check me-1"/>დაწყება მოთხოვნილია</span>
+                <field name="sh_start_request_state" invisible="1"/>
+                <div t-if="record.sh_can_request_start.raw_value and record.sh_start_request_state.raw_value == 'waiting'" class="o_sh_start_request_card">
+                    <span class="text-muted small"><i class="fa fa-clock-o me-1"/>დაწყება მოთხოვნილია - ელოდება გადაწყვეტილებას</span>
+                </div>
+                <div t-if="record.sh_start_request_state.raw_value == 'allowed'" class="o_sh_start_request_card">
+                    <span class="text-muted small"><i class="fa fa-play me-1"/>დაწყება დაშვებულია წინა დავალების დასრულებამდე</span>
                 </div>
             </xpath>
         </field>

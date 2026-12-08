@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
+<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -455,3 +455,28 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Standard checked: Odoo Community has no approval step on `project.task` - the reviewer, „შემოწმებაზე“ and „დადასტურებები“ are this module's own flow, so there is no setting to switch; an automated action on the stage cannot tell who pressed the button and would skip the final-project and reviewer checks.
 - Decision: `models/task_self_review.py` - when the person who sends a task to review is one of its reviewers (form button, step switch, card moved to „შემოწმებაზე“), the task goes on to „დასრულებული“ at once with a chatter note; the review notice to the other reviewers is not sent. 19.0.1.208.0.
 - Consequences: a task with several reviewers is closed by the one who is also the doer, the others are not asked; the „საბოლოო პროექტი“ dialog is not shown on this path (the note can be added on the task); tasks reviewed by other people work as before.
+
+### D-38: Snowflakes falling over the top bar
+- Date: 2026-12-08. Status: accepted (owner, in chat: „მინდა რომ ასე ცვიოდეს ფიფქები ჩვენთანაც“, with a screenshot of another Odoo of the same team). Installed on the live server 2026-12-09 (19.0.1.1.0).
+  The same day the app icon of D-26 (`steelhouse_task_flow/static/img/app_icon/*.png`) was replaced by the snow-covered
+  login logo (owner: „შენი გაკეთებულია ეგ ფოტო და ჩასვი“); the four-square icon is in the git history.
+- Context: a seasonal look - snow over the top bar in every app, also while moving between apps; the logo snow-covered („ლოგო იყოს დათოვლილი“).
+- Standard checked: Odoo Community has no seasonal theme or top bar decoration setting; OCA `web_responsive` changes the apps menu only.
+- Decision: a separate module `steelhouse_snow` (CSS + two SVG tiles on `.o_main_navbar::after`, taken from the team's own `fmg_snow`; on the login page `login_snow.svg` - snow caps drawn over the logo of `login_brand.png`, laid over the picture with the same fit) - separate so that it is installed and removed without touching `steelhouse_task_flow`. 19.0.1.1.0.
+- Consequences: no data; uninstall to switch off; the login caps must be redrawn if the brand picture changes; the snow ignores the "reduce motion" system setting on purpose.
+
+### D-39: „დაწყების მოთხოვნა“ is decided by the main responsible in „დადასტურებები“
+- Date: 2026-12-09. Status: accepted (owner, in chat: „იქნებ დადასტურებებში გავუშვათ?“, „მთავარ პასუხისმგებელს უნდა
+  მიუვიდეს დასადასტურებლად“, „წინა თუ იქნება ღია და დაუდასტურა, შეუძლია მანაც დაიწყოს“). On the live server since 2026-12-09 (19.0.1.209.0).
+- Context: the request (`task_start_request.py`) was only a note with a notification to all people of the open previous
+  tasks; nobody had to answer, and the notification was easy to miss.
+- Standard checked: task dependencies (`depend_on_ids`) have no request / approval; the „Approvals“ app is Enterprise;
+  an activity (`mail.activity`) is a to-do without an allow / refuse result on the waiting task.
+- Decision: the request waits for one decision - of the main responsible of the main task the step belongs to (a task
+  outside a main task: the main responsible of its open previous tasks; without one - the reviewers, then the author;
+  an administrator may always decide). It is shown in „დადასტურებები“ as a group „დაწყების მოთხოვნები“ with „დაშვება“ /
+  „უარი“ (reason required). „დაშვება“: the open previous tasks no longer block this task (start, review, done) - both
+  are worked on at the same time; the main task still waits for all its steps. „უარი“: it keeps waiting, the asker
+  is told the reason and may ask again after an hour. Only the deciding person is notified.
+- Consequences: five new stored fields on `project.task` (`sh_start_request_state`, asker, decision user /
+  date / reason); „▶ შემდეგის დაშვება“ on a held previous task (`task_hold.py`) stays as it is.

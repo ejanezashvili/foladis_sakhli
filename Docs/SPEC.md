@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
+<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -262,7 +262,16 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | field | type | required | compute/related | notes |
 |---|---|---|---|---|
 | `sh_start_request_date` | Datetime |  |  | not copied |
+| `sh_start_request_user_id` | Many2one `res.users` |  |  | who asked; not copied (209) |
+| `sh_start_request_state` | Selection `waiting` / `allowed` / `refused` |  |  | indexed, tracked, not copied; `allowed` opens the sequence lock (209, D-39) |
+| `sh_start_decision_user_id` | Many2one `res.users` |  |  | who decided; indexed, not copied (209) |
+| `sh_start_decision_date` | Datetime |  |  | not copied (209) |
+| `sh_start_refuse_reason` | Text |  |  | not copied (209) |
 | `sh_can_request_start` | Boolean |  | compute `_compute_sh_can_request_start` |  |
+| `sh_can_decide_start` | Boolean |  | compute `_compute_sh_can_decide_start` | the request waits and the user is the deciding person / an administrator |
+| `sh_start_decider_names` | Char |  | compute `_compute_sh_can_decide_start` | shown to the asker on the form |
+
+**2026-12-09 (209, D-39):** `models/task_start_request.py` overrides `_compute_state`, `is_blocked_by_dependences`, `_sh_open_previous`, `_sh_open_before_review`, `_sh_drop_held` (a task with `sh_start_request_state = 'allowed'` is not blocked by its open previous tasks) and extends `sh_approvals_data` (key `starts`, counts, history rows of kind `sok` / `sno`). New methods: `_sh_start_deciders`, `sh_start_allow`, `sh_start_refuse(reason)`, `action_sh_open_approvals`.
 
 
 **`steelhouse.task.section`** - NEW - `models/task_steps.py`
@@ -729,7 +738,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | B-9 | Move a step | `sh_chain_move(task_id, mode, target_level)` | user may write the task the tab is on | re-links `depend_on_ids`; an arrow over the place the step left is dropped when another path covers it (19.0.1.177.0) | AC-8 | custom (D-3) |
 | B-10 | Hold and resume | stage leaves `on_hold` for a working stage | - | task always lands in `new` (`models/task_hold.py`) | AC-11 | custom (D-2) |
 | B-11 | Let the next start | `action_sh_allow_next` / `action_sh_continue` | every open previous task of the next one is on hold; user is performer / main responsible / reviewer of the held task or project administrator | `sh_continue_ok = True` on the next task; note on both | AC-10 | custom (D-6) |
-| B-12 | Start request | `action_sh_request_start` | task has an open previous task, is not a main task, user is its performer / main responsible, last request older than 1 h | message with notification to the people of every open previous task; `sh_start_request_date` set (`models/task_start_request.py`); since 188 the button is on the task form only, the card keeps the note „დაწყება მოთხოვნილია“ | AC-12 | custom - standard alternative not recorded (see Standard-first check) |
+| B-12 | Start request | `action_sh_request_start` | task has an open previous task, is not a main task, user is its performer / main responsible; no request waiting; last request older than 1 h | `sh_start_request_state = waiting`, asker and date set; a message with a notification and a link to „დადასტურებები“ goes only to the deciding person (B-44); an asker who is the deciding person is allowed at once (`models/task_start_request.py`, 209); the button is on the task form only, the card shows „დაწყება მოთხოვნილია - ელოდება გადაწყვეტილებას“ | AC-12 | custom (D-39) |
 | B-13 | Who sees a task | global rule `rule_sh_task_department` | not project administrator, not `sh_see_all_tasks` | own jobs (`sh_party_user_ids`), created, `sh_job_viewer_ids`, people and departments given on "დავალებების ხილვა" | AC-13 | custom - standard alternative not recorded (D-4) |
 | B-14 | Who changes a task | global rule `rule_sh_task_department_write` | not project administrator | performer, main responsible, reviewer, creator, head of the task's department | AC-14 | custom (D-4) |
 | B-15 | Steps off the boards | `web_search_read` / `web_read_group` on `project.task` | no explicit ids in the domain | steps (`sh_is_step`) hidden; a performer still sees his own (`models/task_card_lists.py`) | AC-1, AC-9 | custom (D-3) |
@@ -761,6 +770,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | B-41 | The lists on a card are whole | widget `sh_card_lists` | - | every sub-task / step is listed, no cap (`static/src/card_lists`) | AC-9 | custom (D-19) |
 | B-42 | A step is marked done on its own card | switch on the step card (`sh_chain_toggle_done`), widget `sh_task_chain` | the viewer is the step's assignee / main responsible, the main responsible of the opened task or a project administrator | that step only goes to `review`; while a previous step is open the switch is shown locked (`check_locked`, 19.0.1.207.0) - before it was hidden; the form's „✔ შესრულებულია“ of a main task is hidden while a step is open | AC-6, AC-7 | custom (D-3) |
 | B-43 | A reviewer who marks the task done confirms it | `write(stage_id)` to `review` (form button, card moved), `sh_chain_toggle_done` | the user is in `reviewer_ids` of the task (not superuser, not a template) | the task passes `review` and goes on to `done` in the same call (`sh_done_user_id`, `sh_done_date`, chatter note „დადასტურდა ავტომატურად“); no notice to the other reviewers; no final-project dialog (`models/task_self_review.py`, 19.0.1.208.0) | AC-3 | custom (D-36) |
+| B-44 | Start request is decided in „დადასტურებები“ | `sh_start_allow`, `sh_start_refuse(reason)` (app group „დაწყების მოთხოვნები“; „▶ დაშვება“ on the task form) | request waits; user = main responsible of the main task the step belongs to (a task outside a main task: main responsible of its open previous tasks; without one - their reviewers, then the author) or an administrator | allow: state `allowed` - the open previous tasks no longer block the task (start, review, done; state `04_waiting_normal` -> `01_in_progress`), the main task still waits for all its steps (B-36 unchanged); refuse: reason required, state `refused`, the task keeps waiting; the asker is notified either way; my waiting requests are in „ჩემი გაგზავნილი“, decisions in „ისტორია“ | - (AC-12 text is older, PRD open question 16) | custom (D-39) |
 
 ## Standard-first check
 
@@ -801,6 +811,8 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | The main task waits for its steps | dependencies „waiting“ (main task taken out of it on purpose) | no | `models/task_step_wait.py` (D-31) |
 | A step's sheet without the main task's fields | `invisible` on the inherited view | yes | view only (D-32) |
 | A reviewer who is also the doer does not confirm his own work | Community has no approval step on `project.task` (reviewer, „შემოწმებაზე“, „დადასტურებები“ are this module's flow); automated action on the stage (does not know who pressed, skips the checks) | no | `models/task_self_review.py` (D-36) |
+| A waiting step asks to start and one person decides | task dependencies (`depend_on_ids`) - no request / approval; „Approvals“ app - Enterprise; activity (`mail.activity`) - a to-do without an allow / refuse result on the task | no | `models/task_start_request.py`, group in the approvals app (D-39) |
+| Snowflakes over the top bar, snow on the login logo | no setting; a theme / Studio - not available | no | module `steelhouse_snow`, CSS + SVG only (D-38) |
 
 ## Views / UI
 
@@ -929,6 +941,10 @@ Assets: `static/src/hr_tasks.scss` (red * on required labels, created fields sty
 
 Assets: frontend `quiz_feedback.js` + `quiz_multi.xml` (quiz page / fullscreen), `website_theme.scss` (body `.o_wslides_body` only); embed `pdf_fit_width.js`; backend `elearning_app_class.js` (body class `o_sh_elearning_app` while „კურსების მართვა“ is open) + `backend_theme.scss` (task-app look; wider quiz points fields, 19.0.1.25.0) + `website_no_edit.xml` (`website.WebsiteSystrayItem` extension: „+ ახალი“, „რედაქტირება“, phone preview only for website designers, 19.0.1.24.0). `website_theme.scss` also hides „Add Content“ / „Add Section“ / the article pencil (`enable_editor`) on the course pages (19.0.1.24.0). Course kanban labels Invited / Ongoing / Finished / Total translated in the DB + `i18n/ka/website_slides.po`.
 
+### Module `steelhouse_snow`
+
+No models, views, data or security. Assets: backend `static/src/snow/snow.scss` (`.o_main_navbar::after`, two tiled SVG layers, animation `o_sh_snow_fall`); frontend `static/src/login/login_snow.scss` (snow drawn over `login_brand.png` on the login page, `static/img/login_snow.svg`). Depends on `web` only (D-38).
+
 ### Module `steelhouse_project`
 
 | file | xml id | model | type | inherits | groups |
@@ -1020,6 +1036,7 @@ Server cron (outside Odoo): `/etc/cron.d/steelhouse-backup` - backup 02:00 daily
 | task_flow | 19.0.1.181.0 - 183.0 | - | new table `steelhouse_task_responsible_change` (+ `reason`, `kind`); earlier changes are not in it |
 | task_flow | 19.0.1.186.0 | - | `sh_main_task_id`, `sh_step_foreign` computed for every task on upgrade |
 | task_flow | 19.0.1.201.0 | `post-migrate.py` | open main tasks get the people of their open steps (`_sh_step_sync('backfill')`, D-27) |
+| task_flow | 19.0.1.209.0 | - | new columns `sh_start_request_user_id`, `sh_start_request_state`, `sh_start_decision_user_id`, `sh_start_decision_date`, `sh_start_refuse_reason` - empty on existing tasks (an old request without a state does not wait for anybody) |
 | hr | 19.0.1.38.0, 46.0, 54.0 | `post-migrate.py` | see the scripts |
 | hr | 19.0.1.66.0 | `post-migrate.py` | `_sh_store_approvers()` on every existing time off request |
 | hr_tasks | 19.0.1.10.0, 11.0, 15.0 | `post-migrate.py` | `_sh_defaults()` (kinds, field records, default required lists and sub-task rules); `sh_hr_kind_id` recomputed |
@@ -1052,7 +1069,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 | AC-8 | `sh_parallel_ids`, `sh_chain_move` | `v4_sequence.py` |
 | AC-9 | `sh_card_list('chain')`, `sh_step_badge` | `v4_sequence.py` |
 | AC-10, AC-11 | `sh_continue_ok`, `sh_prev_held`, `action_sh_allow_next`, `task_hold.py` | `v4_sequence.py`, `v1_employee.py` |
-| AC-12 | `sh_start_request_date`, `sh_can_request_start`, `action_sh_request_start` | `v4_sequence.py` |
+| AC-12 | `sh_start_request_date`, `sh_start_request_state`, `sh_can_request_start`, `action_sh_request_start`, `sh_start_allow`, `sh_start_refuse` (B-12, B-44) | `v4_sequence.py` (the request only; the decision is not recorded in a video yet) |
 | AC-13, AC-14 | `sh_party_user_ids`, `sh_job_viewer_ids`, `res.users.sh_see_*`, `rule_sh_task_department*` | none |
 | AC-15 | `task_reports.py`, `task_pdf.py` | none |
 | AC-16 | `hr.leave`, `sh_stage1_user_ids`, `steelhouse.leave.delegation`, `leave_approval_flow.py`, `security/leave_co_head_rules.xml` | shell test with rollback (2026-11-27) |
@@ -1075,6 +1092,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-09: B-12 said the start request notifies the people of every open previous task and changes nothing; since 19.0.1.209.0 (D-39) it waits for the main responsible in „დადასტურებები“ and „დაშვება“ opens the lock - B-12 corrected, B-44 and the new fields added; module `steelhouse_snow` (19.0.1.1.0, D-38) was missing - added; the app icon files (`static/img/app_icon/*.png`, D-26) now hold the snow-covered logo.
 - 2026-12-08: B-3 said „✔ შესრულებულია“ always moves a task to `review`; since 19.0.1.208.0 a doer who is also a reviewer lands in `done` (B-43) - corrected. `steelhouse_task_flow` 207 - 208 (`check_locked`, `task_self_review.py`) added.
 - 2026-12-08: `steelhouse_task_flow` 206 (board „განმეორებადი“ grouped by `sh_phase`, a teammate's commit) was missing - added; `steelhouse_hr` 72 (D-35) and `steelhouse_elearning` 22 - 25 added.
 - 2026-12-07: `steelhouse_elearning` (whole module, 19.0.1.0.0 - 21.0) and `steelhouse_task_flow` 202 - 205 (D-30 - D-32: `name_create`, create row on `project.project`, `task_step_wait.py`, step sheet view) were missing - added.

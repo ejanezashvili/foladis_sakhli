@@ -11,6 +11,8 @@ const TABS = [
 // "დადასტურებები": tasks on "შემოწმებაზე" that wait for me as a reviewer (models/task_approvals.py).
 // Outside - the queue (long waiting first); inside - the review page of one task.
 // Confirm -> done; reject -> back to the assignee, the reason is required.
+// The same queue holds "დაწყების მოთხოვნები" (models/task_start_request.py): a waiting step asks to start
+// before its previous tasks are finished; the main responsible allows or refuses (reason required).
 export class TaskApprovals extends Component {
     static template = "steelhouse_task_flow.TaskApprovals";
     static props = ["*"];
@@ -24,7 +26,7 @@ export class TaskApprovals extends Component {
             data: null,
             search: "",
             loading: true,
-            dialog: null, // { mode: "ok" | "no", item, reason, error, busy }
+            dialog: null, // { mode: "ok" | "no" | "sok" | "sno", item, reason, error, busy } (s* = start request)
             detail: null, // review page: { id, data, loading, reason, error, busy }
         });
         this.descMarkup = "";
@@ -51,6 +53,9 @@ export class TaskApprovals extends Component {
     }
     get items() {
         return this.state.data.items.filter((i) => this.matches(i));
+    }
+    get starts() {
+        return (this.state.data.starts || []).filter((i) => this.matches(i));
     }
     get history() {
         return this.state.data.history.filter((h) => this.matches(h));
@@ -179,12 +184,25 @@ export class TaskApprovals extends Component {
         if (dlg.busy) {
             return;
         }
-        if (dlg.mode === "no" && !dlg.reason.trim()) {
+        if ((dlg.mode === "no" || dlg.mode === "sno") && !dlg.reason.trim()) {
             dlg.error = "მიუთითეთ მიზეზი - მის გარეშე უარყოფა არ შეიძლება.";
             return;
         }
         dlg.busy = true;
         const id = dlg.item.id;
+        if (dlg.mode === "sok" || dlg.mode === "sno") {
+            try {
+                if (dlg.mode === "sok") {
+                    await this.orm.call("project.task", "sh_start_allow", [[id]]);
+                } else {
+                    await this.orm.call("project.task", "sh_start_refuse", [[id], dlg.reason.trim()]);
+                }
+            } finally {
+                this.state.dialog = null;
+                await this.load();
+            }
+            return;
+        }
         const nextId = this.neighbourId(id);
         let done = false;
         try {

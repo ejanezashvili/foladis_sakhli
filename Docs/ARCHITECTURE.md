@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
+<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
 # Architecture
 
 ## Components
@@ -14,6 +14,7 @@
 | OCA `web_responsive` | `addons/oca/web_responsive` | apps home screen, mobile layout |
 | eLearning (standard `website_slides` + `website`) | server, configured by `deploy/setup_elearning.py` | knowledge base: courses with the manuals (PDF), videos by link, internal rules (D-29); homepage `/odoo`, `website.login_layout` off, app „ვებსაიტი“ developer mode only |
 | `steelhouse_elearning` | `addons/steelhouse_elearning` | courses: invite by department / everyone, publish switch and time, course deadline + reminder, completion by the system only, quiz feedback and several-answers questions (D-33); website look and course covers, backend in the task-app look (D-34) |
+| `steelhouse_snow` | `addons/steelhouse_snow` | winter look: snowflakes falling over the top bar in every app, snow on the login logo - CSS + SVG only, no models (D-38) |
 | Georgian translation | `i18n/ka/*.po` | standard modules' interface in Georgian (`deploy/apply_ka_translations.sh`) |
 | Setup scripts | `deploy/setup_*.py` | one-off data: structure, automation rules, task properties, visibility list (Odoo shell) |
 | Backup | `deploy/backup/` | nightly dump + filestore, monthly restore test (server cron) |
@@ -31,6 +32,7 @@ flowchart LR
     TF -->|departments, heads| HR
     O --> HT[steelhouse_hr_tasks]
     O --> EL[steelhouse_elearning]
+    O -->|CSS over .o_main_navbar, login page| SN[steelhouse_snow]
     EL -->|_inherit slide.channel / slide.slide / slide.question, controller WebsiteSlides| WS[(website_slides)]
     EL -->|departments, employees| HR
     C --> EL
