@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: 3337e7d -->
+<!-- last-synced: 2026-12-08, commit: 07f3d8e -->
 # steelhouse_elearning - სასწავლო კურსების დამატებები (D-33)
 
 სტანდარტული eLearning-ის (`website_slides`) თავზე; კურსების საერთო პარამეტრები - `deploy/setup_elearning.py` (D-29).
@@ -35,7 +35,7 @@
   (საიტის რედაქტორი ერთ სწორ პასუხს იცნობს) - მხოლოდ backend-ში.
 - **სახე** (Milestone 5, D-34, 19.0.1.18.0 - 21.0): საიტი - `static/src/website_theme/website_theme.scss` (მხოლოდ
   `body.o_wslides_body`), `views/website_theme_templates.xml` (ყდა `sh_course_cover`, მასალის ტიპის ფილა); კურსის ყდა
-  სურათის გარეშე - კურსის ფერის (`color`, „ყდის ფერი“) გრადიენტი და „ყდის ხატულა“ (`sh_cover_icon`, `models/channel_cover.py`; ფორმიდან დამალულია 19.0.1.22.0-დან, ახალ კურსს - ქუდი); no „Share“ on the website (19.0.1.23.0); no adding / editing on the website for HR - „Add Content“, „Add Section“, article pencil hidden, website top bar „+ ახალი“ / „რედაქტირება“ only for website designers (`static/src/website_no_edit/`, 19.0.1.24.0);
+  სურათის გარეშე - კურსის ფერის (`color`, „ყდის ფერი“) გრადიენტი და „ყდის ხატულა“ (`sh_cover_icon`, `models/channel_cover.py`; ფორმიდან დამალულია 19.0.1.22.0-დან, ახალ კურსს - ქუდი); no „Share“ on the website (19.0.1.23.0); no adding / editing on the website for HR - „Add Content“, „Add Section“, article pencil hidden, website top bar „+ ახალი“ / „რედაქტირება“ only for website designers (`static/src/website_no_edit/`, 19.0.1.24.0); quiz from a Word file - button „ტესტის ატვირთვა (Word)“ on the content's quiz tab, wizard `steelhouse.quiz.import` (`wizard/quiz_import.py`, rule in the window, sample `static/src/quiz_import/quiz_sample.docx`, D-37, 19.0.1.26.0);
   backend - დავალებების მართვის სახე (`static/src/backend_theme/`, მხოლოდ როცა „კურსების მართვა“ ღიაა: JS სერვისი
   `sh_elearning_app_class` body-ზე სვამს `o_sh_elearning_app`-ს), კანბანები - `views/backend_theme_views.xml`.
 

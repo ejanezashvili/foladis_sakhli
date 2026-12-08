@@ -7028,3 +7028,167 @@ msgstr "შეცდომა"
 #: model_terms:ir.ui.view,arch_db:website_slides.slide_slide_view_kanban
 msgid "Default training image"
 msgstr "სასწავლო სურათი"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_card
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_fullscreen
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_main
+#: model_terms:ir.ui.view,arch_db:website_slides.course_join
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_my
+msgid "Progress bar"
+msgstr "პროგრესის ზოლი"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_card
+msgid "Start now"
+msgstr "დაწყება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_card
+msgid "<i class=\"fa fa-check\" aria-hidden=\"true\"/> Completed"
+msgstr "<i class=\"fa fa-check\" aria-hidden=\"true\"/> დასრულებულია"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_slides_list_sample
+msgid "<span class=\"badge text-bg-info badge-arrow-right fw-normal m-1\">New</span>"
+msgstr "<span class=\"badge text-bg-info badge-arrow-right fw-normal m-1\">ახალი</span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_slides_list_sample
+msgid "<span class=\"badge text-bg-success fw-normal m-1\">Preview</span>"
+msgstr "<span class=\"badge text-bg-success fw-normal m-1\">გადახედვა</span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_fullscreen
+msgid "Exit Fullscreen"
+msgstr "სრული ეკრანიდან გასვლა"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_fullscreen
+msgid "Back to course"
+msgstr "კურსზე დაბრუნება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_card_information_badge
+msgid "<span class=\"position-absolute top-0 badge bg-secondary mt-2 ms-2\">New Content</span>"
+msgstr "<span class=\"position-absolute top-0 badge bg-secondary mt-2 ms-2\">ახალი მასალა</span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_home
+msgid "Overview"
+msgstr "მიმოხილვა"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_home
+msgid "Filters"
+msgstr "ფილტრები"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_home
+msgid "Clear Filters"
+msgstr "ფილტრების გასუფთავება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_social_email
+msgid "<strong>Sharing is caring!</strong> Your email(s) will arrive shortly."
+msgstr "<strong>გაზიარებისთვის მადლობა!</strong> წერილი მალე მივა."
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_main
+msgid "<small><span class=\"badge text-bg-success fw-normal\"><i class=\"fa fa-check\"/> Completed</span></small>"
+msgstr "<small><span class=\"badge text-bg-success fw-normal\"><i class=\"fa fa-check\"/> დასრულებულია</span></small>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_slides_list_slide
+msgid "<span class=\"badge text-bg-primary badge-hide fw-normal m-1\">Add Quiz</span>"
+msgstr "<span class=\"badge text-bg-primary badge-hide fw-normal m-1\">ქვიზის დამატება</span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_slides_list_slide
+msgid "Add quiz"
+msgstr "ქვიზის დამატება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.course_slides_list_slide
+msgid "<span class=\"badge text-bg-success fw-normal m-1\"><span>Preview</span></span>"
+msgstr "<span class=\"badge text-bg-success fw-normal m-1\"><span>გადახედვა</span></span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
+msgid "Previous"
+msgstr "წინა"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
+msgid "<i class=\"fa fa-desktop me-xl-2 my-1\"/>\n                <span class=\"d-none d-xl-inline-block\">Fullscreen</span>"
+msgstr "<i class=\"fa fa-desktop me-xl-2 my-1\"/>\n                <span class=\"d-none d-xl-inline-block\">სრულ ეკრანზე</span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
+msgid "Fullscreen"
+msgstr "სრულ ეკრანზე"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
+msgid "<i class=\"fa fa-share-alt me-xl-2 my-1\"/>\n                <span class=\"d-none d-xl-inline-block\">Share</span>"
+msgstr "<i class=\"fa fa-share-alt me-xl-2 my-1\"/>\n                <span class=\"d-none d-xl-inline-block\">გაზიარება</span>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
+msgid "BUILDING BLOCKS DROPPED HERE WILL BE SHOWN ACROSS ALL LESSONS"
+msgstr "აქ ჩასმული ბლოკები ყველა მასალაზე გამოჩნდება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_content_detailed
+msgid "<i class=\"fa fa-comments\"/> Comments"
+msgstr "<i class=\"fa fa-comments\"/> კომენტარები"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.slide_share_social
+msgid "Share on X"
+msgstr "X-ზე გაზიარება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_my
+msgid "<small class=\"text-muted d-none d-md-inline\"><i class=\"fa fa-check me-1\" role=\"img\"/>You are enrolled</small>"
+msgstr "<small class=\"text-muted d-none d-md-inline\"><i class=\"fa fa-check me-1\" role=\"img\"/>ჩართული ხართ</small>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_my
+msgid "hours"
+msgstr "სთ"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_my
+msgid "<span class=\"d-none d-md-inline me-2 me-md-0\">Start now</span><i class=\"oi oi-arrow-right d-md-none\" aria-hidden=\"true\"/>"
+msgstr "<span class=\"d-none d-md-inline me-2 me-md-0\">დაწყება</span><i class=\"oi oi-arrow-right d-md-none\" aria-hidden=\"true\"/>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_my
+msgid "<span class=\"me-2 d-none d-md-inline\">Continue</span><i class=\"oi oi-arrow-right\" aria-hidden=\"true\"/>"
+msgstr "<span class=\"me-2 d-none d-md-inline\">გაგრძელება</span><i class=\"oi oi-arrow-right\" aria-hidden=\"true\"/>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_search_bar
+msgid "Search Courses"
+msgstr "კურსების ძებნა"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.courses_search_tags
+msgid "<i class=\"fa fa-tag me-2 text-muted\"/>\n          My Courses"
+msgstr "<i class=\"fa fa-tag me-2 text-muted\"/>\n          ჩემი კურსები"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.user_profile_content
+msgid "Go through all its content to see a Course in this section. <br/>"
+msgstr "კურსი აქ გამოჩნდება, როცა მის ყველა მასალას გაივლით. <br/>"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.user_profile_content
+msgid "<i class=\"fa fa-arrow-right\"/> Start Learning"
+msgstr "<i class=\"fa fa-arrow-right\"/> სწავლის დაწყება"
+
+#. module: website_slides
+#: model_terms:ir.ui.view,arch_db:website_slides.user_profile_content
+msgid "All the courses you attend will appear here. <br/>\n                        <a href=\"/slides/\" class=\"btn-link o_translate_inline\">\n                            <i class=\"fa fa-arrow-right\"/> Start Learning\n                        </a>"
+msgstr "აქ გამოჩნდება ყველა კურსი, რომელსაც გადიხართ. <br/>\n                        <a href=\"/slides/\" class=\"btn-link o_translate_inline\">\n                            <i class=\"fa fa-arrow-right\"/> სწავლის დაწყება\n                        </a>"

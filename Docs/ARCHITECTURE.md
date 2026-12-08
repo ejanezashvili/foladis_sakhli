@@ -65,7 +65,7 @@ No external systems are integrated.
 
 | Core model | Extended in | What for |
 |---|---|---|
-| `project.task` | 32 classes in `steelhouse_task_flow/models/` (one topic per file) | stages, review, sequences, hold, visibility, cards, reports |
+| `project.task` | 39 files in `steelhouse_task_flow/models/` (one topic per file) | stages, review, sequences, hold, visibility, cards, reports |
 | `project.task.type` | `project_task_type.py` | `sh_kind` - the meaning of a stage |
 | `project.project` | `project_project.py`, `task_hold.py`, `task_view_departments.py` | department boards, project hold |
 | `res.users` | `task_visibility.py` | `sh_see_*` - whose tasks a user sees |
@@ -73,7 +73,7 @@ No external systems are integrated.
 | `hr.leave`, `hr.leave.allocation`, `hr.leave.type`, `hr.leave.mandatory.day` | `steelhouse_hr/models/` | approval order, delegations, balance, mandatory days |
 | `mail.activity`, `mail.thread`, `mail.notification` | `steelhouse_hr/models/` | approval activities, notification channel |
 | `ir.attachment` | `steelhouse_task_flow/models/task_log.py` | task log of attached / removed files |
-| `slide.channel`, `slide.slide`, `slide.question`, `slide.channel.invite` | `steelhouse_elearning/models/`, `wizard/` | deadline, cover, publish time, quiz feedback, several answers, invite by department |
+| `slide.channel`, `slide.slide`, `slide.question`, `slide.channel.invite` | `steelhouse_elearning/models/`, `wizard/` | deadline, cover, publish time, quiz feedback, several answers, invite by department, quiz from a Word file (`steelhouse.quiz.import`, D-37) |
 
 Overridden entry points:
 - `project.task.write` - stage rules, sequence lock, resume to "new", review checks (several files, chained by `super()`).
@@ -88,4 +88,4 @@ Overridden entry points:
 - `project.task.write` (a task entering „შემოწმებაზე“), `sh_chain_toggle_done` and `_sh_ap_notify` are extended once more in `task_self_review.py` (D-36): a task sent to review by one of its own reviewers goes on to „დასრულებული“ in the same call.
 - Global record rules on `project.task` and `project.project` - `security/project_rules.xml`.
 
-New models: `steelhouse.task.responsible.change` (log + report, D-17), `steelhouse.task.step.assignee` (D-27), `steelhouse.task.section`, `sh.task.flow.event`, wizards (`steelhouse.task.flow.wizard`, `steelhouse.task.final.wizard`, `steelhouse.task.template.wizard`, `steelhouse.project.hold.wizard`), `steelhouse.leave.delegation`, `steelhouse.leave.balance`, `sh.leave.report`.
+New models: `steelhouse.task.responsible.change` (log + report, D-17), `steelhouse.task.step.assignee` (D-27), `steelhouse.task.section`, `sh.task.flow.event`, wizards (`steelhouse.task.flow.wizard`, `steelhouse.task.final.wizard`, `steelhouse.task.template.wizard`, `steelhouse.project.hold.wizard`), `steelhouse.leave.delegation`, `steelhouse.leave.balance`, `sh.leave.report`, `steelhouse.course.message`, `steelhouse.quiz.import` (D-37).

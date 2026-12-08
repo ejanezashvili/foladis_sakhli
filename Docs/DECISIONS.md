@@ -456,6 +456,13 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Decision: `models/task_self_review.py` - when the person who sends a task to review is one of its reviewers (form button, step switch, card moved to „შემოწმებაზე“), the task goes on to „დასრულებული“ at once with a chatter note; the review notice to the other reviewers is not sent. 19.0.1.208.0.
 - Consequences: a task with several reviewers is closed by the one who is also the doer, the others are not asked; the „საბოლოო პროექტი“ dialog is not shown on this path (the note can be added on the task); tasks reviewed by other people work as before.
 
+### D-37: Courses - a quiz uploaded from a Word file
+- Date: 2026-12-08. Status: accepted (owner, in chat: Word chosen; „დაიწყე“).
+- Context: HR prepares tests in Word and wants to upload them instead of typing every question and answer.
+- Standard checked: eLearning has no quiz import - questions are typed one by one on the „ქვიზი“ tab; Odoo's „Import“ (Excel / CSV) can load `slide.question` with its answers, but only in Odoo's column format - the owner chose Word.
+- Decision: wizard `steelhouse.quiz.import` (button „ტესტის ატვირთვა (Word)“ on the content form): a question = a paragraph, the answers under it, an empty line or a number („1.“) starts the next question, „*“ = right answer, two or more „*“ = `sh_multiple_answers`; add or replace the existing questions; the .docx is read as a zip with XML (no new library); every question needs 2 answers, one right and one wrong (the standard rule) - otherwise nothing is saved and the message lists the questions; sample file `static/src/quiz_import/quiz_sample.docx`. 19.0.1.26.0; 19.0.1.27.0 - the rule with an example right under the file field (owner).
+- Consequences: only text is read (no pictures / tables, no Word auto-numbering); answers must not start with a number („1)“), it would start a new question; old `.doc` and PDF are refused with a hint to save as .docx.
+
 ### D-38: Snowflakes falling over the top bar
 - Date: 2026-12-08. Status: accepted (owner, in chat: „მინდა რომ ასე ცვიოდეს ფიფქები ჩვენთანაც“, with a screenshot of another Odoo of the same team). Installed on the live server 2026-12-09 (19.0.1.1.0).
   The same day the app icon of D-26 (`steelhouse_task_flow/static/img/app_icon/*.png`) was replaced by the snow-covered

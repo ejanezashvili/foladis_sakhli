@@ -136,6 +136,27 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 - Limits: days corrected by hand on the existing quarters stay as they are; if HR changes an employee's quarter start, the
   future quarters already made are not moved.
 
+## Milestone 7 — Courses: a quiz uploaded from a Word file — approved 2026-12-08 („დაიწყე“), installed 19.0.1.26.0
+Owner: HR prepares the test in Word (or another document) and uploads it; the questions appear on the course.
+Standard checked: eLearning has no quiz import - questions are typed one by one on the content's „ქვიზი“ tab; the
+standard „Import“ of Odoo (Excel / CSV) could load `slide.question` with its answers, but only in Odoo's column format
+(owner chose Word, 2026-12-08). Custom: D-37. All in `addons/steelhouse_elearning`, version 19.0.1.26.0.
+- [x] 7.1 Button „ტესტის ატვირთვა“ on the content form („ქვიზი“ tab) -> window: the file (.docx), „ჩაანაცვლოს არსებული
+      კითხვები“ or „დაემატოს ბოლოში“, „ატვირთვა“. Wizard `steelhouse.quiz.import` + access row for the eLearning managers.
+- [x] 7.2 File rule (shown in the window, with a sample file to download):
+      a question = a paragraph, the answers = the lines under it, an empty line between questions; a number at the start
+      („1.“, „1)“) is optional; a right answer starts with „*“; two or more „*“ = a several-answers question
+      (`sh_multiple_answers` on). The file is read without a new library (the .docx is a zip with XML; Word's
+      automatic numbering is ignored).
+- [x] 7.3 Checks before anything is saved: every question has at least 2 answers and at least one „*“; old `.doc`, PDF
+      and empty files are refused with a clear message („შეინახეთ Word-ში .docx-ად“); errors list the question number -
+      then nothing is loaded. After the upload: „ჩაიტვირთა N კითხვა“.
+- [ ] 7.4 Check on the server: a sample file with one-answer and several-answers questions, a file with mistakes,
+      a quiz taken as an employee (rolled back); JS / backend bundle `node --check`. Then the owner / HR in the browser.
+      Done 2026-12-08 on the server as HR (rolled back): sample = 3 questions (one several-answers), add / replace,
+      .pdf and a non-docx refused, button in the form, sample file served (no JS changed); waits for the owner / HR.
+- Limits: pictures and tables inside the Word file are not taken (text only); points per try stay as set on the tab.
+
 ## Milestone 8 — One font and one style in every app (the Time Off look) — NOT approved yet
 Owner, 2026-12-08: „ყველა აპლიკაცია უნდა იყოს ერთ შრიფტში და ერთ სტილში“; Time Off stays as it is and the tasks part
 follows it („დავალებების ნაწილი რომ იყოს მის სტილში“); no big change, nothing moves. Rejected on the way: dark plum
@@ -220,9 +241,9 @@ Owner, 2026-12-09: „იქნებ დადასტურებებში
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
-Last session 2026-12-09: on the server - `steelhouse_snow` 19.0.1.1.0 installed (D-38; backup `*_before_snow.dump`), the corrupted `login_brand.png` restored, app icon = the snow-covered logo; `steelhouse_task_flow` 19.0.1.209.0 (D-39, start request decided in „დადასტურებები“; backup `*_before_task_flow_209.dump`); training group 6: tasks SAL-0649 / SAL-0647 (test) with 4 steps (`deploy/setup_training_g6.py`), first step checked by სოფიკო ერაძე; Desktop files `მომხმარებლები და დასწრება.xlsx`, `ტრენინგი 6 - დასწრება.xlsx`; team page „შესათანხმებელი - ერთი სტილი და წვდომები“ (html / pdf / artifact). NOTHING committed or pushed.
-next: commit + push after pulling the team's 3 commits - their D-37 / Milestone 7 (quiz from Word) are already taken, ours are D-38, D-39 and Milestones 8 - 10, PRD open question numbers will clash too; owner looks at the snow, the icon and „დაწყების მოთხოვნები“ in the browser; Milestones 8 (one style) and 9 (access app) wait for the owner's approval; delete the „[ტრენინგი]“ tasks after the training;
-watch out: the server holds 209 and `steelhouse_snow`, git does not - a teammate who deploys the whole folder from git would roll them back; the test copy's first step (SAL-0646) is already done.
+Last session 2026-12-09: on the server - `steelhouse_snow` 19.0.1.1.0 installed (D-38; backup `*_before_snow.dump`), the corrupted `login_brand.png` restored, app icon = the snow-covered logo; `steelhouse_task_flow` 19.0.1.209.0 (D-39, start request decided in „დადასტურებები“; backup `*_before_task_flow_209.dump`); training group 6: tasks SAL-0649 / SAL-0647 (test) with 4 steps (`deploy/setup_training_g6.py`), first step checked by სოფიკო ერაძე; Desktop files `მომხმარებლები და დასწრება.xlsx`, `ტრენინგი 6 - დასწრება.xlsx`; team page „შესათანხმებელი - ერთი სტილი და წვდომები“ (html / pdf / artifact). Committed (a2e1bc3, ba2ce08), merged with the team's 3 commits (their D-37 / Milestone 7 = quiz from Word; ours are D-38, D-39, Milestones 8 - 10) and pushed.
+next: owner looks at the snow, the icon and „დაწყების მოთხოვნები“ in the browser; Milestones 8 (one style) and 9 (access app) wait for the owner's approval; delete the „[ტრენინგი]“ tasks after the training;
+watch out: `deploy/setup_training_g5.py` / `g6.py` / `setup_training_sales.py` and the mockup pages in `Docs/` are not in git (employee names, big pictures); the test copy's first step (SAL-0646) is already done.
 Last session 2026-12-08 (2): `steelhouse_task_flow` 19.0.1.207.0 - 208.0 on the server (backups `*_before_task_flow_207.dump`, `*_before_task_flow_208.dump`), pushed (9e1626a, cf0c0c5); training tasks of group 5 created on the live server (main + 4 steps, each step reviewed by its own doer; a second copy „ტესტი“);
 next: owner looks at the switch and the automatic confirmation in the browser (as a step's doer, not as an administrator); delete the „[ტრენინგი]“ tasks after the training;
 watch out: D-36 works for every task, not only steps - a doer who is one of several reviewers closes the task alone; the VPN dropped once during the work (the site stayed up).
@@ -231,6 +252,8 @@ next: HR's list of Saturday / Sunday workers -> schedules on their cards (6.1); 
 watch out: 11 active employees have no quarter start - no days at all.
 Same day, courses (`steelhouse_elearning` 19.0.1.22.0 - 25.0, D-34 updates): „ყდის ხატულა“ hidden, no „Share“, no adding / editing on the website for HR, wider quiz points fields; 4 more translations (`მონაწილეები`...); committed 9cef84e, 3337e7d - not pushed;
 next: owner / HR look at the course pages and the quiz tab (Ctrl+Shift+R).
+Later the same day: Milestone 7 (D-37) - quiz from a Word file, `steelhouse_elearning` 19.0.1.26.0 - 27.0 on the server (checked as HR, rolled back); 37 more website eLearning terms translated; committed d29ab4e, 07f3d8e - not pushed; teammate: task_flow 207 - 208 (D-36);
+next: owner / HR upload a test from Word; HR's list of weekend workers needs the days per person (6.1); `Docs/ტრენინგები/` is untracked - ask before adding.
 Last session 2026-12-07 (2): `steelhouse_elearning` 19.0.1.0.0 - 21.0 on the server (D-33 features, D-34 look; backups `*_before_elearning_next.dump`, `*_before_ka_website_slides.dump`); website + eLearning translated (`i18n/ka`, 13 files); committed 33c44eb, aab0d22 (with 4b64c02) - not pushed;
 next: owner / HR look at the courses in the browser (website k01-k10, backend in the task-app style), test several-answers questions and the video completion (fullscreen player); HR guide for courses after the owner says so;
 watch out: we have no browser session on the server (creating one was refused) - every look check is the owner's; an upgrade that fails leaves the new files on disk with the old DB (19.0.1.19.0 broke the courses for ~2 min) - fix and redeploy at once; ტესტ ვასაძე has no known password; 2027 Christmas holiday (calendar leave id 5) still waits for HR's answer.
