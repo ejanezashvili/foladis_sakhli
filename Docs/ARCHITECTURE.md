@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: 3337e7d -->
+<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
 # Architecture
 
 ## Components
@@ -83,6 +83,7 @@ Overridden entry points:
 - `hr_org_chart` controller routes - `steelhouse_hr/controllers/org_chart.py`.
 - `web` `WebManifest` (manifest icons, offline page picture) + `/apple-touch-icon.png` - `steelhouse_task_flow/controllers/app_icon.py`; `web.layout` / `web.webclient_bootstrap` icon links - `views/app_icon_templates.xml` (D-26).
 - `project.task.write` / `create` / `unlink` also keep the people of open steps on the main task (`task_step_assignees.py`, D-27); `user_ids` of a sub-task / step limited to one (`task_one_assignee.py`, D-25); JS widget `sh_assignees` marks them „⛓“ and warns before removing (`static/src/task_handover/`).
+- `project.task.write` (a task entering „შემოწმებაზე“), `sh_chain_toggle_done` and `_sh_ap_notify` are extended once more in `task_self_review.py` (D-36): a task sent to review by one of its own reviewers goes on to „დასრულებული“ in the same call.
 - Global record rules on `project.task` and `project.project` - `security/project_rules.xml`.
 
 New models: `steelhouse.task.responsible.change` (log + report, D-17), `steelhouse.task.step.assignee` (D-27), `steelhouse.task.section`, `sh.task.flow.event`, wizards (`steelhouse.task.flow.wizard`, `steelhouse.task.final.wizard`, `steelhouse.task.template.wizard`, `steelhouse.project.hold.wizard`), `steelhouse.leave.delegation`, `steelhouse.leave.balance`, `sh.leave.report`.

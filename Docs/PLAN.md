@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: 3337e7d -->
+<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -14,6 +14,9 @@ One step per requirement whose reason for custom code was not recorded. Check th
 - [ ] Overdue notifications, weekly digest, monthly mandatory days: standard automated actions / digests checked? (now: `models/task_overdue.py`, `task_notify.py`, `steelhouse_hr/models/mandatory_day_monthly.py`)
 
 ## Milestone 1 — Open items (risky / unknown first)
+- [x] Deployed `steelhouse_task_flow` 19.0.1.207.0 - 208.0 on 2026-12-08 (207: the step switch shown locked while a previous step is open, „✔ შესრულებულია“ of a main task hidden while a step is open; 208, D-36: a reviewer who marks the task done confirms it) - checked on the server in the Odoo shell with a rollback, not seen in a browser.
+- [ ] After the training of group 5 (2026-12-08): delete the ten „[ტრენინგი]“ tasks (two main tasks KVD-PRD-0002 / KVD-PRD-0004 with four steps each) - `deploy/setup_training_g5.py`, `MODE = 'delete'` (the script is not in git: employee names).
+- [ ] `models/task_edit_lock.py` has a local, uncommitted change (form fields read-only for people who may not edit, `_get_view`) - not deployed, not reviewed: decide to finish or drop.
 - [x] Deployed `steelhouse_task_flow` 19.0.1.205.0 on 2026-12-07 (D-32: a step's sheet without the sequence tab, project, customer, extra viewers, repeat, „დამატებით“, template button) - then open ADM-0054 and a main task in the browser.
 - [x] Deploy `steelhouse_task_flow` 19.0.1.201.0 - deployed 2026-12-04, checked on the server (add / block / reassign / delete / undo) (D-27: people of the steps become assignees of the main task; one-time fill of the open main tasks, about 11; undo `deploy/revert_step_assignees.py`) - then check ADM-0132 in the browser (green „⛓“ tags) and the change log.
 - [x] Deploy `steelhouse_task_flow` 19.0.1.186.0 (`sh_step_foreign`) - deployed 2026-12-01 together with 187; 187 - 194 deployed 2026-12-01 / 02 (D-19, D-20, D-21) as an overlay of the changed files only.
@@ -145,6 +148,9 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-08 (2): `steelhouse_task_flow` 19.0.1.207.0 - 208.0 on the server (backups `*_before_task_flow_207.dump`, `*_before_task_flow_208.dump`), pushed (9e1626a, cf0c0c5); training tasks of group 5 created on the live server (main + 4 steps, each step reviewed by its own doer; a second copy „ტესტი“);
+next: owner looks at the switch and the automatic confirmation in the browser (as a step's doer, not as an administrator); delete the „[ტრენინგი]“ tasks after the training;
+watch out: D-36 works for every task, not only steps - a doer who is one of several reviewers closes the task alone; the VPN dropped once during the work (the site stayed up).
 Last session 2026-12-08: time off (D-35) - `steelhouse_hr` 19.0.1.72.0 on the server (backup `*_before_hr72_future_quarters.dump`): quarters a year ahead (281 created), request split between quarters in the balance; 12 public holidays of 2027 deleted (only New Year and Easter left);
 next: HR's list of Saturday / Sunday workers -> schedules on their cards (6.1); owner tries a summer request;
 watch out: 11 active employees have no quarter start - no days at all.

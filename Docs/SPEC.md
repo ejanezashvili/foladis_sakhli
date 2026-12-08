@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: 3337e7d -->
+<!-- last-synced: 2026-12-08, commit: cf0c0c5 -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -412,6 +412,8 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 
 **2026-12-07 (202 - 205):** `project.task.sh_step_wait` (Boolean, compute - a step of the sequence is open, the main task cannot be accepted, `models/task_step_wait.py`, D-31); `project.project.name_create` with context `sh_task_project` creates / reuses a concrete project, `create` refuses a department board or a template to non-administrators (`models/project_project.py`, D-30); step sheet hides the main task's fields (`views/project_task_views.xml`, D-32).
 
+**2026-12-08 (207 - 208):** no new fields. `models/task_chain_check.py`: `sh_chain_data` adds the node flag `check_locked` (the viewer may mark the step, but a previous step is still open). `models/task_self_review.py` (D-36): `_sh_is_own_reviewer`, `_sh_self_confirm`; extends `write` (a task entering `review`), `sh_chain_toggle_done` and `_sh_ap_notify`.
+
 ### Module `steelhouse_hr`
 
 
@@ -718,7 +720,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 |---|---|---|---|---|---|---|
 | B-1 | Stage kind drives the state | `project.task.write(stage_id)` | stage has `sh_kind` | state follows the stage and back (`models/project_task.py`) | AC-2, AC-3 | custom: standard stages carry no meaning (D-2) |
 | B-2 | Accept | button `action_sh_accept` | user in `user_ids`, kind `new`, not waiting | stage -> `in_progress` (19.0.1.180.0: accepting starts the work; `accepted` stages archived) | AC-2 | custom (D-2) |
-| B-3 | Mark done | button `action_sh_mark_done` | user in `user_ids`, kind `accepted` / `in_progress` / `returned` | stage -> `review`; evidence required when the task asks for it | AC-3 | custom (D-2) |
+| B-3 | Mark done | button `action_sh_mark_done` | user in `user_ids`, kind `accepted` / `in_progress` / `returned` | stage -> `review`; evidence required when the task asks for it; when the user is also one of the reviewers it goes on to `done` at once (B-43); the button is hidden on a main task while a step is open (`sh_step_wait`, 207) | AC-3 | custom (D-2, D-36) |
 | B-4 | Review | `action_sh_review_ok`, `sh_approval_approve`, `sh_approval_reject(reason)` | user in `reviewer_ids` or project administrator | `done` (with the final wizard) or `returned` with a reason | AC-3, AC-4, AC-5 | custom (D-2) |
 | B-5 | Reasons | stage change to `on_hold` / `returned` / `cancelled` | - | wizard `steelhouse.task.flow.wizard`, reason required | AC-4 | custom (D-2) |
 | B-6 | Sequence lock | `write(stage_id)` to `accepted` / `in_progress` / `review` / `done` | task has an open previous task (`depend_on_ids`) | `UserError` listing the previous tasks (`models/task_chain.py`) | AC-7 | standard: task dependencies (`depend_on_ids`), partial - standard does not block the stage (D-3) |
@@ -757,6 +759,8 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | B-39 | The user's own step in the sequence tab | `sh_chain_data` -> widget `sh_task_chain` | the viewer performs or is main responsible of a step (never the main task) | node flag `mine`: the card is bold in dark lilac with the tag „შენი დავალება“, the tab opens scrolled to the first unfinished one, a click opens the step as a task (`static/src/task_chain`) | - | custom (D-20) |
 | B-40 | The viewer's own step on the main task's card | kanban card of a main task (`sh_my_step_state`) | the viewer has an open step in its sequence that is not with the reviewer | one line without opening the list: „დასარედაქტირებელი“ (red, the step was sent back) / „შესასრულებელი“ (green, can be worked on) / „მოლოდინში“ + "N. name" (`models/task_card_lists.py`) | - | custom (D-21) |
 | B-41 | The lists on a card are whole | widget `sh_card_lists` | - | every sub-task / step is listed, no cap (`static/src/card_lists`) | AC-9 | custom (D-19) |
+| B-42 | A step is marked done on its own card | switch on the step card (`sh_chain_toggle_done`), widget `sh_task_chain` | the viewer is the step's assignee / main responsible, the main responsible of the opened task or a project administrator | that step only goes to `review`; while a previous step is open the switch is shown locked (`check_locked`, 19.0.1.207.0) - before it was hidden; the form's „✔ შესრულებულია“ of a main task is hidden while a step is open | AC-6, AC-7 | custom (D-3) |
+| B-43 | A reviewer who marks the task done confirms it | `write(stage_id)` to `review` (form button, card moved), `sh_chain_toggle_done` | the user is in `reviewer_ids` of the task (not superuser, not a template) | the task passes `review` and goes on to `done` in the same call (`sh_done_user_id`, `sh_done_date`, chatter note „დადასტურდა ავტომატურად“); no notice to the other reviewers; no final-project dialog (`models/task_self_review.py`, 19.0.1.208.0) | AC-3 | custom (D-36) |
 
 ## Standard-first check
 
@@ -796,6 +800,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | An employee creates a project from the task field | many2one quick create (needs create right) | partial | `name_create` with context + create row for users (D-30) |
 | The main task waits for its steps | dependencies „waiting“ (main task taken out of it on purpose) | no | `models/task_step_wait.py` (D-31) |
 | A step's sheet without the main task's fields | `invisible` on the inherited view | yes | view only (D-32) |
+| A reviewer who is also the doer does not confirm his own work | Community has no approval step on `project.task` (reviewer, „შემოწმებაზე“, „დადასტურებები“ are this module's flow); automated action on the stage (does not know who pressed, skips the checks) | no | `models/task_self_review.py` (D-36) |
 
 ## Views / UI
 
@@ -1070,6 +1075,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-08: B-3 said „✔ შესრულებულია“ always moves a task to `review`; since 19.0.1.208.0 a doer who is also a reviewer lands in `done` (B-43) - corrected. `steelhouse_task_flow` 207 - 208 (`check_locked`, `task_self_review.py`) added.
 - 2026-12-08: `steelhouse_task_flow` 206 (board „განმეორებადი“ grouped by `sh_phase`, a teammate's commit) was missing - added; `steelhouse_hr` 72 (D-35) and `steelhouse_elearning` 22 - 25 added.
 - 2026-12-07: `steelhouse_elearning` (whole module, 19.0.1.0.0 - 21.0) and `steelhouse_task_flow` 202 - 205 (D-30 - D-32: `name_create`, create row on `project.project`, `task_step_wait.py`, step sheet view) were missing - added.
 - 2026-12-06: `steelhouse_task_flow` 197 - 201 (D-25 - D-27: `task_one_assignee.py`, `steelhouse.task.step.assignee`, `controllers/app_icon.py`, migration 201, three deploy scripts) and `steelhouse_hr.sh_leave_approval_path` (70) were missing - added.
