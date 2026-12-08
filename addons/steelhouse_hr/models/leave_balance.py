@@ -57,9 +57,12 @@ class SteelhouseLeaveBalance(models.Model):
                  WHERE (t.company_id IS NULL OR t.company_id = e.company_id)
                    AND (t.country_id IS NULL OR t.country_id = e.country_id)
             ), lv AS (
-                SELECT employee_id, holiday_status_id, request_date_from AS day, state, number_of_days
-                  FROM hr_leave
-                 WHERE state IN ('validate', 'confirm', 'validate1')
+                SELECT l.employee_id, l.holiday_status_id, l.request_date_from AS day, l.request_date_to AS day_to,
+                       l.state, l.number_of_days, l.resource_calendar_id AS calendar_id,
+                       COALESCE(t.sh_calendar_days, FALSE) AS calendar_days
+                  FROM hr_leave l
+                  JOIN hr_leave_type t ON t.id = l.holiday_status_id
+                 WHERE l.state IN ('validate', 'confirm', 'validate1')
             )
             -- 1) dated allocations: one line per period
             SELECT a.id::bigint * 10 + 1 AS id,
@@ -77,11 +80,34 @@ class SteelhouseLeaveBalance(models.Model):
               FROM hr_leave_allocation a
               JOIN pairs p ON p.employee_id = a.employee_id AND p.type_id = a.holiday_status_id
               LEFT JOIN LATERAL (
-                    SELECT SUM(CASE WHEN l.state = 'validate' THEN l.number_of_days ELSE 0 END) AS used,
-                           SUM(CASE WHEN l.state <> 'validate' THEN l.number_of_days ELSE 0 END) AS pending
+                    -- a request that crosses the end of a period: each period gets its own days (as Odoo
+                    -- takes them from the allocations): working days of the employee's schedule inside
+                    -- the period, public holidays excluded (calendar days for calendar-day types)
+                    SELECT SUM(CASE WHEN l.state = 'validate' THEN x.days ELSE 0 END) AS used,
+                           SUM(CASE WHEN l.state <> 'validate' THEN x.days ELSE 0 END) AS pending
                       FROM lv l
+                      CROSS JOIN LATERAL (
+                            SELECT CASE WHEN l.day >= a.date_from AND l.day_to <= a.date_to THEN l.number_of_days
+                                   ELSE (SELECT COUNT(*)
+                                           FROM generate_series(GREATEST(l.day, a.date_from),
+                                                                LEAST(l.day_to, a.date_to), interval '1 day') g(d)
+                                          WHERE l.calendar_days
+                                             OR (EXISTS (SELECT 1 FROM resource_calendar_attendance att
+                                                          WHERE att.calendar_id = l.calendar_id
+                                                            AND att.display_type IS NULL
+                                                            AND att.dayofweek::int = EXTRACT(ISODOW FROM g.d)::int - 1)
+                                                 AND NOT EXISTS (
+                                                        SELECT 1 FROM resource_calendar_leaves h
+                                                          JOIN resource_calendar rc ON rc.id = l.calendar_id
+                                                         WHERE h.resource_id IS NULL
+                                                           AND (h.calendar_id IS NULL OR h.calendar_id = l.calendar_id)
+                                                           AND g.d::date BETWEEN
+                                                               (h.date_from AT TIME ZONE 'UTC' AT TIME ZONE COALESCE(rc.tz, 'UTC'))::date
+                                                           AND (h.date_to AT TIME ZONE 'UTC' AT TIME ZONE COALESCE(rc.tz, 'UTC'))::date)))
+                                   END AS days
+                      ) x
                      WHERE l.employee_id = a.employee_id AND l.holiday_status_id = a.holiday_status_id
-                       AND l.day BETWEEN a.date_from AND a.date_to
+                       AND l.day <= a.date_to AND l.day_to >= a.date_from
               ) u ON TRUE
              WHERE a.state = 'validate' AND a.date_to IS NOT NULL
 

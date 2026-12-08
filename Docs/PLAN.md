@@ -112,6 +112,27 @@ All in `addons/steelhouse_elearning` (SCSS + small template / view inherits); co
       by the owner / HR; other apps look unchanged.
 - Limits: real data / content stays (mockups show sample counts); English text in the mockups is shown in Georgian.
 
+## Milestone 6 — Time off: weekend workers, holidays, future quarters — approved 2026-12-08 („დაიწყე“), D-35
+Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back):
+- 1. Weekend workers: standard Odoo already counts time off by the employee's working schedule („სამუშაო საათები“
+  on the card). Mon-Sat leave = 6 days with a Mon-Sat schedule, 5 days with the standard one. All 101 employees
+  use one schedule „Standard 40 hours/week“ (Mon-Fri). No code needed.
+- [ ] 6.1 Make the schedules HR needs (e.g. „ორშ-შაბ“, „ორშ-კვი“, a schedule per shift) and set them on the cards
+      of the people who work on Saturday / Sunday. HR gives the list later (owner, 2026-12-08). Configuration only.
+- [x] 6.2 Public holidays: keep only New Year and Easter. Delete 12 records from „უქმე დღეები“ (2027: შობა, ნათლისღება,
+      დედის დღე, 8 მარტი, 9 აპრილი, 9 მაისი, 12 მაისი, 17 მაისი, 26 მაისი, მარიამობა, სვეტიცხოვლობა, გიორგობა).
+      Kept: ახალი წელი (1-2.01 of 2026 and 2027), აღდგომა and აღდგომის ორშაბათი (2026, 2027), დიდი პარასკევი and
+      დიდი შაბათი (2027). Done 2026-12-08 (backup `*_before_holidays_cleanup.dump`).
+- [x] 6.3 Future quarters: the daily job `cron_quarter_allocations` now gives only the current quarter, so a request
+      in a later quarter is refused („დღეები არ გაქვთ მინიჭებული“). Change: it also gives the next quarters, up to
+      4 periods - the current one and the next ones that start within one year. A request takes the days of the
+      quarter its dates fall in (standard Odoo; shown in the test: a July 2027 leave used a July-September allocation).
+      Unused days of every quarter still burn at its end. `steelhouse_hr/models/leave_rules.py`, version 19.0.1.72.0,
+      D-35. Installed 2026-12-08; 281 future quarters created; a request across two quarters takes each part from
+      its own quarter (standard), the balance report splits it the same way.
+- Limits: days corrected by hand on the existing quarters stay as they are; if HR changes an employee's quarter start, the
+  future quarters already made are not moved.
+
 ## Milestone 2 — Housekeeping
 - [ ] Remove the demo department and the users `demo.manager` / `demo.employee` / `demo.employee2` from the live server when no more recordings are needed - `deploy/manual_video/cleanup_demo.py` (dry run first).
 - [x] Commit the pending changes: `README.md`, `Docs/გეგმა.md`, `deploy/manual_video/v4_sequence.py`, the new docs (c68096d).
@@ -124,6 +145,9 @@ All in `addons/steelhouse_elearning` (SCSS + small template / view inherits); co
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-08: time off (D-35) - `steelhouse_hr` 19.0.1.72.0 on the server (backup `*_before_hr72_future_quarters.dump`): quarters a year ahead (281 created), request split between quarters in the balance; 12 public holidays of 2027 deleted (only New Year and Easter left);
+next: HR's list of Saturday / Sunday workers -> schedules on their cards (6.1); owner tries a summer request;
+watch out: 11 active employees have no quarter start - no days at all.
 Last session 2026-12-07 (2): `steelhouse_elearning` 19.0.1.0.0 - 21.0 on the server (D-33 features, D-34 look; backups `*_before_elearning_next.dump`, `*_before_ka_website_slides.dump`); website + eLearning translated (`i18n/ka`, 13 files); committed 33c44eb, aab0d22 (with 4b64c02) - not pushed;
 next: owner / HR look at the courses in the browser (website k01-k10, backend in the task-app style), test several-answers questions and the video completion (fullscreen player); HR guide for courses after the owner says so;
 watch out: we have no browser session on the server (creating one was refused) - every look check is the owner's; an upgrade that fails leaves the new files on disk with the old DB (19.0.1.19.0 broke the courses for ~2 min) - fix and redeploy at once; ტესტ ვასაძე has no known password; 2027 Christmas holiday (calendar leave id 5) still waits for HR's answer.
