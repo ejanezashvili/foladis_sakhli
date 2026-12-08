@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- „ტესტის ატვირთვა“ (D-37): a Word file -> questions of the content; the file rule right under the file field (owner, 2026-12-08) -->
+    <record id="view_steelhouse_quiz_import_form" model="ir.ui.view">
+        <field name="name">steelhouse.quiz.import.form</field>
+        <field name="model">steelhouse.quiz.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="slide_id"/>
+                    <field name="question_count"/>
+                    <field name="file" filename="filename"/>
+                    <field name="filename" invisible="1"/>
+                </group>
+                <div class="alert alert-info mb-3" role="note">
+                    <p class="mb-1"><b>როგორ დავწეროთ ტესტი Word-ში:</b></p>
+                    <ul class="mb-1">
+                        <li>კითხვა - ერთი სტრიქონი (ნომერი „1.“ შეიძლება, არ არის აუცილებელი);</li>
+                        <li>პასუხები - კითხვის ქვეშ, თითო სტრიქონზე, ნომრის გარეშე;</li>
+                        <li>სწორ პასუხს წინ უწერია <b>*</b>; ორი ან მეტი <b>*</b> - კითხვა რამდენიმე სწორი პასუხით;</li>
+                        <li>კითხვებს შორის - ცარიელი სტრიქონი; ერთი არასწორი პასუხი მაინც საჭიროა.</li>
+                    </ul>
+                    <p class="mb-1">მაგალითი:</p>
+                    <div class="bg-white border rounded px-3 py-2 mb-2" style="white-space: pre-line; font-family: monospace;">1. რომელ დღეს იწყება სამუშაო კვირა?
+* ორშაბათს
+სამშაბათს
+კვირას
+
+2. რა არის საჭირო შვებულების ასაღებად?
+* განცხადება სისტემაში
+* ხელმძღვანელის დასტური
+სამედიცინო ცნობა</div>
+                    <p class="mb-0">ფაილი შეინახეთ <b>.docx</b>-ად. სურათები და ცხრილები არ იკითხება.
+                        <a href="/steelhouse_elearning/static/src/quiz_import/quiz_sample.docx" download="ტესტის ნიმუში.docx">
+                            <i class="fa fa-download me-1"/>ნიმუშის ჩამოტვირთვა</a></p>
+                </div>
+                <group>
+                    <field name="mode" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_import" type="object" string="ატვირთვა" class="btn-primary"/>
+                    <button string="გაუქმება" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

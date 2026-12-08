@@ -133,6 +133,27 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 - Limits: days corrected by hand on the existing quarters stay as they are; if HR changes an employee's quarter start, the
   future quarters already made are not moved.
 
+## Milestone 7 — Courses: a quiz uploaded from a Word file — approved 2026-12-08 („დაიწყე“), installed 19.0.1.26.0
+Owner: HR prepares the test in Word (or another document) and uploads it; the questions appear on the course.
+Standard checked: eLearning has no quiz import - questions are typed one by one on the content's „ქვიზი“ tab; the
+standard „Import“ of Odoo (Excel / CSV) could load `slide.question` with its answers, but only in Odoo's column format
+(owner chose Word, 2026-12-08). Custom: D-37. All in `addons/steelhouse_elearning`, version 19.0.1.26.0.
+- [x] 7.1 Button „ტესტის ატვირთვა“ on the content form („ქვიზი“ tab) -> window: the file (.docx), „ჩაანაცვლოს არსებული
+      კითხვები“ or „დაემატოს ბოლოში“, „ატვირთვა“. Wizard `steelhouse.quiz.import` + access row for the eLearning managers.
+- [x] 7.2 File rule (shown in the window, with a sample file to download):
+      a question = a paragraph, the answers = the lines under it, an empty line between questions; a number at the start
+      („1.“, „1)“) is optional; a right answer starts with „*“; two or more „*“ = a several-answers question
+      (`sh_multiple_answers` on). The file is read without a new library (the .docx is a zip with XML; Word's
+      automatic numbering is ignored).
+- [x] 7.3 Checks before anything is saved: every question has at least 2 answers and at least one „*“; old `.doc`, PDF
+      and empty files are refused with a clear message („შეინახეთ Word-ში .docx-ად“); errors list the question number -
+      then nothing is loaded. After the upload: „ჩაიტვირთა N კითხვა“.
+- [ ] 7.4 Check on the server: a sample file with one-answer and several-answers questions, a file with mistakes,
+      a quiz taken as an employee (rolled back); JS / backend bundle `node --check`. Then the owner / HR in the browser.
+      Done 2026-12-08 on the server as HR (rolled back): sample = 3 questions (one several-answers), add / replace,
+      .pdf and a non-docx refused, button in the form, sample file served (no JS changed); waits for the owner / HR.
+- Limits: pictures and tables inside the Word file are not taken (text only); points per try stay as set on the tab.
+
 ## Milestone 2 — Housekeeping
 - [ ] Remove the demo department and the users `demo.manager` / `demo.employee` / `demo.employee2` from the live server when no more recordings are needed - `deploy/manual_video/cleanup_demo.py` (dry run first).
 - [x] Commit the pending changes: `README.md`, `Docs/გეგმა.md`, `deploy/manual_video/v4_sequence.py`, the new docs (c68096d).

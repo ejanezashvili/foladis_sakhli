@@ -635,7 +635,7 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 
 ### Module `steelhouse_elearning`
 
-Courses on top of standard eLearning (`website_slides`, `hr`, `mass_mailing_slides`). D-33 (features), D-34 (look). 19.0.1.25.0.
+Courses on top of standard eLearning (`website_slides`, `hr`, `mass_mailing_slides`). D-33 (features), D-34 (look), D-37 (quiz from Word). 19.0.1.27.0.
 
 | model | field / method | type | notes |
 |---|---|---|---|
@@ -647,6 +647,7 @@ Courses on top of standard eLearning (`website_slides`, `hr`, `mass_mailing_slid
 | `slide.slide` | `sh_quiz_feedback` (always / after / never), `sh_quiz_feedback_after` (3) | Selection / Integer | `_sh_quiz_feedback_hidden(attempts)` (`models/slide_quiz_feedback.py`) |
 | `slide.slide` | `sh_channel_color` | Integer, related `channel_id.color` | content kanban tile |
 | `slide.question` | `sh_multiple_answers` | Boolean | several answers; constraint: off = exactly one right answer (`models/slide_question_multi.py`) |
+| `steelhouse.quiz.import` (NEW, transient) | `slide_id`, `file`, `filename`, `mode` (add / replace), `question_count`; `action_import`; `slide.slide.action_sh_quiz_import` | wizard | Word .docx -> `slide.question` + `slide.answer` (`wizard/quiz_import.py`, D-37); access: eLearning officers |
 | `slide.channel.invite` | `sh_all_employees`, `sh_department_ids` (child_of), `sh_employee_ids`, `sh_recipient_count` | wizard fields | `action_invite` enrolls and notifies (`wizard/channel_invite_people.py`) |
 | `steelhouse.course.message` | `channel_id`, `sh_only_unfinished`, `body` (Text), `recipient_count`, `action_send` | NEW transient | replaces „Contact Attendees“ (`action_mass_mailing_attendees`) |
 
@@ -792,6 +793,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | Completion only by the system; quiz answers not shown by try; several right answers | `can_self_mark_completed`, quiz shows right / wrong after every try, one answer per question; survey „Certification“ (multiple choice, separate app) | no | controller + template inherits in `steelhouse_elearning` (D-33 updates) |
 | Courses look as the owner's visuals / the task app | website theme options, backend has no per-app theme | no | SCSS + kanban / template inherits, body class only in the app (D-34) |
 | Time off: weekend workers, holidays, future quarters | working schedule on the card (weekends counted - standard), public holidays (data), allocations split by date (standard) | yes / partial | schedules and holidays = configuration; quarters a year ahead in `_sh_sync_quarter_allocations`, split in `steelhouse.leave.balance` (D-35) |
+| Quiz from a Word file | eLearning: questions typed one by one; Odoo „Import“ (Excel / CSV, column format) | partial | wizard `steelhouse.quiz.import` (D-37) |
 | No sharing, no website editing for HR | website editor rights come with the eLearning groups (`website.group_website_restricted_editor`); no setting hides „Share“ | no | template inherits, CSS, `website.WebsiteSystrayItem` extension (D-34 update) |
 | An employee creates a project from the task field | many2one quick create (needs create right) | partial | `name_create` with context + create row for users (D-30) |
 | The main task waits for its steps | dependencies „waiting“ (main task taken out of it on purpose) | no | `models/task_step_wait.py` (D-31) |
@@ -920,7 +922,7 @@ Assets: `static/src/hr_tasks.scss` (red * on required labels, created fields sty
 | `views/website_slides_templates.xml` | `lesson_content_quiz_question_sh_hide_correct` and the done-button templates | QWeb | no manual done, right answer not in the page, several-answers inputs | `website_slides.*` |
 | `views/website_theme_templates.xml` | `sh_course_cover`, `course_card_sh_cover`, `course_main_sh_cover`, `course_slides_list_slide_sh_type`, `course_promoted_slide_sh_cover`, `lesson_card_sh_cover` | QWeb | cover without image, content type tile | `website_slides.*` |
 | `views/website_theme_templates.xml` | `course_sidebar_sh_no_share`, `slide_content_detailed_sh_no_share`, `slide_fullscreen_sh_no_share` | QWeb | no „Share“ button (19.0.1.23.0) | `website_slides.course_sidebar`, `slide_content_detailed`, `slide_fullscreen` |
-| `wizard/*_views.xml` | invite window (people group), `steelhouse.course.message` form | wizard | | `website_slides.slide_channel_invite_view_form` |
+| `wizard/*_views.xml` | invite window (people group), `steelhouse.course.message` form, `view_steelhouse_quiz_import_form` | wizard | | `website_slides.slide_channel_invite_view_form` |
 
 Assets: frontend `quiz_feedback.js` + `quiz_multi.xml` (quiz page / fullscreen), `website_theme.scss` (body `.o_wslides_body` only); embed `pdf_fit_width.js`; backend `elearning_app_class.js` (body class `o_sh_elearning_app` while „კურსების მართვა“ is open) + `backend_theme.scss` (task-app look; wider quiz points fields, 19.0.1.25.0) + `website_no_edit.xml` (`website.WebsiteSystrayItem` extension: „+ ახალი“, „რედაქტირება“, phone preview only for website designers, 19.0.1.24.0). `website_theme.scss` also hides „Add Content“ / „Add Section“ / the article pencil (`enable_editor`) on the course pages (19.0.1.24.0). Course kanban labels Invited / Ongoing / Finished / Total translated in the DB + `i18n/ka/website_slides.po`.
 
@@ -962,6 +964,7 @@ Groups: no new groups. Used: `base.group_user`, `base.group_system`, `project.gr
 | hr_tasks | `steelhouse.hr.kind` | `base.group_user` / `hr.group_hr_user` | 1 | 0 / 1 | 0 / 1 | 0 / 1 |
 | hr_tasks | `steelhouse.hr.refuse.wizard` | `base.group_user` | 1 | 1 | 1 | 1 |
 | elearning | `steelhouse.course.message` | `website_slides.group_website_slides_officer` | 1 | 1 | 1 | 1 |
+| elearning | `steelhouse.quiz.import` | `website_slides.group_website_slides_officer` | 1 | 1 | 1 | 1 |
 | task_flow | `project.project` (`access_sh_project_project_employee_create`, D-30) | `base.group_user` | 1 | 0 | 1 | 0 |
 
 Record rules

@@ -69,6 +69,13 @@
                     <field name="sh_quiz_feedback_after" invisible="sh_quiz_feedback != 'after'"/>
                 </group>
             </xpath>
+            <!-- Quiz tab: questions from a Word file (wizard/quiz_import.py, D-37) -->
+            <xpath expr="//group[@name='questions']" position="before">
+                <div class="mb-2">
+                    <button name="action_sh_quiz_import" type="object" class="btn btn-secondary"
+                            icon="fa-upload" string="ტესტის ატვირთვა (Word)"/>
+                </div>
+            </xpath>
             <!-- Quiz questions list: one / several answers per question -->
             <xpath expr="//field[@name='question_ids']/list/field[@name='answer_ids']" position="after">
                 <field name="sh_multiple_answers" string="რამდენიმე პასუხი"/>
