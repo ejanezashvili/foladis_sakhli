@@ -191,7 +191,7 @@
                 <button name="action_sh_mark_done" type="object" string="✔ შესრულებულია" class="btn-success"
                         confirm="დავალება გადავა შემოწმებაზე." confirm-title="დარწმუნებული ხარ?"
                         confirm-label="კი, შესრულდა" cancel-label="არა"
-                        invisible="is_template or not project_id or uid not in user_ids or sh_kind not in ('accepted', 'in_progress', 'returned') or state == '04_waiting_normal'"/>
+                        invisible="is_template or not project_id or uid not in user_ids or sh_kind not in ('accepted', 'in_progress', 'returned') or state == '04_waiting_normal' or sh_step_wait"/>
             </xpath>
             <xpath expr="//t[@name='warning_section']" position="after">
                 <div class="alert alert-secondary mb-0" role="alert" invisible="state != '04_waiting_normal' or not sh_waiting_for">

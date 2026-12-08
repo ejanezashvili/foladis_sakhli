@@ -1,5 +1,7 @@
-"""Sequence steps can be ticked done right on their card (same switch as sub-tasks), and a task
-cannot go to "შემოწმებაზე" while one of its previous steps or sub-tasks is still open."""
+"""Every sequence step is marked done on its own card (the switch, same as sub-tasks: that step only
+goes to review; shown locked while a previous step is open), and a task cannot go to "შემოწმებაზე"
+while one of its previous steps or sub-tasks is still open - so the form's "✔ შესრულებულია" of a
+main task is hidden until all its steps are closed."""
 from markupsafe import Markup
 
 from odoo import _, models
@@ -61,8 +63,12 @@ class ProjectTask(models.Model):
             node['prev_total'] = len(prev)
             node['prev_done'] = len(prev.filtered(lambda t: t.state in CLOSED))
             # a step still waiting for previous ones cannot be ticked (switching off stays possible)
-            if node['can_check'] and node['prev_done'] < node['prev_total']                     and not node['in_review'] and task.state not in CLOSED:
+            # - its switch is shown locked, so the person sees where the step will be marked
+            node['check_locked'] = False
+            if (node['can_check'] and node['prev_done'] < node['prev_total']
+                    and not node['in_review'] and task.state not in CLOSED):
                 node['can_check'] = False
+                node['check_locked'] = True
         return self._sh_chain_hide_cancelled(res)
 
     @staticmethod
