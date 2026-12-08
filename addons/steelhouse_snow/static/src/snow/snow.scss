@@ -1,0 +1,32 @@
+// Falling snowflakes over the top bar, in every app (D-38).
+// Pure CSS on a pseudo-element: no template patching, nothing added to the DOM. The top bar is
+// not redrawn when the app changes, so the snow keeps falling while the user moves between apps.
+// pointer-events: none keeps every top bar button clickable through the snow.
+.o_main_navbar {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: .8;
+        background-image:
+            url("/steelhouse_snow/static/img/snow_a.svg"),
+            url("/steelhouse_snow/static/img/snow_b.svg");
+        background-repeat: repeat;
+        background-size: 200px 92px, 260px 92px;
+        animation: o_sh_snow_fall 16s linear infinite;
+    }
+}
+
+// Each layer travels a whole number of tiles (200x92 and 260x92), so the loop has no jump.
+@keyframes o_sh_snow_fall {
+    from {
+        background-position: 0 0, 0 0;
+    }
+    to {
+        background-position: 200px 368px, -260px 276px;
+    }
+}
+// No prefers-reduced-motion exception on purpose: the owner wants the snow to fall always.

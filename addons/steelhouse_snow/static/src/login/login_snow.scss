@@ -1,0 +1,16 @@
+// Snow lying on the logo of the login page (D-38).
+// The brand picture is a background of the card's first block (steelhouse_task_flow, login/login.scss).
+// login_snow.svg has the same size as that picture (447 x 447) and is laid over it with the same
+// fit and position, so the caps sit on the logo mark and on the letters at any card width.
+// If the brand picture or its position changes, the caps must be drawn again.
+.o_database_list > .card-body > .text-center:first-child {
+    position: relative;
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: url("/steelhouse_snow/static/img/login_snow.svg") center 52% / cover no-repeat;
+    }
+}
