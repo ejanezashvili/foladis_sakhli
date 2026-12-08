@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: aab0d22 -->
+<!-- last-synced: 2026-12-08, commit: 3337e7d -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -148,6 +148,8 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 Last session 2026-12-08: time off (D-35) - `steelhouse_hr` 19.0.1.72.0 on the server (backup `*_before_hr72_future_quarters.dump`): quarters a year ahead (281 created), request split between quarters in the balance; 12 public holidays of 2027 deleted (only New Year and Easter left);
 next: HR's list of Saturday / Sunday workers -> schedules on their cards (6.1); owner tries a summer request;
 watch out: 11 active employees have no quarter start - no days at all.
+Same day, courses (`steelhouse_elearning` 19.0.1.22.0 - 25.0, D-34 updates): „ყდის ხატულა“ hidden, no „Share“, no adding / editing on the website for HR, wider quiz points fields; 4 more translations (`მონაწილეები`...); committed 9cef84e, 3337e7d - not pushed;
+next: owner / HR look at the course pages and the quiz tab (Ctrl+Shift+R).
 Last session 2026-12-07 (2): `steelhouse_elearning` 19.0.1.0.0 - 21.0 on the server (D-33 features, D-34 look; backups `*_before_elearning_next.dump`, `*_before_ka_website_slides.dump`); website + eLearning translated (`i18n/ka`, 13 files); committed 33c44eb, aab0d22 (with 4b64c02) - not pushed;
 next: owner / HR look at the courses in the browser (website k01-k10, backend in the task-app style), test several-answers questions and the video completion (fullscreen player); HR guide for courses after the owner says so;
 watch out: we have no browser session on the server (creating one was refused) - every look check is the owner's; an upgrade that fails leaves the new files on disk with the old DB (19.0.1.19.0 broke the courses for ~2 min) - fix and redeploy at once; ტესტ ვასაძე has no known password; 2027 Christmas holiday (calendar leave id 5) still waits for HR's answer.

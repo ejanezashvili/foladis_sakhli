@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: aab0d22 -->
+<!-- last-synced: 2026-12-08, commit: 3337e7d -->
 # Architecture
 
 ## Components
@@ -78,7 +78,7 @@ Overridden entry points:
 - `project.task.web_search_read` / `web_read_group` - steps hidden from boards (`task_card_lists.py`), except the steps of another department than their main task (`task_department.py`, D-18); the page „მთავარი დავალებები“ (`action_sh_all_tasks`) asks for main tasks only (D-20).
 - `project.task.web_save` - the edit lock (`task_edit_lock.py`); a change of the main responsible / assignees needs a reason and the new responsible is written as superuser (`task_handover.py`, D-17).
 - JS: field widget `sh_responsible` and a patch of `FormController.onWillSaveRecord` (reason dialog, `static/src/task_handover/`); the step form of `sh_task_chain` fills the department from the chosen responsible; `sh_task_chain` draws the viewer's own steps (`mine` from `sh_chain_data`) bold, opens scrolled to them and opens them as tasks (D-20); `sh_card_lists` lists every item (D-19).
-- `WebsiteSlides.slide_view` / `slide_quiz_submit` / `_get_slide_quiz_data` (`steelhouse_elearning/controllers/main.py`) - completion by the system, video in the fullscreen player, several-answers check, hidden quiz feedback. JS: `Quiz.include` (quiz page), `PDFSlidesViewer.getScaleToFit` (fit width), service `sh_elearning_app_class` (body class while the courses app is open).
+- `WebsiteSlides.slide_view` / `slide_quiz_submit` / `_get_slide_quiz_data` (`steelhouse_elearning/controllers/main.py`) - completion by the system, video in the fullscreen player, several-answers check, hidden quiz feedback. JS: `Quiz.include` (quiz page), `PDFSlidesViewer.getScaleToFit` (fit width), service `sh_elearning_app_class` (body class while the courses app is open); template extension of `website.WebsiteSystrayItem` (website top bar: no „+ ახალი“ / „რედაქტირება“ for non-designers, `static/src/website_no_edit/`).
 - `project.task._compute_state`, `is_blocked_by_dependences` - main task never waits; permission to start after a held step.
 - `hr_org_chart` controller routes - `steelhouse_hr/controllers/org_chart.py`.
 - `web` `WebManifest` (manifest icons, offline page picture) + `/apple-touch-icon.png` - `steelhouse_task_flow/controllers/app_icon.py`; `web.layout` / `web.webclient_bootstrap` icon links - `views/app_icon_templates.xml` (D-26).

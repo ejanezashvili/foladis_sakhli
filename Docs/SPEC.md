@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: aab0d22 -->
+<!-- last-synced: 2026-12-08, commit: 3337e7d -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -527,7 +527,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 
 - `hr.leave.allocation` - MODIFIED - `models/leave_approval_flow.py`: no fields (methods only)
 
-**`steelhouse.leave.balance`** - NEW - `models/leave_balance.py`
+**`steelhouse.leave.balance`** - NEW - `models/leave_balance.py` (SQL view; since 19.0.1.72.0 a request that crosses the end of a period is split - each period gets the working days of the employee's schedule inside it, public holidays excluded, as Odoo takes them from the allocations, D-35)
 
 | field | type | required | compute/related | notes |
 |---|---|---|---|---|
@@ -635,14 +635,14 @@ HR processes (vacancy, hiring, dismissal) as tasks on the board „კადრ�
 
 ### Module `steelhouse_elearning`
 
-Courses on top of standard eLearning (`website_slides`, `hr`, `mass_mailing_slides`). D-33 (features), D-34 (look). 19.0.1.21.0.
+Courses on top of standard eLearning (`website_slides`, `hr`, `mass_mailing_slides`). D-33 (features), D-34 (look). 19.0.1.25.0.
 
 | model | field / method | type | notes |
 |---|---|---|---|
 | `slide.channel` | `sh_deadline`, `sh_reminder_days` (3), `sh_reminder_sent_for` | Date / Integer / Date | `models/channel_deadline.py`; `_sh_notify_members` (Odoo notification by the user's setting), `_sh_cron_deadline_reminder` |
 | `slide.channel` | `sh_enroll_all_employees` | Boolean, compute / inverse | over `enroll_group_ids` + `base.group_user`; hidden in the form |
 | `slide.channel` | `visibility` | Selection redefined | without „link“ (`models/channel_visibility.py`) |
-| `slide.channel` | `sh_cover_icon` | Selection (cap, users, user, question, document, book, video, shield, cogs, star) | cover without image: gradient by `color` + icon, `_sh_cover_classes()` (`models/channel_cover.py`) |
+| `slide.channel` | `sh_cover_icon` | Selection (cap, users, user, question, document, book, video, shield, cogs, star) | cover without image: gradient by `color` + icon, `_sh_cover_classes()` (`models/channel_cover.py`); not in the form since 19.0.1.22.0 (default cap) |
 | `slide.slide` | `sh_publish_date` | Datetime | a future date keeps `is_published` off; `_sh_cron_publish_scheduled` (`models/slide_publish_date.py`) |
 | `slide.slide` | `sh_quiz_feedback` (always / after / never), `sh_quiz_feedback_after` (3) | Selection / Integer | `_sh_quiz_feedback_hidden(attempts)` (`models/slide_quiz_feedback.py`) |
 | `slide.slide` | `sh_channel_color` | Integer, related `channel_id.color` | content kanban tile |
@@ -737,7 +737,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | B-19 | Personal columns | cron `ir_cron_sh_place_personal` (daily) | - | "ჩემი დავალებები" columns by creation date (`models/task_personal.py`) | AC-1 | standard: personal stages, partial |
 | B-20 | Time off approval order | `hr.leave` approval (`models/leave_approval_flow.py`) | - | first approval by the head(s) of the unit right under the company, then the company heads | AC-16 | standard: time off validation by manager / officer, partial - several equal heads (D-5) |
 | B-21 | Deputies | cron `cron_sync_leave_approvals` (hourly) | approver is on time off with a delegation | approval activities move to the deputy and back | AC-16 | custom (D-5) |
-| B-22 | Quarter allocations | cron `cron_quarter_allocations` (daily) | - | time off days granted per quarter; balance kept per period (`steelhouse.leave.balance`) | - | standard: accrual plans - reason for custom not recorded |
+| B-22 | Quarter allocations | cron `cron_quarter_allocations` (daily) | - | time off days granted per quarter - the current one and the next ones starting within a year, at most 4 (`_sh_next_quarters`, 19.0.1.72.0, D-35; a current quarter given by hand counts); balance kept per period (`steelhouse.leave.balance`) | - | standard: accrual plans - reason for custom not recorded |
 | B-23 | Monthly mandatory days | cron `cron_mandatory_days_monthly` (daily) | - | `hr.leave.mandatory.day` generated every month | - | not recorded |
 | B-24 | HR request created | `project.task.create` with `sh_hr_kind` | - | created via sudo on the board „კადრები“; departments = that board, assignees / reviewers = HR managers, extra viewers = author + director; `sh_hr_kind_id` set (`models/task_hr_process.py`) | - | custom (D-12) |
 | B-25 | Required fields of a request | `@api.constrains` `_check_sh_hr_required` | main request, not during module install / upgrade | not saved while a required built-in or created field is empty | - | custom (D-10, D-11) |
@@ -791,6 +791,8 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | Invite by department / everyone, publish switch and time, course deadline + reminder | „Add Attendees“ (partners one by one), „Auto Enroll Groups“, `is_published` on the website page, automated actions | partial | `steelhouse_elearning` (D-33) |
 | Completion only by the system; quiz answers not shown by try; several right answers | `can_self_mark_completed`, quiz shows right / wrong after every try, one answer per question; survey „Certification“ (multiple choice, separate app) | no | controller + template inherits in `steelhouse_elearning` (D-33 updates) |
 | Courses look as the owner's visuals / the task app | website theme options, backend has no per-app theme | no | SCSS + kanban / template inherits, body class only in the app (D-34) |
+| Time off: weekend workers, holidays, future quarters | working schedule on the card (weekends counted - standard), public holidays (data), allocations split by date (standard) | yes / partial | schedules and holidays = configuration; quarters a year ahead in `_sh_sync_quarter_allocations`, split in `steelhouse.leave.balance` (D-35) |
+| No sharing, no website editing for HR | website editor rights come with the eLearning groups (`website.group_website_restricted_editor`); no setting hides „Share“ | no | template inherits, CSS, `website.WebsiteSystrayItem` extension (D-34 update) |
 | An employee creates a project from the task field | many2one quick create (needs create right) | partial | `name_create` with context + create row for users (D-30) |
 | The main task waits for its steps | dependencies „waiting“ (main task taken out of it on purpose) | no | `models/task_step_wait.py` (D-31) |
 | A step's sheet without the main task's fields | `invisible` on the inherited view | yes | view only (D-32) |
@@ -816,7 +818,7 @@ Menus: `menu_sh_task_dashboard`, `menu_sh_approvals_root`, `menu_sh_recurring_ta
 | `views/project_task_views.xml` | `view_task_kanban_steelhouse_flow` | `project.task` | extension | `project.view_task_kanban` |  |
 | `views/project_task_views.xml` | `view_task_list_steelhouse_flow` | `project.task` | extension | `project.project_task_view_tree_main_base` |  |
 | `views/project_task_views.xml` | `view_task_search_steelhouse_number` | `project.task` | extension | `project.view_task_search_form` |  |
-| `views/special_boards_views.xml` | `view_sh_special_task_kanban` | `project.task` | extension | `project.view_task_kanban` |  |
+| `views/special_boards_views.xml` | `view_sh_special_task_kanban` | `project.task` | extension: grouped by `sh_phase` like the other boards (206) | `project.view_task_kanban` |  |
 | `views/task_card_step_views.xml` | `view_task_kanban_sh_card_step` | `project.task` | extension | `steelhouse_task_flow.view_task_kanban_steelhouse_flow` |  |
 | `views/task_final_views.xml` | `view_sh_task_final_wizard_form` | `steelhouse.task.final.wizard` | form |  |  |
 | `views/task_hold_views.xml` | `view_task_form_sh_hold` | `project.task` | extension | `steelhouse_task_flow.view_task_form_steelhouse_flow` |  |
@@ -917,9 +919,10 @@ Assets: `static/src/hr_tasks.scss` (red * on required labels, created fields sty
 | `views/backend_theme_views.xml` | `slide_channel_view_kanban_sh_look`, `slide_slide_view_kanban_sh_look` | `slide.channel`, `slide.slide` | kanban: top colour bar, icon tile, „გამოქვეყნებულია“ pill; content tile in the course colour | standard kanbans |
 | `views/website_slides_templates.xml` | `lesson_content_quiz_question_sh_hide_correct` and the done-button templates | QWeb | no manual done, right answer not in the page, several-answers inputs | `website_slides.*` |
 | `views/website_theme_templates.xml` | `sh_course_cover`, `course_card_sh_cover`, `course_main_sh_cover`, `course_slides_list_slide_sh_type`, `course_promoted_slide_sh_cover`, `lesson_card_sh_cover` | QWeb | cover without image, content type tile | `website_slides.*` |
+| `views/website_theme_templates.xml` | `course_sidebar_sh_no_share`, `slide_content_detailed_sh_no_share`, `slide_fullscreen_sh_no_share` | QWeb | no „Share“ button (19.0.1.23.0) | `website_slides.course_sidebar`, `slide_content_detailed`, `slide_fullscreen` |
 | `wizard/*_views.xml` | invite window (people group), `steelhouse.course.message` form | wizard | | `website_slides.slide_channel_invite_view_form` |
 
-Assets: frontend `quiz_feedback.js` + `quiz_multi.xml` (quiz page / fullscreen), `website_theme.scss` (body `.o_wslides_body` only); embed `pdf_fit_width.js`; backend `elearning_app_class.js` (body class `o_sh_elearning_app` while „კურსების მართვა“ is open) + `backend_theme.scss` (task-app look). Course kanban labels Invited / Ongoing / Finished / Total translated in the DB + `i18n/ka/website_slides.po`.
+Assets: frontend `quiz_feedback.js` + `quiz_multi.xml` (quiz page / fullscreen), `website_theme.scss` (body `.o_wslides_body` only); embed `pdf_fit_width.js`; backend `elearning_app_class.js` (body class `o_sh_elearning_app` while „კურსების მართვა“ is open) + `backend_theme.scss` (task-app look; wider quiz points fields, 19.0.1.25.0) + `website_no_edit.xml` (`website.WebsiteSystrayItem` extension: „+ ახალი“, „რედაქტირება“, phone preview only for website designers, 19.0.1.24.0). `website_theme.scss` also hides „Add Content“ / „Add Section“ / the article pencil (`enable_editor`) on the course pages (19.0.1.24.0). Course kanban labels Invited / Ongoing / Finished / Total translated in the DB + `i18n/ka/website_slides.po`.
 
 ### Module `steelhouse_project`
 
@@ -1067,6 +1070,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-08: `steelhouse_task_flow` 206 (board „განმეორებადი“ grouped by `sh_phase`, a teammate's commit) was missing - added; `steelhouse_hr` 72 (D-35) and `steelhouse_elearning` 22 - 25 added.
 - 2026-12-07: `steelhouse_elearning` (whole module, 19.0.1.0.0 - 21.0) and `steelhouse_task_flow` 202 - 205 (D-30 - D-32: `name_create`, create row on `project.project`, `task_step_wait.py`, step sheet view) were missing - added.
 - 2026-12-06: `steelhouse_task_flow` 197 - 201 (D-25 - D-27: `task_one_assignee.py`, `steelhouse.task.step.assignee`, `controllers/app_icon.py`, migration 201, three deploy scripts) and `steelhouse_hr.sh_leave_approval_path` (70) were missing - added.
 - 2026-12-03: `hr.employee.sh_leave_approver_ids` (`steelhouse_hr` 69, D-22) was missing from the data model - added; a teammate's commit 8f58370 had used the number D-22, so the task_flow decisions of 195 / 196 are D-23 / D-24.

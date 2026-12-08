@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-07, commit: aab0d22 -->
+<!-- last-synced: 2026-12-08, commit: 3337e7d -->
 # steelhouse_elearning - სასწავლო კურსების დამატებები (D-33)
 
 სტანდარტული eLearning-ის (`website_slides`) თავზე; კურსების საერთო პარამეტრები - `deploy/setup_elearning.py` (D-29).
