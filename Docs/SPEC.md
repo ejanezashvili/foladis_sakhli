@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-08, commit: 3337e7d -->
+<!-- last-synced: 2026-12-08, commit: 07f3d8e -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -758,6 +758,8 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | B-39 | The user's own step in the sequence tab | `sh_chain_data` -> widget `sh_task_chain` | the viewer performs or is main responsible of a step (never the main task) | node flag `mine`: the card is bold in dark lilac with the tag „შენი დავალება“, the tab opens scrolled to the first unfinished one, a click opens the step as a task (`static/src/task_chain`) | - | custom (D-20) |
 | B-40 | The viewer's own step on the main task's card | kanban card of a main task (`sh_my_step_state`) | the viewer has an open step in its sequence that is not with the reviewer | one line without opening the list: „დასარედაქტირებელი“ (red, the step was sent back) / „შესასრულებელი“ (green, can be worked on) / „მოლოდინში“ + "N. name" (`models/task_card_lists.py`) | - | custom (D-21) |
 | B-41 | The lists on a card are whole | widget `sh_card_lists` | - | every sub-task / step is listed, no cap (`static/src/card_lists`) | AC-9 | custom (D-19) |
+| B-42 | A step is marked done on its own card | `sh_chain_data` node `check_locked` -> widget `sh_task_chain`; form button `action_sh_mark_done` | a previous step is open | the step's switch is shown locked (tooltip); the main task's „✔ შესრულებულია“ is hidden while `sh_step_wait` (`models/task_chain_check.py`, 207) | - | custom (D-31 follow-up) |
+| B-43 | The reviewer marks the task done | `write` to review (form button, step switch, card moved to „შემოწმებაზე“) | the current user is one of the task's `reviewer_ids` | the task goes on to „დასრულებული“ at once with a chatter note; no review notice to the other reviewers (`models/task_self_review.py`, 208) | - | custom (D-36) |
 
 ## Standard-first check
 
@@ -798,6 +800,7 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | An employee creates a project from the task field | many2one quick create (needs create right) | partial | `name_create` with context + create row for users (D-30) |
 | The main task waits for its steps | dependencies „waiting“ (main task taken out of it on purpose) | no | `models/task_step_wait.py` (D-31) |
 | A step's sheet without the main task's fields | `invisible` on the inherited view | yes | view only (D-32) |
+| A reviewer who marks the task done confirms it at once | no approval step on `project.task` in Community; automated action cannot tell who pressed the button | no | `models/task_self_review.py` (D-36) |
 
 ## Views / UI
 
@@ -1063,7 +1066,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 2. Migration scripts before 176 are listed without a description - read the script before relying on it.
 3. `sh.task.flow.event` and `steelhouse.task.section` do not follow the same model prefix.
 4. `steelhouse_hr_tasks` has no acceptance criterion in `Docs/PRD.md` (see PRD open questions).
-5. B-32 - B-41 (chat progress, change of the responsible / assignees with a reason, department follows the responsible, „მთავარი დავალებები“, the user's own step on the card and in the sequence) have no acceptance criterion in `Docs/PRD.md`.
+5. B-32 - B-43 (chat progress, change of the responsible / assignees with a reason, department follows the responsible, „მთავარი დავალებები“, the user's own step on the card and in the sequence, locked step switch, reviewer's own confirmation) have no acceptance criterion in `Docs/PRD.md`.
 6. 19.0.1.186.0 - 194.0 were deployed on 2026-12-01 / 02 and checked by server-side reads and by the live JS / CSS bundles; in a browser only the task form (repeat fields) and „ჩემი დავალებები“ were looked at (test account) - the rest waits for a look as demo users.
 7. `_sh_home_project_ids` (190) and `_sh_home_project` answer the same question in two places - the single-user one could call the batch one.
 8. 195 - 196 (D-23, D-24) are in git (5265772); whether they are on the server was not checked on 2026-12-03 (no VPN). 2026-12-06: the server has `steelhouse_task_flow` 19.0.1.201.0, so they are installed.
@@ -1073,6 +1076,7 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-08 (2): `steelhouse_task_flow` 207 - 208 (a teammate's commits: locked step switch, `models/task_self_review.py`, D-36) were missing - added as B-42, B-43; `steelhouse_elearning` 26 - 27 (D-37) were documented with the code; ARCHITECTURE said 32 `project.task` classes - there are 39 files (corrected).
 - 2026-12-08: `steelhouse_task_flow` 206 (board „განმეორებადი“ grouped by `sh_phase`, a teammate's commit) was missing - added; `steelhouse_hr` 72 (D-35) and `steelhouse_elearning` 22 - 25 added.
 - 2026-12-07: `steelhouse_elearning` (whole module, 19.0.1.0.0 - 21.0) and `steelhouse_task_flow` 202 - 205 (D-30 - D-32: `name_create`, create row on `project.project`, `task_step_wait.py`, step sheet view) were missing - added.
 - 2026-12-06: `steelhouse_task_flow` 197 - 201 (D-25 - D-27: `task_one_assignee.py`, `steelhouse.task.step.assignee`, `controllers/app_icon.py`, migration 201, three deploy scripts) and `steelhouse_hr.sh_leave_approval_path` (70) were missing - added.
