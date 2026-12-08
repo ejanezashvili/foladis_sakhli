@@ -1,0 +1,7 @@
+// "საერთო ჩატი" pressed in a task that is open as a pop-up (dialog): the standard chat window
+// sits below a dialog ($zindex-sticky < $zindex-modal), so it opened behind the task and looked
+// like nothing happened. While a form is open in a dialog the chat window goes above it
+// (still below drop-downs, pop-overs and notifications).
+body:has(.o_dialog .o_form_view) .o-mail-ChatWindow:not(.o-mobile) {
+    z-index: $zindex-modal + 1;
+}
