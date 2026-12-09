@@ -63,7 +63,10 @@ class ProjectProject(models.Model):
 
     # A concrete project counts the tasks linked to it by "პროექტი" (sh_project_id);
     # a department counts its own tasks and those of its sub-departments.
+    # Sequence steps are not counted - the number is what the board inside shows: main tasks, and a step
+    # only when it stands in another department than its main task (task_card_lists._sh_hide_steps).
     def _sh_count(self, field, domain):
+        domain = ['|', ('sh_is_step', '=', False), ('sh_step_foreign', '=', True)] + list(domain)
         projects = self.filtered(lambda p: not p.sh_is_department and p.id)
         if projects:
             Task = self.env['project.task'].with_context(active_test=any(p.active for p in projects))
