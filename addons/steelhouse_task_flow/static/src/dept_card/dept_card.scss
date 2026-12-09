@@ -1,28 +1,18 @@
-// Departments page: rounded cards with a coloured top stripe and a tinted task-count pill (style only)
+// Departments page (variant A of the design mockup): white cards with one blue left edge
+// and one blue task-count pill, the same on every card (style only)
 .o_sh_dept_kanban {
     &.o_kanban_renderer, .o_kanban_renderer { background: #f4f8fc; }
     // :not(.o_kanban_ghost) - Odoo's invisible filler cards (they keep the last row aligned) must stay unstyled,
     // otherwise they show as loose coloured lines under the cards
     .o_kanban_record:not(.o_kanban_ghost) {
-        position: relative;
-        border: 1px solid #e8eff6 !important;
-        border-radius: 18px !important;
+        border: 1px solid #dde3eb !important;
+        border-left: 4px solid #2f6aa8 !important;
+        border-radius: 12px !important;
         background: #fff;
-        box-shadow: 0 2px 10px rgba(36, 54, 74, 0.05);
-        overflow: hidden;
-        padding-top: 6px;
-        transition: box-shadow 0.15s, transform 0.15s;
-        &::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            height: 5px;
-            background: #2f6aa8;
-        }
-        &:hover { box-shadow: 0 10px 22px rgba(74, 36, 64, 0.12); transform: translateY(-2px); }
-        .o_project_kanban_main .fs-4 { font-size: 1.12rem !important; color: #19232f; }
+        box-shadow: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        &:hover { border-color: #2f6aa8 !important; box-shadow: 0 3px 10px rgba(35, 82, 145, 0.1); }
+        .o_project_kanban_main .fs-4 { font-size: 1.12rem !important; color: #1b2636; font-weight: 700; }
         // full department name (wraps instead of "...")
         .o_project_kanban_main .text-truncate {
             white-space: normal !important;
@@ -39,14 +29,12 @@
             border-radius: 999px;
             font-weight: 600;
             text-decoration: none;
+            background: #e9f0f8;
+            color: #235291;
+            .o_value, span { color: inherit; }
         }
+        footer a:hover { background: #d6e3f3; }
     }
-    .o_kanban_record:not(.o_kanban_ghost):nth-child(6n + 1) { &::before { background: #d6336c; } footer a { background: #fde8ee; color: #d6336c; } }
-    .o_kanban_record:not(.o_kanban_ghost):nth-child(6n + 2) { &::before { background: #7048e8; } footer a { background: #efe9fb; color: #7048e8; } }
-    .o_kanban_record:not(.o_kanban_ghost):nth-child(6n + 3) { &::before { background: #1c7ed6; } footer a { background: #e7f0ff; color: #1c7ed6; } }
-    .o_kanban_record:not(.o_kanban_ghost):nth-child(6n + 4) { &::before { background: #e8590c; } footer a { background: #fff1e0; color: #e8590c; } }
-    .o_kanban_record:not(.o_kanban_ghost):nth-child(6n + 5) { &::before { background: #2b8a3e; } footer a { background: #e6f7ec; color: #2b8a3e; } }
-    .o_kanban_record:not(.o_kanban_ghost):nth-child(6n + 6) { &::before { background: #0c8599; } footer a { background: #e3f6f8; color: #0c8599; } }
 }
 
 // filter "ვადაგადაცილებული" on the departments page: red pill with the overdue count, grey when 0
