@@ -527,3 +527,18 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: the scss variables named `$sh-plum...` now hold blue values; the colours are still written file by
   file (no shared palette); video manuals and user manuals show the old colours; uninstalling `steelhouse_theme`
   returns only the standard Odoo colours.
+
+## D-42 — Everyone sees the tasks of the departments he works in
+- Date: 2026-12-09. Status: accepted (owner, in chat: „ექსელის მიხედვით თანამშრომლებს ის დეპარტამენტები უნდა უჩანდეთ, რაშიც არიან“). Changes D-4 („being in a department is not enough“).
+- Standard checked: no code - the existing per-person setting „დავალებების ხილვა → დეპარტამენტები“
+  (`res.users.sh_see_department_ids`, task_visibility.py, D-4) already gives every task of a department with its sub-departments.
+- Decision: `deploy/setup_department_visibility.py` adds, per person, the whole departments of the client's Excel
+  „თანამშრომლების სია“ (column „დეპარტამენტი“, and „დამატებითი დეპარტამენტი“ when it is another department, not a
+  unit of the same factory); where Excel and Odoo differ (მარინა ქევანაშვილი, ლია სალთხუციშვილი, მარიამ დევნოსაძე) both;
+  six bookkeepers / curators got the departments of the owner's message (photo, „ფოლადის სახლი (259)“ left out).
+  Only additions - people, subordinates and departments set before stay. The 4 administrators already see everything.
+  The plan file is made from the Excel and not kept in git (personal data). Run on the live server 2026-12-09:
+  83 people, backup `steelhouse_20261209_1201_before_dept_visibility.dump`.
+- Consequences: e.g. the sales department sees ~350 tasks instead of ~130; seeing is not changing (edit rights
+  unchanged). Exceptions who must see every department - later, from the owner („ყველაფერს ხედავს“ on the same page).
+  A new employee gets his departments by hand on that page (or by re-running the script with a new plan).
