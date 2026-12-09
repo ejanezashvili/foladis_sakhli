@@ -24,6 +24,10 @@
             <xpath expr="//div[@id='o_work_information']//field[@name='job_title']" position="after">
                 <field name="sh_extra_job_ids" widget="many2many_tags" options="{'no_create': True}"/>
             </xpath>
+            <!-- working hours (Mon-Sat / Mon-Fri) next to the position, not on the payroll tab (owner, 2026-12-09) -->
+            <xpath expr="//div[@id='o_work_information']//field[@name='sh_extra_job_ids']" position="after">
+                <xpath expr="//page[@name='payroll_information']//field[@name='resource_calendar_id']" position="move"/>
+            </xpath>
             <xpath expr="//div[@id='o_work_information']//field[@name='parent_id']" position="after">
                 <field name="sh_co_manager_ids" invisible="1"/>
                 <field name="sh_manager_ids" widget="many2many_avatar_employee" readonly="1" invisible="not sh_co_manager_ids"/>
