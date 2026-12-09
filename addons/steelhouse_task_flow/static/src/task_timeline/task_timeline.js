@@ -90,6 +90,7 @@ export class TaskTimeline extends Component {
             data: null,
             loading: true,
             expanded: {}, // "ყველა": groups start folded
+            kpi: null, // a summary card pressed: only its tasks are listed
         });
         onWillStart(() => this.load());
     }
@@ -238,7 +239,7 @@ export class TaskTimeline extends Component {
     tooltip(t) {
         const lines = [
             `${t.number ? t.number + " " : ""}${t.name}`,
-            `სტადია: ${t.stage || KINDS[t.kind] || ""}   პროგრესი: ${t.progress}%`,
+            `სტადია: ${t.stage || KINDS[t.kind] || ""}${t.steps_total ? `   ბიჯები: ${t.steps_done}/${t.steps_total}` : ""}`,
             `დაწყება: ${fmt(t.start)}   ვადა: ${t.deadline ? fmt(t.deadline) : "არ არის"}`,
         ];
         if (t.overdue) {
@@ -363,6 +364,68 @@ export class TaskTimeline extends Component {
         out.push(["სულ", "", wt.total.count, wt.total.avg_str, wt.total.min_str, wt.total.max_str, wt.total.running]);
         this.outputTable("სამუშაო დრო", out, pdf);
     }
+    // ---------------------------------------------------------------- summary cards
+    // which card a task counts in: overdue first, then review, done; the rest of the open ones = "მიმდინარე"
+    kpiKind(t) {
+        if (t.overdue) {
+            return "late";
+        }
+        return { review: "review", done: "done", cancelled: "" }[t.kind] ?? "doing";
+    }
+    kpiOk(t) {
+        return !this.state.kpi || this.kpiKind(t) === this.state.kpi;
+    }
+    get kpis() {
+        const n = { doing: 0, review: 0, late: 0 };
+        const seen = new Set();
+        for (const g of this.state.data.groups) {
+            for (const t of g.tasks) {
+                if (!seen.has(t.id)) {
+                    seen.add(t.id);
+                    const k = this.kpiKind(t);
+                    if (k in n) {
+                        n[k]++;
+                    }
+                }
+            }
+        }
+        return [
+            { key: "doing", label: "მიმდინარე", count: n.doing },
+            { key: "review", label: "შემოწმებაზე", count: n.review },
+            { key: "late", label: "ვადაგადაცილებული", count: n.late },
+            { key: "done", label: "დასრულებული ამ პერიოდში", count: this.state.data.done_count || 0 },
+        ];
+    }
+    // press = only these tasks; press again = all. "დასრულებული" also loads the closed ones.
+    setKpi(key) {
+        this.state.kpi = this.state.kpi === key ? null : key;
+        if (this.state.kpi === "done" && !this.state.showDone) {
+            this.state.showDone = true;
+            this.load();
+        }
+    }
+    get shownGroups() {
+        if (!this.state.kpi) {
+            return this.state.data.groups;
+        }
+        return this.state.data.groups
+            .map((g) => {
+                const tasks = g.tasks.filter((t) => this.kpiOk(t));
+                return { ...g, tasks, overdue: tasks.filter((t) => t.overdue).length };
+            })
+            .filter((g) => g.tasks.length);
+    }
+    // text on the bar: steps done / all, else the stage ("17%" said little)
+    barText(t) {
+        if (t.steps_total) {
+            return `${t.steps_done}/${t.steps_total} ბიჯი`;
+        }
+        return t.stage || KINDS[t.kind] || "";
+    }
+    avatar(t) {
+        return `/web/image/res.users/${t.user_id}/avatar_128`;
+    }
+
     // "ჩემი": one flat list sorted by deadline; "ყველა": grouped
     get flatTasks() {
         const all = [];
@@ -376,7 +439,7 @@ export class TaskTimeline extends Component {
             }
         }
         const kinds = this.embedded && new Set(this.state.kinds);
-        return all.filter((t) => !kinds || kinds.has(t.kind)).sort((a, b) => (a.overdue === b.overdue ? 0 : a.overdue ? -1 : 1) || (a.end < b.end ? -1 : a.end > b.end ? 1 : 0));
+        return all.filter((t) => (!kinds || kinds.has(t.kind)) && this.kpiOk(t)).sort((a, b) => (a.overdue === b.overdue ? 0 : a.overdue ? -1 : 1) || (a.end < b.end ? -1 : a.end > b.end ? 1 : 0));
     }
     // 5 simple colours instead of every stage kind
     simpleKind(t) {
@@ -448,6 +511,9 @@ export class TaskTimeline extends Component {
     }
     toggleDone(ev) {
         this.state.showDone = ev.target.checked;
+        if (!this.state.showDone && this.state.kpi === "done") {
+            this.state.kpi = null;
+        }
         this.load();
     }
 
@@ -560,7 +626,7 @@ export class TaskTimeline extends Component {
         this.state.expanded[key] = !this.isOpen(key);
     }
     expandAll(open) {
-        for (const g of this.state.data.groups) {
+        for (const g of this.shownGroups) {
             this.state.expanded[g.key] = open;
         }
     }

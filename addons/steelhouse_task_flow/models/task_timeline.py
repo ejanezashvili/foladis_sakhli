@@ -1,5 +1,5 @@
 """Data for the "Timeline" view: tasks as bars from start (work start / creation) to the deadline."""
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 
 from odoo import api, fields, models
 
@@ -27,6 +27,7 @@ class ProjectTask(models.Model):
         if self.state == '1_canceled':
             kind = 'cancelled'
         user = self.sh_responsible_id or self.user_ids[:1]
+        steps = self.depend_on_ids  # a main task's steps (D-32: a step is a task another one waits for)
         return {
             'id': self.id,
             'number': self.sh_number or '',
@@ -46,6 +47,9 @@ class ProjectTask(models.Model):
             'project': self.sh_project_id.name or '',
             'users': ', '.join(self.user_ids.mapped('name')),
             'responsible': user.name or '',
+            'user_id': user.id or 0,
+            'steps_total': len(steps),
+            'steps_done': len(steps.filtered(lambda st: st.state == '1_done')),
             'reviewers': ', '.join(self.reviewer_ids.mapped('name')),
         }
 
@@ -69,18 +73,19 @@ class ProjectTask(models.Model):
             subtasks = True
         if not subtasks:
             domain.append(('parent_id', '=', False))
-        if status == 'open':
-            domain.append(('state', 'not in', CLOSED))
-        elif status == 'overdue':
-            domain.append(('sh_is_overdue', '=', True))
-        elif status == 'done':
-            domain.append(('state', '=', '1_done'))
         if department_id:
             domain.append(('project_id', 'in', self.env['project.project'].browse(int(department_id))._sh_dept_tree_ids() or [int(department_id)]))
         if user_id:
             domain.append(('user_ids', 'in', [int(user_id)]))
         if search:
             domain += ['|', ('name', 'ilike', search), ('sh_number', 'ilike', search)]
+        base = list(domain)  # every filter but the status
+        if status == 'open':
+            domain.append(('state', 'not in', CLOSED))
+        elif status == 'overdue':
+            domain.append(('sh_is_overdue', '=', True))
+        elif status == 'done':
+            domain.append(('state', '=', '1_done'))
         tasks = self.search(domain, limit=MAX_TASKS, order='date_deadline asc, id asc')  # access rules apply
 
         items = []
@@ -125,6 +130,11 @@ class ProjectTask(models.Model):
             'off_days': off,
             'total': len(items),
             'overdue': sum(1 for _t, i in items if i['overdue']),
+            # the card "დასრულებული": done in the period, also when the list shows only open tasks
+            'done_count': self.search_count(base + [
+                ('state', '=', '1_done'),
+                ('date_last_stage_update', '>=', datetime.combine(d_from, time.min)),
+                ('date_last_stage_update', '<', datetime.combine(d_to + timedelta(days=1), time.min))]),
             'truncated': len(tasks) >= MAX_TASKS,
             'departments': [{'id': d.id, 'name': d.name} for d in depts],
             'users': [{'id': u.id, 'name': u.name} for u in users],

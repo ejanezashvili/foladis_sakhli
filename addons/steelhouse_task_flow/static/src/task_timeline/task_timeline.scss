@@ -488,3 +488,61 @@ $sh-row: 34px;
     font-weight: 600;
     margin-right: 6px;
 }
+
+// ---- design variant "ახალი" (D-41 blue): summary cards, today in blue (red is only for overdue),
+// the responsible's avatar by the name, the deadline as a flag
+.o_sh_tl {
+    .o_sh_tl_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    .o_sh_tl_kpi {
+        text-align: left;
+        background: #fff;
+        border: 1px solid #dde3eb;
+        border-radius: 12px;
+        padding: 10px 14px;
+        color: #1b2636;
+        transition: border-color 0.15s, box-shadow 0.15s;
+        small { display: flex; align-items: center; gap: 7px; color: #5d6878; font-size: 0.85rem; }
+        small i { width: 10px; height: 10px; border-radius: 3px; background: #2f6aa8; }
+        b { display: block; font-size: 1.75rem; line-height: 1.2; margin-top: 2px; }
+        &:hover { border-color: #2f6aa8; box-shadow: 0 3px 10px rgba(35, 82, 145, 0.1); }
+        &.active { border-color: #235291; box-shadow: inset 0 0 0 1px #235291; background: #f4f8fc; }
+    }
+    .o_sh_tl_kpi_review small i { background: #f0883e; }
+    .o_sh_tl_kpi_late small i { background: #dc3545; }
+    .o_sh_tl_kpi_late b { color: #c4321f; }
+    .o_sh_tl_kpi_done small i { background: #28a745; }
+
+    .o_sh_tl_today { border-left-color: #2f6aa8; }
+    .o_sh_tl_day.o_sh_tl_day_today { background: #2f6aa8; border-radius: 10px; }
+    .o_sh_tl_month { color: #235291; }
+    .o_sh_tl_today_sample { display: inline-block; width: 2px; height: 14px; background: #2f6aa8; }
+    .o_sh_tl_flag_sample, .o_sh_tl_trow .o_sh_tl_mark {
+        position: relative;
+        display: inline-block;
+        width: 2px;
+        height: 14px;
+        background: #1b2636;
+        border: 0;
+        transform: none;
+        &::after {
+            content: "";
+            position: absolute;
+            left: 2px;
+            top: 0;
+            border-left: 8px solid #1b2636;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+        }
+    }
+    .o_sh_tl_trow .o_sh_tl_mark { position: absolute; top: 11px; height: 38px; margin-left: 5px; z-index: 2; }
+    .o_sh_tl_row_late .o_sh_tl_mark { background: #c4321f; &::after { border-left-color: #c4321f; } }
+
+    .o_sh_tl_trow .o_sh_tl_tlabel { flex-direction: row; align-items: center; gap: 10px; }
+    .o_sh_tl_ltext { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .o_sh_tl_ava { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+}

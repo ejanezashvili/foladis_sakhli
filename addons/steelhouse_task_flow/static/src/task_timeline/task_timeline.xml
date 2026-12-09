@@ -54,12 +54,25 @@
 
             <!-- ============ TIMELINE ============ -->
             <t t-if="state.view === 'timeline'">
+                <!-- summary: four cards, a press shows only those tasks -->
+                <div t-if="!embedded and state.data" class="o_sh_tl_kpis">
+                    <t t-foreach="kpis" t-as="k" t-key="k.key">
+                        <button t-att-class="'o_sh_tl_kpi o_sh_tl_kpi_' + k.key + (state.kpi === k.key ? ' active' : '')"
+                                t-att-title="state.kpi === k.key ? 'ყველას ჩვენება' : 'მხოლოდ ამ დავალებების ჩვენება'"
+                                t-on-click="() => this.setKpi(k.key)">
+                            <small><i/><t t-esc="k.label"/></small>
+                            <b t-esc="k.count"/>
+                        </button>
+                    </t>
+                </div>
                 <div class="o_sh_tl_legend">
                     <span><i class="o_sh_tl_sw o_sh_s_todo"/>არ დაწყებული</span>
                     <span><i class="o_sh_tl_sw o_sh_s_doing"/>მიმდინარე</span>
                     <span><i class="o_sh_tl_sw o_sh_s_review"/>შემოწმებაზე</span>
                     <span><i class="o_sh_tl_sw o_sh_s_done"/>დასრულებული</span>
                     <span><i class="o_sh_tl_sw o_sh_s_late"/>ვადაგადაცილებული</span>
+                    <span><i class="o_sh_tl_today_sample"/>დღეს</span>
+                    <span><i class="o_sh_tl_flag_sample"/>ვადა</span>
                     <label t-if="!embedded" class="o_sh_tl_check ms-auto">
                         <input type="checkbox" t-att-checked="state.showDone" t-on-change="toggleDone"/> დასრულებულებიც
                     </label>
@@ -110,7 +123,7 @@
                             </div>
                         </div>
 
-                        <div t-if="embedded ? !flatTasks.length : !state.data.groups.length" class="o_sh_tl_empty" t-att-style="'width:' + LABEL_W + 'px'">
+                        <div t-if="(embedded or state.scope === 'mine') ? !flatTasks.length : !shownGroups.length" class="o_sh_tl_empty" t-att-style="'width:' + LABEL_W + 'px'">
                             <i class="fa fa-check-circle text-success me-1"/>ამ პერიოდში დავალება არ გაქვთ.
                         </div>
 
@@ -141,7 +154,7 @@
                         </t>
                         <!-- everyone: grouped -->
                         <t t-else="">
-                            <t t-foreach="state.data.groups" t-as="g" t-key="g.key">
+                            <t t-foreach="shownGroups" t-as="g" t-key="g.key">
                                 <div class="o_sh_tl_row o_sh_tl_group" t-on-click="() => this.toggle(g.key)">
                                     <div class="o_sh_tl_label" t-att-style="'width:' + LABEL_W + 'px'">
                                         <i t-att-class="'fa me-1 ' + (state.expanded[g.key] ? 'fa-caret-down' : 'fa-caret-right')"/>
@@ -387,10 +400,13 @@
         <div t-att-class="'o_sh_tl_row o_sh_tl_trow' + (t.overdue ? ' o_sh_tl_row_late' : '')">
             <div class="o_sh_tl_label o_sh_tl_tlabel" t-att-style="'width:' + LABEL_W + 'px'"
                  t-att-title="tooltip(t)" t-on-click="() => this.openTask(t.id)">
-                <div class="o_sh_tl_name" t-esc="t.name"/>
-                <div t-att-class="'o_sh_tl_due ' + dueClass(t)">
-                    <span t-esc="dueText(t)"/>
-                    <span t-if="state.scope !== 'mine' and t.responsible" class="o_sh_tl_who"> · <t t-esc="t.responsible"/></span>
+                <img t-if="!embedded and t.user_id" class="o_sh_tl_ava" t-att-src="avatar(t)" t-att-alt="t.responsible"/>
+                <div class="o_sh_tl_ltext">
+                    <div class="o_sh_tl_name" t-esc="t.name"/>
+                    <div t-att-class="'o_sh_tl_due ' + dueClass(t)">
+                        <span t-esc="dueText(t)"/>
+                        <span t-if="state.scope !== 'mine' and t.responsible" class="o_sh_tl_who"> · <t t-esc="t.responsible"/></span>
+                    </div>
                 </div>
             </div>
             <div class="o_sh_tl_track" t-att-style="'width:' + width + 'px'">
@@ -398,7 +414,7 @@
                 <div t-if="b.visible" t-att-style="b.style" t-att-title="tooltip(t)" t-on-click="() => this.openTask(t.id)"
                      t-att-class="'o_sh_tl_barx o_sh_s_' + simpleKind(t) + (t.open_end ? ' o_sh_tl_open' : '') + (b.cutLeft ? ' o_sh_tl_cutl' : '') + (b.cutRight ? ' o_sh_tl_cutr' : '')">
                     <div class="o_sh_tl_prog" t-att-style="'width:' + t.progress + '%'"/>
-                    <span t-if="b.wide" class="o_sh_tl_btext"><t t-if="b.cutLeft">◂ <t t-esc="dayMonth(t.start)"/> · </t><t t-esc="t.progress"/>%</span>
+                    <span t-if="b.wide" class="o_sh_tl_btext"><t t-if="b.cutLeft">◂ <t t-esc="dayMonth(t.start)"/> · </t><t t-esc="barText(t)"/></span>
                 </div>
                 <div t-if="b.mark" class="o_sh_tl_mark" t-att-style="b.mark" t-att-title="'ვადა: ' + t.deadline.split('-').reverse().join('.')"/>
             </div>
