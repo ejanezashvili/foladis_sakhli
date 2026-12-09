@@ -1,7 +1,3 @@
-from datetime import timedelta
-
-import pytz
-
 from dateutil.relativedelta import relativedelta
 from markupsafe import Markup
 
@@ -101,12 +97,13 @@ class ProjectTask(models.Model):
     def _sh_repeat_once(self, on_date):
         """Copy this task for the occurrence of on_date, in the department's first stage."""
         self.ensure_one()
-        start = self.sh_work_start or (self.create_date and self.create_date.date())
+        # the deadline is not carried over: every occurrence gets its own, set by hand
         vals = {
             'name': self.name,
             'sh_repeat': False,
             'sh_repeat_origin_id': self.id,
             'sh_work_start': on_date,
+            'date_deadline': False,
             'state': '01_in_progress',
             'reviewer_ids': [(6, 0, self.reviewer_ids.ids)],
             'user_ids': [(6, 0, self.user_ids.ids)],
@@ -114,44 +111,26 @@ class ProjectTask(models.Model):
         first = self.project_id.type_ids.filtered(lambda s: s.sh_kind == 'new')[:1] or self.project_id.type_ids[:1]
         if first:
             vals['stage_id'] = first.id
-        if self.date_deadline and start:
-            vals['date_deadline'] = self._sh_repeat_deadline(start, on_date)
         new = self.with_context(sh_flow_internal=True).copy(vals)
-        # sub-tasks of the new occurrence get its dates (work start and deadline)
+        # sub-tasks of the new occurrence get its work start; their deadlines are empty too
         if new.child_ids:
             new.child_ids.with_context(sh_flow_internal=True).write({
-                'sh_work_start': new.sh_work_start, 'date_deadline': new.date_deadline})
+                'sh_work_start': new.sh_work_start, 'date_deadline': False})
         self._sh_repeat_copy_steps(new, first)
-        new.message_post(body=Markup(_("ავტომატურად შეიქმნა განმეორებით (%s).")) % self._get_html_link(),
+        new.message_post(body=Markup(_("ავტომატურად შეიქმნა განმეორებით (%s). დასრულების თარიღი ცარიელია - მიუთითეთ ახალი ვადა.")) % self._get_html_link(),
                          message_type='notification', subtype_xmlid='mail.mt_note')
         return new
 
-    def _sh_repeat_deadline(self, start, on_date):
-        """Deadline of the new occurrence: same distance from its start as the original; a monthly
-        task whose deadline is the last day of a month gets the last day of the new month."""
-        import calendar
-        shifted = self.date_deadline + timedelta(days=(on_date - start).days)
-        if self.sh_repeat_unit != 'month':
-            return shifted
-        local = pytz.utc.localize(self.date_deadline).astimezone(pytz.timezone('Asia/Tbilisi'))
-        if local.day != calendar.monthrange(local.year, local.month)[1]:
-            return shifted
-        months = (local.year - start.year) * 12 + local.month - start.month  # deadline month vs start month
-        y, m = on_date.year, on_date.month + months
-        y, m = y + (m - 1) // 12, (m - 1) % 12 + 1
-        last = local.replace(year=y, month=m, day=calendar.monthrange(y, m)[1])
-        return last.astimezone(pytz.utc).replace(tzinfo=None)
-
     def _sh_repeat_copy_steps(self, new, first_stage):
         """The new occurrence gets its own copy of the sequence steps before it (same order,
-        same people), with its dates; the first steps start, the others wait."""
+        same people), with its work start and no deadline; the first steps start, the others wait."""
         steps = self._sh_all_previous()
         if not steps:
             return
         mapping = {}
         for step in steps.sorted('id'):
             vals = {'name': step.name, 'sh_repeat': False, 'sh_work_start': new.sh_work_start,
-                    'date_deadline': new.date_deadline, 'state': '01_in_progress',
+                    'date_deadline': False, 'state': '01_in_progress',
                     'reviewer_ids': [(6, 0, step.reviewer_ids.ids)], 'user_ids': [(6, 0, step.user_ids.ids)]}
             stage = step.project_id.type_ids.filtered(lambda s: s.sh_kind == 'new')[:1]
             if stage:
