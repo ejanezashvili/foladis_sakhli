@@ -542,3 +542,5 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: e.g. the sales department sees ~350 tasks instead of ~130; seeing is not changing (edit rights
   unchanged). Exceptions who must see every department - later, from the owner („ყველაფერს ხედავს“ on the same page).
   A new employee gets his departments by hand on that page (or by re-running the script with a new plan).
+- Exceptions who see every department (owner, 2026-12-09, set by hand on the live server): ზეზვა სალთხუციშვილი,
+  გიორგი ნიმუშაძე (a real person, not a sample), მარიამ ჩილინგარაშვილი (already). More to come from the owner.
