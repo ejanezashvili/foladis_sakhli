@@ -40,3 +40,4 @@ from . import task_one_assignee
 from . import task_step_assignees
 from . import task_step_wait
 from . import task_self_review
+from . import project_department_page

@@ -101,7 +101,7 @@
     <record id="project.open_view_project_all" model="ir.actions.act_window">
         <field name="name">დეპარტამენტები</field>
         <field name="domain">[('is_template', '=', False), ('sh_is_department', '=', True)]</field>
-        <field name="context">{'display_milestone_deadline': True, 'default_sh_is_department': True}</field>
+        <field name="context">{'display_milestone_deadline': True, 'default_sh_is_department': True, 'sh_dept_page': True}</field>
         <field name="view_id" ref="view_sh_department_project_kanban"/>
     </record>
     <record id="action_sh_department_kanban_view" model="ir.actions.act_window.view">
@@ -120,7 +120,7 @@
     <record id="project.open_view_project_all_group_stage" model="ir.actions.act_window">
         <field name="name">დეპარტამენტები</field>
         <field name="domain">[('is_template', '=', False), ('sh_is_department', '=', True)]</field>
-        <field name="context">{'display_milestone_deadline': True, 'default_sh_is_department': True}</field>
+        <field name="context">{'display_milestone_deadline': True, 'default_sh_is_department': True, 'sh_dept_page': True}</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="view_id" ref="view_sh_department_project_kanban"/>
     </record>

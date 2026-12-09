@@ -544,3 +544,14 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   A new employee gets his departments by hand on that page (or by re-running the script with a new plan).
 - Exceptions who see every department (owner, 2026-12-09, set by hand on the live server): ზეზვა სალთხუციშვილი,
   გიორგი ნიმუშაძე (a real person, not a sample), მარიამ ჩილინგარაშვილი (already). More to come from the owner.
+
+## D-43 — The page „დეპარტამენტები“ lists only the employee's own departments
+- Date: 2026-12-09. Status: accepted (owner, in chat: „პროექტებში ... მხოლოდ ის დეპარტამენტები უნდა უჩანდეთ, სადაც არიან გაწევრიანებული“; creating a task for any department stays).
+- Standard checked: record rules - the board must stay readable for everyone (D-23, the task's field „დეპარტამენტი“
+  lists only readable boards), so a rule cannot hide it from the page; the action domain cannot read user fields.
+- Decision: `models/project_department_page.py` - with the context key `sh_dept_page` (both „დეპარტამენტები“ actions)
+  `web_search_read` / `web_read_group` keep only the boards of `sh_see_department_all_ids` (D-42), and a board with no
+  HR department (e.g. „კადრები“) when the user sees one of its tasks. Project administrators and „ყველა დავალებას
+  ხედავს“ see all. 19.0.1.215.0.
+- Consequences: a task of another department where the employee takes part is found in „ჩემი დავალებები“ /
+  „მთავარი დავალებები“, not through that department's card.
