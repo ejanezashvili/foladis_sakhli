@@ -209,8 +209,8 @@
                         <svg class="o_sh_db_chart" t-att-viewBox="'-8 -8 ' + (CHART_W + 16) + ' ' + (CHART_H + 8)" preserveAspectRatio="none">
                             <defs>
                                 <linearGradient id="o_sh_db_grad" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0" stop-color="#7c5cdb" stop-opacity="0.28"/>
-                                    <stop offset="1" stop-color="#7c5cdb" stop-opacity="0"/>
+                                    <stop offset="0" stop-color="#985285" stop-opacity="0.28"/>
+                                    <stop offset="1" stop-color="#985285" stop-opacity="0"/>
                                 </linearGradient>
                             </defs>
                             <line t-att-x1="ch.todayX" t-att-x2="ch.todayX" y1="0" t-att-y2="CHART_H" class="o_sh_db_todayline"/>

@@ -1,16 +1,16 @@
 // The calendar (Odoo's date picker) everywhere in the backend: a soft rounded card, the month
-// centred between the arrows, no week numbers, the chosen day as a dark rounded square.
+// centred between the arrows, no week numbers, the chosen day as a plum rounded square (the Time Off palette).
 // Colours are written out (no theme variables), so the file cannot break the bundle.
-$sh-dp-ink: #1f2a44;
-$sh-dp-muted: #8a93a6;
-$sh-dp-accent: #4f4380;
-$sh-dp-soft: #efecf8;
+$sh-dp-ink: #2b2430;
+$sh-dp-muted: #8c838b;
+$sh-dp-accent: #714b67;
+$sh-dp-soft: #f3eaf0;
 
 .o_popover:has(> .o_datetime_picker) {
     border: 0;
     border-radius: 18px;
-    background: #fbfcfe;
-    box-shadow: 0 18px 48px rgba(31, 42, 68, 0.22), 0 2px 6px rgba(31, 42, 68, 0.08);
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(40, 20, 40, 0.2), 0 2px 6px rgba(40, 20, 40, 0.08);
     overflow: hidden;
 
     > .popover-arrow { display: none; }
@@ -26,6 +26,8 @@ $sh-dp-soft: #efecf8;
     font-variant-numeric: tabular-nums;
 
     .o_week_number_cell { display: none !important; }
+    // ... and its empty header cell (the first one), or the week days stand one column off the dates
+    .o_date_picker:has(> .o_week_number_cell) > .o_day_of_week_cell:first-child { display: none !important; }
 
     // header: ‹  November 2026  ›
     .o_datetime_picker_header {
@@ -84,7 +86,7 @@ $sh-dp-soft: #efecf8;
 
         &:hover:not([disabled]) { background: $sh-dp-soft; }
 
-        &.o_out_of_range { color: #c3c8d3 !important; }
+        &.o_out_of_range { color: #c9c4c8 !important; }
 
         // today: an outline, not a filled circle
         &.o_today {
@@ -129,6 +131,7 @@ $sh-dp-soft: #efecf8;
 
     // time + buttons (date and time fields)
     .o_datetime_buttons .btn { border-radius: 10px; }
+    .o_datetime_buttons .btn-primary { border-color: $sh-dp-accent; background-color: $sh-dp-accent; }
     .o_time_picker_input, .o_time_picker .o_input { border-radius: 8px; }
 }
 

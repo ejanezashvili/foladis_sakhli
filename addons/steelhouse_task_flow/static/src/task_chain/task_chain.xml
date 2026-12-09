@@ -38,11 +38,11 @@
                                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#28a745"/>
                                 </marker>
                                 <marker id="o_sh_arrow_wait" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#8f86b5"/>
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#9f638f"/>
                                 </marker>
                             </defs>
                             <path t-foreach="arrows()" t-as="a" t-key="a.key" t-att-d="a.d" fill="none"
-                                  t-att-stroke="a.done ? '#28a745' : '#8f86b5'" stroke-width="2"
+                                  t-att-stroke="a.done ? '#28a745' : '#9f638f'" stroke-width="2"
                                   t-att-marker-end="a.done ? 'url(#o_sh_arrow_done)' : 'url(#o_sh_arrow_wait)'"/>
                         </svg>
 

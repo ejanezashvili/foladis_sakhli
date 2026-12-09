@@ -157,7 +157,7 @@ standard „Import“ of Odoo (Excel / CSV) could load `slide.question` with its
       .pdf and a non-docx refused, button in the form, sample file served (no JS changed); waits for the owner / HR.
 - Limits: pictures and tables inside the Word file are not taken (text only); points per try stay as set on the tab.
 
-## Milestone 8 — One font and one style in every app (the Time Off look) — NOT approved yet
+## Milestone 8 — One font and one style in every app (the Time Off look) — tasks part approved and live 2026-12-09, the rest NOT approved yet
 Owner, 2026-12-08: „ყველა აპლიკაცია უნდა იყოს ერთ შრიფტში და ერთ სტილში“; Time Off stays as it is and the tasks part
 follows it („დავალებების ნაწილი რომ იყოს მის სტილში“); no big change, nothing moves. Rejected on the way: dark plum
 filled board columns, a dark-blue accent with Time Off recoloured. Pictures: `Docs/დავალებები შვებულებების სტილში.html`.
@@ -168,16 +168,35 @@ website only; OCA `web_responsive` does not style apps.
 - [ ] 8.1 New module `steelhouse_theme` (depends on `web`): one palette (plum `#714b67`, soft `#f3eaf0`, page `#f6f5f7`,
       muted `#8c838b`, card radius / shadow, pill buttons) as shared scss variables, and one font with Georgian letters
       bundled in the module (proposal: Noto Sans Georgian, open licence) for the backend, the login page and the website.
-- [ ] 8.2 `steelhouse_task_flow`: accent colours -> the shared palette (9 scss files, ~50 places); board column header
+- [x] 8.2 `steelhouse_task_flow`: accent colours -> the shared palette (9 scss files, ~50 places); board column header
       white with a thin coloured bar („დღეს“ red). Status colours and the overdue red stay.
       Owner, 2026-12-09: the dropdown lists too (departments, employees) - the rounded card of the Time Off forms
       (`leave_form_design.scss`, „dropdown lists“) - and the date picker (`date_picker.scss`) in plum instead of
       blue-violet. Pictures: sections 11 - 13 of the same html.
+      Done 2026-12-09, 19.0.1.211.0 (owner: „მთელი დავალებების ნაწილი“, „ატვირთე“): every blue-violet colour of the
+      module's front-end files moved to the plum hue (260 places, 15 files; status / priority / department palette
+      lines untouched) - the colours are still written in each file, NOT shared variables (8.1 is not done); column
+      header = white box with a 4px bar in the column's colour, columns one neutral tint; new
+      `static/src/dropdowns/dropdowns.scss` (field lists and menus of the tasks apps as the Time Off rounded card, a
+      building badge in the departments list); date picker in plum, and its week-day header fixed (the empty
+      week-number header cell was shown, so the days stood one column off). Backup
+      `steelhouse_20261209_1046_before_task_flow_211_config_app.dump`, old files `task_flow_210_files_20261209_1046`;
+      `-u` clean, bundle `node --check` ok, looked at as `demo.manager` (board, home, form, both lists, calendar, approvals).
+- [ ] 8.2a The owner looks at the tasks part in the browser (Ctrl+Shift+R); real boards with cards were not looked at
+      (the demo users have no tasks). Video manuals and the user manual show the old colours.
 - [ ] 8.3 `steelhouse_hr`, `steelhouse_hr_tasks`, `steelhouse_elearning` (backend), later `steelhouse_access`: their local
       colour variables -> the shared palette, so a later change is made in one place. Time Off must look the same after it.
 - [ ] 8.4 Deploy: `steelhouse_task_flow` holds undeployed work (`task_edit_lock.py`, commit f87e3a6) - decide with the
       owner whether it goes out together. Look check by the owner on every app; video manuals differ by colour afterwards.
 Open: the font (owner picks from 2-3 samples); whether the top bar and the website (courses) take the same accent.
+
+## Milestone 11 — App „კონფიგურაცია“ for the main administrator only — live 2026-12-09, D-40
+- [x] 11.1 `deploy/setup_config_app.py` (`save`) on the live server: group, top menu „კონფიგურაცია“, ten configuration
+      menus moved under it. Checked with the menus each internal user really loads: only the administrator gets them.
+- [ ] 11.2 Tell HR / time off officers / course managers that their configuration menus are gone (D-40, consequences);
+      decide with the owner whether any of them joins the group.
+- [ ] 11.3 After any `-u` of project / hr / hr_holidays / website_slides / steelhouse_hr_tasks / mail / calendar: run
+      the script with `save` again. Milestone 9 („წვდომები“) may take this app over later.
 
 ## Milestone 9 — Access app „წვდომები“: roles, access by position for new employees — NOT approved yet
 Owner, 2026-12-08: a separate app where access is controlled and a new employee gets access too. Answers: managed by the
@@ -244,6 +263,9 @@ Owner, 2026-12-09: „იქნებ დადასტურებებში
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-09 (2): on the server - `steelhouse_task_flow` 19.0.1.211.0 (tasks part in the Time Off plum, dropdown lists, date picker; Milestone 8.2) and the app „კონფიგურაცია“ for the main administrator only (D-40, `deploy/setup_config_app.py`); backup `steelhouse_20261209_1046_before_task_flow_211_config_app.dump`; the mockup pages of `Docs/` are in git now (bd40dd6);
+next: owner looks at the boards / forms and at the new app in the browser; tell HR about the moved configuration menus (11.2);
+watch out: the server copy of `steelhouse_task_flow` still differs from git in 8 files (`task_edit_lock.py`, `task_step_assignees.py`, `project_rules.xml`, `task_chat.js`, `task_handover.js`, `main_only_actions.xml`, `__init__.py`, README) plus the teammate's `conf_role*` files - only the changed style files were copied; a changed scss file needs an Odoo restart to reach the browser.
 Last session 2026-12-09: on the server - `steelhouse_snow` 19.0.1.1.0 installed (D-38; backup `*_before_snow.dump`), the corrupted `login_brand.png` restored, app icon = the snow-covered logo; `steelhouse_task_flow` 19.0.1.209.0 (D-39, start request decided in „დადასტურებები“; backup `*_before_task_flow_209.dump`); training group 6: tasks SAL-0649 / SAL-0647 (test) with 4 steps (`deploy/setup_training_g6.py`), first step checked by სოფიკო ერაძე; Desktop files `მომხმარებლები და დასწრება.xlsx`, `ტრენინგი 6 - დასწრება.xlsx`; team page „შესათანხმებელი - ერთი სტილი და წვდომები“ (html / pdf / artifact). Committed (a2e1bc3, ba2ce08), merged with the team's 3 commits (their D-37 / Milestone 7 = quiz from Word; ours are D-38, D-39, Milestones 8 - 10) and pushed.
 next: owner looks at the snow, the icon and „დაწყების მოთხოვნები“ in the browser; Milestones 8 (one style) and 9 (access app) wait for the owner's approval; delete the „[ტრენინგი]“ tasks after the training;
 watch out: `deploy/setup_training_g5.py` / `g6.py` / `setup_training_sales.py` and the mockup pages in `Docs/` are not in git (employee names, big pictures); the test copy's first step (SAL-0646) is already done.

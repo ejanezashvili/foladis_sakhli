@@ -1,9 +1,9 @@
 // "კომპანიის კვირა" on "მთავარი" (project administrators only):
 // numbers across the top, then company boxes on the left and the personal dashboard on the right.
-$cw-ink: #1f1d2b;
-$cw-muted: #7a7790;
-$cw-line: #eeebf6;
-$cw-purple: #6b4fd8;
+$cw-ink: #2b1d27;
+$cw-muted: #907789;
+$cw-line: #f6ebf2;
+$cw-purple: #904d7e;
 $cw-green: #1f8a57;
 $cw-red: #d64550;
 $cw-yellow: #e0a12f;
@@ -19,7 +19,7 @@ $cw-orange: #f08a3c;
         padding: 14px;
         border-radius: 22px;
         background: #fff;
-        box-shadow: 0 6px 24px rgba(60, 40, 120, 0.06);
+        box-shadow: 0 6px 24px rgba(85, 46, 75, 0.06);
 
         @media (max-width: 1400px) {
             grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -47,7 +47,7 @@ $cw-orange: #f08a3c;
         margin-top: 6px;
         padding: 3px;
         border-radius: 10px;
-        background: #f1eef8;
+        background: #f7eff4;
 
         button {
             padding: 4px 12px;
@@ -61,7 +61,7 @@ $cw-orange: #f08a3c;
             &.active {
                 color: $cw-purple;
                 background: #fff;
-                box-shadow: 0 1px 4px rgba(40, 20, 80, 0.12);
+                box-shadow: 0 1px 4px rgba(68, 32, 58, 0.12);
             }
         }
     }
@@ -72,7 +72,7 @@ $cw-orange: #f08a3c;
         padding: 10px 14px;
         border-left: 4px solid $cw-line;
         border-radius: 14px;
-        background: #faf9fd;
+        background: #fcfafb;
 
         b {
             font-size: 1.75rem;
@@ -98,7 +98,7 @@ $cw-orange: #f08a3c;
     .o_sh_cw_up { color: $cw-green !important; }
     .o_sh_cw_down { color: $cw-red !important; }
     .o_sh_cw_redtxt { color: $cw-red !important; font-weight: 700; }
-    .o_sh_cw_mutedtxt { color: #c5c1d3; }
+    .o_sh_cw_mutedtxt { color: #d3c1ce; }
 
     // ---------- company (left, 2 columns) + personal (right)
     .o_sh_cw_layout {
@@ -194,7 +194,7 @@ $cw-orange: #f08a3c;
     .o_sh_cw_bar {
         height: 6px;
         border-radius: 999px;
-        background: #f1eef8;
+        background: #f7eff4;
 
         > div {
             height: 100%;
@@ -213,8 +213,8 @@ $cw-orange: #f08a3c;
         font-size: 12px;
         font-weight: 700;
         text-align: center;
-        color: #b4afc4;
-        background: #f3f1f8;
+        color: #ab86a1;
+        background: #f8f1f6;
 
         &.o_sh_cw_lvl_good { color: $cw-green; background: #e8f7ee; }
         &.o_sh_cw_lvl_mid { color: #b26a00; background: #fff4e0; }
@@ -274,7 +274,7 @@ $cw-orange: #f08a3c;
     .o_sh_cw_tag_late { color: $cw-red; background: #fdecec; }
     .o_sh_cw_tag_hold { color: #b26a00; background: #fff4e0; }
     .o_sh_cw_tag_review { color: #2f6fd6; background: #e8f0fe; }
-    .o_sh_cw_tag_return { color: $cw-purple; background: #f1eef8; }
+    .o_sh_cw_tag_return { color: $cw-purple; background: #f7eff4; }
 
     // ---------- deadlines + time off
     .o_sh_cw_bignum {
@@ -319,7 +319,7 @@ $cw-orange: #f08a3c;
         padding: 7px 12px;
         border-radius: 10px;
         font-size: 13px;
-        background: #f6f4fb;
+        background: #faf5f8;
 
         span { flex: 1; color: $cw-muted; }
         .fa { font-size: 11px; color: $cw-muted; }
@@ -353,6 +353,6 @@ $cw-orange: #f08a3c;
         font-size: 10px;
         font-weight: 600;
         color: $cw-purple;
-        background: #f1eef8;
+        background: #f7eff4;
     }
 }

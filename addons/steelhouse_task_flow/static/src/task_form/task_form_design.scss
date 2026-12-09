@@ -2,14 +2,14 @@
 // section titles with a purple bar, filled rounded fields, tabs with a purple mark,
 // stage bar as one rounded group. Look only - fields and rules are unchanged.
 // Same idea as the employee form (steelhouse_hr/static/src/employee_design), in purple.
-$sh-tp: #6f63a6;
-$sh-tp-soft: #efedf7;
-$sh-tp-dark: #5b5093;
-$sh-tp-page: #f6f6f8;
-$sh-tp-line: #eeedf3;
-$sh-tp-field: #f5f4f9;
-$sh-tp-muted: #6e6a7c;
-$sh-tp-text: #2b2838;
+$sh-tp: #714b67;
+$sh-tp-soft: #f7edf4;
+$sh-tp-dark: #79426a;
+$sh-tp-page: #f8f6f7;
+$sh-tp-line: #f3edf1;
+$sh-tp-field: #f9f4f7;
+$sh-tp-muted: #7c6a77;
+$sh-tp-text: #382834;
 
 .o_form_project_tasks {
     // ---------- page
@@ -22,8 +22,8 @@ $sh-tp-text: #2b2838;
         position: relative;
         border: 0 !important;
         border-radius: 18px;
-        background: linear-gradient(180deg, #faf9ff 0, #fff 150px);
-        box-shadow: 0 4px 18px rgba(40, 30, 80, 0.08);
+        background: linear-gradient(180deg, #fdfbfc 0, #fff 150px);
+        box-shadow: 0 4px 18px rgba(74, 36, 64, 0.08);
 
         &::before {
             content: "";
@@ -33,7 +33,7 @@ $sh-tp-text: #2b2838;
             right: 0;
             height: 5px;
             border-radius: 18px 18px 0 0;
-            background: linear-gradient(90deg, $sh-tp, #a79ad6);
+            background: linear-gradient(90deg, $sh-tp, #b678a5);
         }
     }
 
@@ -56,7 +56,7 @@ $sh-tp-text: #2b2838;
     .o_field_widget[name="sh_progress"] {
         padding: 8px 14px;
         border-radius: 12px;
-        background-color: #f3f2f7;
+        background-color: #f7f2f5;
     }
     .o_sh_priority select {
         border: 0 !important;
@@ -114,7 +114,7 @@ $sh-tp-text: #2b2838;
             &:focus {
                 border-color: $sh-tp !important;
                 background-color: #fff;
-                box-shadow: 0 0 0 3px rgba(111, 99, 166, 0.12);
+                box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.12);
             }
         }
     }
@@ -138,7 +138,7 @@ $sh-tp-text: #2b2838;
     // "საერთო ჩატი" button
     .o_widget_sh_task_chat_button .btn,
     .btn.btn-outline-primary:has(.fa-comments) {
-        border: 1px solid #d9d4ec !important;
+        border: 1px solid #ebd5e5 !important;
         border-radius: 10px;
         color: $sh-tp-dark;
         background-color: #fff;
@@ -168,9 +168,9 @@ $sh-tp-text: #2b2838;
     .o_field_widget[name="description"] .odoo-editor-editable {
         min-height: 90px;
         padding: 12px;
-        border: 1.5px dashed #dcd8ea;
+        border: 1.5px dashed #ead8e4;
         border-radius: 12px;
-        background-color: #fcfbfe;
+        background-color: #fdfcfd;
     }
 
     // ---------- chatter: rounded buttons, soft bubbles

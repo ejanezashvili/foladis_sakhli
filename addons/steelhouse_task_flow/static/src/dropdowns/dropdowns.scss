@@ -1,0 +1,103 @@
+// Dropdown lists of the tasks part (apps „დავალებების მართვა“, „რეპორტინგი“, „დადასტურებები“, „კონფიგურაცია“ (deploy/setup_config_app.py) and the task form
+// wherever it opens): the rounded card of the Time Off forms - soft shadow, rounded rows, the highlighted
+// row in soft plum, "Search more..." under a dashed line. Look only.
+// Same rules as steelhouse_hr/static/src/time_off_dashboard/leave_form_design.scss ("dropdown lists").
+$sh-dd-plum: #714b67;
+$sh-dd-soft: #f3eaf0;
+$sh-dd-muted: #8c838b;
+
+@mixin sh-dd-card {
+    padding: 8px;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(40, 20, 40, 0.16);
+}
+
+// ---------- field lists (departments, employees, projects, ...)
+.o_form_project_tasks .o-autocomplete--dropdown-menu,
+body:has(.o_menu_brand[data-menu-xmlid="project.menu_main_pm"]) .o-autocomplete--dropdown-menu,
+body:has(.o_menu_brand[data-menu-xmlid="project.menu_project_report"]) .o-autocomplete--dropdown-menu,
+body:has(.o_menu_brand[data-menu-xmlid="steelhouse_task_flow.menu_sh_approvals_root"]) .o-autocomplete--dropdown-menu,
+body:has(.o_menu_brand[data-menu-xmlid="__steelhouse__.menu_sh_config_root"]) .o-autocomplete--dropdown-menu {
+    @include sh-dd-card;
+
+    .o-autocomplete--dropdown-item .dropdown-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 2px 0;
+        padding: 9px 12px;
+        border-radius: 10px;
+        white-space: normal;
+
+        &.ui-state-active,
+        &:hover {
+            color: inherit;
+            background-color: $sh-dd-soft;
+        }
+    }
+
+    // "Search more..." with a search icon, below a dashed line
+    .o_m2o_dropdown_option_search_more .dropdown-item {
+        margin-top: 6px;
+        border-top: 1px dashed #ebe6ea;
+        border-radius: 0 0 10px 10px;
+        color: $sh-dd-muted;
+
+        &::before {
+            content: "\f002";
+            width: 28px;
+            font-family: FontAwesome;
+            text-align: center;
+        }
+    }
+}
+
+// departments list of the task form: a building badge before every department (solid when highlighted)
+.o_form_project_tasks .o_field_widget[name="sh_department_project_ids"] .o-autocomplete--dropdown-menu {
+    .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option) .dropdown-item {
+        &::before {
+            content: "\f0f7";
+            flex: 0 0 auto;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-family: FontAwesome;
+            font-size: 13px;
+            line-height: 30px;
+            text-align: center;
+            color: $sh-dd-plum;
+            background-color: $sh-dd-soft;
+        }
+        &.ui-state-active::before {
+            color: #fff;
+            background-color: $sh-dd-plum;
+        }
+    }
+}
+
+// ---------- menus (filters, group by, measures, the top menu lists)
+body:has(.o_menu_brand[data-menu-xmlid="project.menu_main_pm"]) .o-dropdown--menu,
+body:has(.o_menu_brand[data-menu-xmlid="project.menu_project_report"]) .o-dropdown--menu,
+body:has(.o_menu_brand[data-menu-xmlid="steelhouse_task_flow.menu_sh_approvals_root"]) .o-dropdown--menu,
+body:has(.o_menu_brand[data-menu-xmlid="__steelhouse__.menu_sh_config_root"]) .o-dropdown--menu {
+    @include sh-dd-card;
+
+    .dropdown-item,
+    .o_menu_item {
+        margin: 1px 0;
+        padding: 8px 12px;
+        border-radius: 10px;
+
+        &:hover,
+        &.focus,
+        &.active,
+        &.selected {
+            color: inherit;
+            background-color: $sh-dd-soft;
+        }
+    }
+    .dropdown-divider {
+        border-top-style: dashed;
+    }
+}

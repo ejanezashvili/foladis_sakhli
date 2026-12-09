@@ -487,3 +487,20 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   is told the reason and may ask again after an hour. Only the deciding person is notified.
 - Consequences: five new stored fields on `project.task` (`sh_start_request_state`, asker, decision user /
   date / reason); „▶ შემდეგის დაშვება“ on a held previous task (`task_hold.py`) stays as it is.
+
+## D-40 — App „კონფიგურაცია“: every app's configuration menu in one app, seen by the main administrator only
+- Date: 2026-12-09. Owner in chat: „კონფიგურაცია ატვირთე მხოლოდ ადმინზე, სხვა ვერავინ ვერ უნდა ხედავდეს“, „ცალკე
+  აპლიკაციაში უნდა იყოს ყველა კონფიგურაცია ერთად“, „მხოლოდ ერთი მომხმარებელი“. On the live server since 2026-12-09.
+- Context: the „კონფიგურაცია“ / „პარამეტრები“ menus sat inside each app and were shown to the managers of that app
+  (project managers, HR officers, time off officers, course managers).
+- Standard checked: a menu (`ir.ui.menu`) has a parent and groups - both are plain configuration; no code is needed.
+- Decision: configuration only, by `deploy/setup_config_app.py` (no module): a group „კონფიგურაცია (მხოლოდ
+  ადმინისტრატორი)“ whose only member is the main administrator (`base.user_admin`), a top menu „კონფიგურაცია“ for
+  that group, and ten configuration menus moved under it and named after their app (დავალებები, თანამშრომლები,
+  შვებულება, კადრები, კურსები, დისკუსია, კალენდარი, კონტაქტები, ვებსაიტი, ელფოსტით მარკეტინგი). The app „პარამეტრები“
+  (Settings) is not touched. The script has `rehearse` / `save` / `undo`; the old place of every menu is kept in the
+  system parameter `steelhouse.config_app`.
+- Consequences: HR, time off officers and course managers no longer have the menus of time off types, public
+  holidays, accrual plans, job positions, „კადრები -> პარამეტრები“, course groups - the administrator does it, or the
+  person is added to the group. Only the menus are hidden: access rights are unchanged, a direct link still opens.
+  An upgrade (`-u`) of a module that owns a moved menu puts it back - run the script with `save` again.
