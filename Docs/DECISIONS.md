@@ -552,6 +552,7 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Decision: `models/project_department_page.py` - with the context key `sh_dept_page` (both „დეპარტამენტები“ actions)
   `web_search_read` / `web_read_group` keep only the boards of `sh_see_department_all_ids` (D-42), and a board with no
   HR department (e.g. „კადრები“) when the user sees one of its tasks. Project administrators and „ყველა დავალებას
-  ხედავს“ see all. 19.0.1.215.0.
+  ხედავს“ see all. 19.0.1.215.0. 19.0.1.216.0: the page is also known by its domain (a browser that still held the
+  old action sent no context key and kept showing all 52).
 - Consequences: a task of another department where the employee takes part is found in „ჩემი დავალებები“ /
   „მთავარი დავალებები“, not through that department's card.
