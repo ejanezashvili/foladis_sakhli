@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>დავალებები შვებულებების სტილში</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:28px 32px 60px;font-family:"Segoe UI","Noto Sans Georgian",sans-serif;color:#2b2430;background:#ecebee}
+h1{margin:0 0 6px;font-size:24px}
+.lead{margin:0 0 14px;max-width:940px;color:#6b6470;font-size:14px;line-height:1.55}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 -32px 22px;padding:10px 32px;background:rgba(236,235,238,.94);backdrop-filter:blur(6px);font-size:13px;color:#6b6470}
+.sw{display:inline-flex;padding:3px;border-radius:999px;background:#e2dde1}
+.sw button{padding:6px 16px;border:0;border-radius:999px;font:inherit;font-size:13px;font-weight:600;color:#6b6470;background:none;cursor:pointer}
+.sw button.on{color:#fff;background:#714b67}
+section{margin:0 auto 30px;max-width:1500px;border-radius:18px;background:#fff;box-shadow:0 2px 12px rgba(40,20,40,.08);overflow:hidden}
+section>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #efecee}
+h2{margin:0;font-size:17px}
+.shot{padding:16px;background:#f6f5f7;text-align:center;overflow-x:auto}
+.shot img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 1px 6px rgba(40,20,40,.12)}
+.tag{margin-left:10px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#1f8a57;background:#e8f7ee}h3{margin:26px 0 12px;font-size:15px;color:#6b6470}.live{display:flex;justify-content:center;padding:26px 16px 30px;background:#f6f5f7;
+ --acc:#714b67;--soft:#f3eaf0;--ink:#2b2430;--mut:#8c838b}
+.live[data-v=now]{--acc:#4f4380;--soft:#efecf8;--ink:#1f2a44;--mut:#8a93a6}
+.pane{width:440px;max-width:100%;padding:22px 22px 26px;border-radius:16px;background:#fff;box-shadow:0 1px 6px rgba(40,20,40,.12);text-align:left;font-size:14px;color:var(--ink)}
+.lbl{margin:0 0 6px;font-size:13px;color:#6b6470}
+.fld{display:flex;align-items:center;gap:8px;min-height:40px;padding:5px 12px;border:1px solid var(--acc);border-radius:10px;background:#f6f4f7}
+.fld .caret{margin-left:auto;border:5px solid transparent;border-top-color:#6b6470;border-bottom:0}
+.fld .typed{border-right:1.5px solid var(--ink);padding-right:1px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#e9e2e7;font-size:13px}
+.live[data-v=now] .pill{background:#e4e1f1}
+.pill i{font-style:normal;color:#6b6470}
+.av{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;font-size:13px;font-weight:600;color:#fff}
+.dd{margin:6px 0 0;padding:8px;list-style:none;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(40,20,40,.16)}
+.dd li{display:flex;align-items:center;gap:12px;margin:2px 0;padding:9px 12px;border-radius:10px;cursor:default}
+.dd li:hover,.dd li.act{background:var(--soft)}
+.dd .ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:var(--acc);background:var(--soft)}
+.dd li.act .ic,.dd li:hover .ic{color:#fff;background:var(--acc)}
+.dd .ic svg{width:15px;height:15px;fill:currentColor}
+.dd li.more{margin-top:6px;border-top:1px dashed #ebe6ea;border-radius:0 0 10px 10px;color:var(--mut)}
+.dd li.more svg{width:14px;height:14px;margin:0 8px;fill:none;stroke:currentColor;stroke-width:2}
+.dd small{margin-left:auto;font-size:12px;color:var(--mut)}
+.live[data-v=now] .dd{padding:4px 0;border:1px solid #dee2e6;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.live[data-v=now] .dd li{gap:8px;margin:0;padding:5px 16px;border-radius:0}
+.live[data-v=now] .dd li:hover,.live[data-v=now] .dd li.act{background:#e9ecef}
+.live[data-v=now] .dd .ic,.live[data-v=now] .dd li.more svg,.live[data-v=now] .dd small{display:none}
+.live[data-v=now] .dd li.more{margin:0;border:0;color:#017e84}
+.cal{width:316px;margin:8px 0 0;padding:16px 16px 14px;border-radius:18px;background:#fff;box-shadow:0 18px 48px rgba(40,20,40,.2),0 2px 6px rgba(40,20,40,.08);color:var(--ink);font-variant-numeric:tabular-nums}
+.live[data-v=now] .cal{background:#fbfcfe}
+.cal .hd{display:flex;align-items:center;margin-bottom:8px;font-size:15px;font-weight:500}
+.cal .hd b{flex:1;text-align:center;font-weight:500}
+.cal .hd span{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;font-size:18px}
+.cal .hd span:hover{background:var(--soft)}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal .g em{padding:6px 0 8px;font-style:normal;font-size:12px;color:var(--mut)}
+.cal .g i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:12px;font-style:normal;font-size:13.5px;cursor:default}
+.cal .g i:hover{background:var(--soft)}
+.cal .g i.out{color:#c9c4c8}
+.cal .g i.today{font-weight:600;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cal .g i.sel{font-weight:600;color:#fff;background:var(--acc)}
+.note{margin:14px 0 0;font-size:12.5px;color:#8c838b;text-align:center}
+</style></head><body>
+<h1>დავალებები - შვებულებების სტილში</h1>
+<p class="lead">შვებულებების ნაწილი არ იცვლება - ქვემოთ ის ნიმუშადაა. იცვლება მხოლოდ დავალებების ნაწილი: მისი ლურჯ-იისფერი ხდება შვებულებების ქლიავისფერი, ხოლო დაფაზე სვეტის თავი აღარ არის მთლიანად ფერადი - თეთრია, ზემოთ წვრილი ფერადი ზოლით, როგორც შვებულებების ბარათი. არაფერი გადაადგილებულა; სტატუსების ფერები და ვადაგასულის წითელი იგივეა; ზედა ზოლი იგივეა.</p>
+<p class="lead">სურათები ნამდვილი ეკრანებიდანაა გაკეთებული კომპიუტერით და არა სისტემიდან, ამიტომ მიახლოებითია.</p>
+<h3>ნიმუში - შვებულებები, როგორც ახლაა</h3>
+<section><header><h2>შვებულებები - კალენდარი <span class="tag">არ იცვლება</span></h2></header><div class="shot"><img src="დავალებების ვიზუალი - შვებულებების სტილში/l01.png" alt="კალენდარი"></div></section>
+<section><header><h2>შვებულებები - მოთხოვნის ფანჯარა <span class="tag">არ იცვლება</span></h2></header><div class="shot"><img src="დავალებების ვიზუალი - შვებულებების სტილში/l16.png" alt="მოთხოვნის ფანჯარა"></div></section>
+
+<h3>დავალებები</h3>
+<div class="bar"><span>დავალებების ყველა ეკრანი ერთად:</span><div class="sw" id="all"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></div>
+<section class="t"><header><h2>1. ჩემი დავალებები - დაფა</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t04" src="დავალებების ვიზუალი - შვებულებების სტილში/t04_new.png" alt="ჩემი დავალებები - დაფა"></div></section>
+<section class="t"><header><h2>2. განყოფილების დაფა</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t27" src="დავალებების ვიზუალი - შვებულებების სტილში/t27_new.png" alt="განყოფილების დაფა"></div></section>
+<section class="t"><header><h2>3. „მთავარი“ გვერდი</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t03" src="დავალებების ვიზუალი - შვებულებების სტილში/t03_new.png" alt="„მთავარი“ გვერდი"></div></section>
+<section class="t"><header><h2>4. პროექტები / განყოფილებები</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t02" src="დავალებების ვიზუალი - შვებულებების სტილში/t02_new.png" alt="პროექტები / განყოფილებები"></div></section>
+<section class="t"><header><h2>5. დავალების ფორმა</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t08" src="დავალებების ვიზუალი - შვებულებების სტილში/t08_new.png" alt="დავალების ფორმა"></div></section>
+<section class="t"><header><h2>6. ფორმა თანმიმდევრობით</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t16" src="დავალებების ვიზუალი - შვებულებების სტილში/t16_new.png" alt="ფორმა თანმიმდევრობით"></div></section>
+<section class="t"><header><h2>7. ბარათი ნაბიჯებით</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t18" src="დავალებების ვიზუალი - შვებულებების სტილში/t18_new.png" alt="ბარათი ნაბიჯებით"></div></section>
+<section class="t"><header><h2>8. დადასტურებები</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t14" src="დავალებების ვიზუალი - შვებულებების სტილში/t14_new.png" alt="დადასტურებები"></div></section>
+<section class="t"><header><h2>9. დადასტურება - ერთი დავალება</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t15" src="დავალებების ვიზუალი - შვებულებების სტილში/t15_new.png" alt="დადასტურება - ერთი დავალება"></div></section>
+<section class="t"><header><h2>10. ფანჯარა (დიალოგი)</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="shot"><img data-n="t20" src="დავალებების ვიზუალი - შვებულებების სტილში/t20_new.png" alt="ფანჯარა (დიალოგი)"></div></section>
+
+<h3>ჩამოსაშლელი სიები და კალენდარი</h3>
+<p class="lead">იგივე სტილი ჩამოსაშლელ სიებშიც: სია იხსნება მომრგვალებულ თეთრ ბარათად რბილი ჩრდილით, მონიშნული სტრიქონი ღია ქლიავისფერია, ბოლოში „მეტის ძიება...“ წყვეტილი ხაზის ქვეშ - ზუსტად ისე, როგორც შვებულებების ფორმაშია. კალენდარში არჩეული დღე და „დღეს“ ლურჯ-იისფერის ნაცვლად ქლიავისფერია. ეს სამი ნიმუში სურათი არ არის - დახატულია პირდაპირ გვერდზე, ამიტომ მაუსის მიტანაზეც რეაგირებს.</p>
+<section class="t"><header><h2>11. ჩამოსაშლელი სია - დეპარტამენტები</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="live" data-v="new"><div class="pane"><p class="lbl">დეპარტამენტი</p><div class="fld"><span class="pill">ადმინისტრაცია <i>×</i></span><span class="typed"></span><span class="caret"></span></div><ul class="dd"><li class="act"><span class="ic"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H9.5v-3h-3v3H3zM5 3v2h2V3zm4 0v2h2V3zM5 6.5v2h2v-2zm4 0v2h2v-2z"/></svg></span>გაყიდვების განყოფილება</li><li><span class="ic"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H9.5v-3h-3v3H3zM5 3v2h2V3zm4 0v2h2V3zM5 6.5v2h2v-2zm4 0v2h2v-2z"/></svg></span>იურიდიული დეპარტამენტი</li><li><span class="ic"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H9.5v-3h-3v3H3zM5 3v2h2V3zm4 0v2h2V3zM5 6.5v2h2v-2zm4 0v2h2v-2z"/></svg></span>ფინანსების დეპარტამენტი / ანალიტიკა</li><li><span class="ic"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H9.5v-3h-3v3H3zM5 3v2h2V3zm4 0v2h2V3zM5 6.5v2h2v-2zm4 0v2h2v-2z"/></svg></span>ფინანსების დეპარტამენტი / ბუღალტერია</li><li><span class="ic"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H9.5v-3h-3v3H3zM5 3v2h2V3zm4 0v2h2V3zM5 6.5v2h2v-2zm4 0v2h2v-2z"/></svg></span>ბრენდმენეჯმენტის განყოფილება</li><li class="more"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>მეტის ძიება...</li></ul></div></div></section>
+<section class="t"><header><h2>12. ჩამოსაშლელი სია - თანამშრომლები</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="live" data-v="new"><div class="pane"><p class="lbl">მთავარი პასუხისმგებელი</p><div class="fld"><span class="av" style="background:#3d3aa8">მ</span>მარიამ პაპაშვილი<span class="caret"></span></div><ul class="dd"><li class="act"><span class="av" style="background:#3d3aa8">მ</span>მარიამ პაპაშვილი<small>ადმინისტრაცია</small></li><li><span class="av" style="background:#b5568a">ნ</span>ნინო ბერიძე<small>ადმინისტრაცია</small></li><li><span class="av" style="background:#2f7f86">ე</span>ელენე ითაშვილი<small>გაყიდვები</small></li><li><span class="av" style="background:#c0763a">ა</span>ანა ხაბულიანი<small>ფინანსები</small></li><li><span class="av" style="background:#5a8f4a">ნ</span>ნათია ენუქიძე<small>ფინანსები</small></li><li class="more"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>მეტის ძიება...</li></ul></div></div></section>
+<section class="t"><header><h2>13. კალენდარი (თარიღის არჩევა)</h2><div class="sw"><button data-v="new" class="on">ახალი</button><button data-v="now">ახლა</button></div></header>
+<div class="live" data-v="new"><div class="pane"><p class="lbl">ვადა</p><div class="fld">14.12.2026<span class="caret"></span></div><div class="cal"><div class="hd"><span>‹</span><b>დეკემბერი 2026</b><span>›</span></div><div class="g" id="calg"></div></div></div></div></section>
+
+<script>
+const D='დავალებების ვიზუალი - შვებულებების სტილში';
+(function(){const g=document.getElementById('calg');let h='';['ორშ','სამ','ოთხ','ხუთ','პარ','შაბ','კვი'].forEach(d=>h+='<em>'+d+'</em>');
+const first=new Date(2026,11,1),off=(first.getDay()+6)%7;
+for(let k=0;k<42;k++){const d=new Date(2026,11,1-off+k);if(k>=35&&d.getMonth()!==11)break;
+const c=d.getMonth()!==11?'out':d.getDate()===9?'today':d.getDate()===14?'sel':'';h+='<i class="'+c+'">'+d.getDate()+'</i>';}
+g.innerHTML=h;})();
+function set(sec,v){const img=sec.querySelector('img'),live=sec.querySelector('.live');if(img)img.src=D+'/'+img.dataset.n+'_'+v+'.png';if(live)live.dataset.v=v;sec.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+document.querySelectorAll('section .sw button').forEach(b=>b.addEventListener('click',()=>set(b.closest('section'),b.dataset.v)));
+document.querySelectorAll('#all button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#all button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section.t').forEach(s=>set(s,b.dataset.v));}));
+</script></body></html>

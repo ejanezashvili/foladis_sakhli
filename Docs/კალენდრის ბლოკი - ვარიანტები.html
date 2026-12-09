@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„ჩემი დავალებები კალენდარზე“ - ვარიანტები</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 60px; font-family: "Segoe UI", "Noto Sans Georgian", sans-serif; color: #2b2430; background: #ecebee; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .lead { margin: 0 0 26px; max-width: 920px; color: #6b6470; font-size: 14px; line-height: 1.5; }
+  section { margin-bottom: 34px; border-radius: 20px; background: #fff; box-shadow: 0 2px 12px rgba(40, 20, 40, .08); overflow: hidden; }
+  section > header { display: flex; align-items: baseline; gap: 14px; padding: 18px 24px 14px; border-bottom: 1px solid #efecee; }
+  section > header b { flex: 0 0 auto; padding: 3px 12px; border-radius: 999px; font-size: 13px; color: #fff; background: #714b67; }
+  section > header h2 { margin: 0; font-size: 18px; }
+  section > header p { margin: 0; font-size: 13px; color: #6b6470; }
+  .notes { margin: 0; padding: 12px 24px 16px 44px; font-size: 13px; line-height: 1.55; color: #4d4652; border-top: 1px solid #efecee; }
+  .stage { padding: 24px; background: #f6f5f8; }
+
+  /* the block itself */
+  .blk { padding: 22px 26px 24px; border-radius: 22px; background: #fff; box-shadow: 0 4px 18px rgba(40, 30, 60, .07); }
+  .blk-h { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+  .blk-h h3 { margin: 0; font-size: 19px; }
+  .bar1 { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 14px; }
+  .bar1 .ar { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; color: #5c5560; background: #f3f0f4; }
+  .bar1 .tdy { padding: 6px 16px; border-radius: 999px; font-weight: 600; color: #714b67; background: #f3ecf1; }
+  .bar1 .per { min-width: 190px; font-weight: 600; }
+  .sw { display: inline-flex; padding: 3px; border-radius: 999px; background: #f3f0f4; }
+  .sw span { padding: 5px 14px; border-radius: 999px; font-size: 13px; color: #5c5560; }
+  .sw span.on { font-weight: 600; color: #fff; background: #714b67; }
+  .where { display: grid; gap: 12px; }
+  .where .blk { padding: 14px 20px; }
+  .where .blk-h { margin: 0; }
+  .where h3 { font-size: 15px; font-weight: 600; color: #5c5560; }
+  .all { font-size: 13px; font-weight: 600; color: #714b67; }
+
+  .new { --s: #8f96a8; --sb: #eef0f4; } .prog { --s: #714b67; --sb: #f1e8ee; } .rev { --s: #e0912f; --sb: #fcf1e1; }
+  .done { --s: #1f8a57; --sb: #e6f5ec; } .late { --s: #d64550; --sb: #fdecee; }
+  .dot { display: inline-block; flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%; background: var(--s); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; color: var(--s); background: var(--sb); }
+  .red { color: #d64550; font-weight: 600; }
+  .muted { color: #8a828c; }
+
+  /* ---------- A: calm timeline */
+  .tl { border: 1px solid #efecee; border-radius: 14px; overflow: hidden; }
+  .tl-row { display: grid; grid-template-columns: 270px 1fr; border-top: 1px solid #f3f1f4; }
+  .tl-row:first-child { border-top: 0; }
+  .tl-lab { padding: 11px 14px; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-lab small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; color: #8a828c; }
+  .tl-track { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); min-height: 50px; }
+  .tl-track > i { border-left: 1px solid #f3f1f4; }
+  .tl-track > i.we { background: #faf9fb; }
+  .tl-track > i.td { background: #f7f0f5; }
+  .tl-head .tl-track { min-height: 0; }
+  .tl-head .tl-track > i { padding: 8px 0; font-style: normal; font-size: 12px; text-align: center; color: #8a828c; }
+  .tl-head .tl-track > i.td { font-weight: 700; color: #714b67; }
+  .tl-head .tl-lab { font-size: 12px; font-weight: 400; color: #8a828c; }
+  .bar { position: absolute; top: 13px; height: 24px; border-radius: 12px; background: var(--sb); overflow: hidden; }
+  .bar u { position: absolute; inset: 0 auto 0 0; border-radius: 12px; background: var(--s); }
+  .bar span { position: relative; display: block; padding: 0 10px; font-size: 11.5px; font-weight: 600; line-height: 24px; color: #fff; }
+  .bar.empty span { color: var(--s); }
+  .tail { position: absolute; top: 24px; height: 0; border-top: 2px dashed #e9a3a9; }
+  .badge { position: absolute; top: 14px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #fff; background: #d64550; transform: translateX(-50%); }
+  .badge.edge { transform: none; left: 8px; color: #d64550; background: #fdecee; }
+
+  /* ---------- B: week by days */
+  .latebox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; padding: 10px 14px; border-radius: 14px; background: #fdf3f4; }
+  .latebox b { margin-right: 4px; font-size: 13px; color: #d64550; }
+  .chip { display: block; margin-bottom: 6px; padding: 6px 9px; border-radius: 9px; border-left: 3px solid var(--s); font-size: 12.5px; font-weight: 600; line-height: 1.3; background: var(--sb); }
+  .chip small { display: block; font-size: 11px; font-weight: 400; color: #6b6470; }
+  .latebox .chip { margin: 0; background: #fff; }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .day { min-height: 190px; padding: 8px; border-radius: 14px; background: #f8f7f9; }
+  .day.we { background: #f3f1f4; }
+  .day.td { background: #f7f0f5; box-shadow: inset 0 0 0 2px #714b67; }
+  .day h4 { display: flex; align-items: baseline; gap: 6px; margin: 2px 2px 10px; font-size: 12px; font-weight: 400; color: #8a828c; }
+  .day h4 b { font-size: 18px; color: #2b2430; }
+  .day.td h4 b { color: #714b67; }
+
+  /* ---------- C: list by deadline */
+  .grp { margin-top: 16px; }
+  .grp:first-of-type { margin-top: 0; }
+  .grp > h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; }
+  .grp > h4 i { padding: 1px 8px; border-radius: 999px; font-style: normal; font-size: 11.5px; color: #5c5560; background: #f1eff2; }
+  .row { display: grid; grid-template-columns: 14px minmax(0, 1fr) 140px 110px 190px; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; font-size: 13.5px; }
+  .row:nth-child(even) { background: #faf9fb; }
+  .row .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .t small { margin-left: 8px; font-size: 12px; font-weight: 400; color: #8a828c; }
+  .mini { height: 6px; border-radius: 3px; background: #ece9ed; overflow: hidden; }
+  .mini u { display: block; height: 100%; border-radius: 3px; background: var(--s); }
+  .row .d { font-size: 12.5px; text-align: right; white-space: nowrap; }
+
+  /* ---------- D: summary */
+  .sum { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; }
+  .tiles { display: grid; gap: 10px; }
+  .tile { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: var(--sb); }
+  .tile b { font-size: 30px; line-height: 1; color: var(--s); }
+  .tile span { font-size: 13px; color: #4d4652; }
+  .strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+  .strip div { padding: 8px 0 9px; border-radius: 12px; font-size: 11.5px; text-align: center; color: #8a828c; background: #f8f7f9; }
+  .strip div b { display: block; font-size: 16px; color: #2b2430; }
+  .strip div.td { color: #fff; background: #714b67; }
+  .strip div.td b { color: #fff; }
+  .strip p { display: flex; justify-content: center; gap: 3px; height: 7px; margin: 6px 0 0; }
+  .strip p i { width: 7px; height: 7px; border-radius: 50%; background: var(--s); }
+</style>
+</head>
+<body>
+<h1>„ჩემი დავალებები კალენდარზე“ - ვარიანტები</h1>
+<p class="lead">„მთავარი“ გვერდის კალენდრის ბლოკის ოთხი სხვადასხვა სახე. ყველგან ერთი და იგივე სანიმუშო დავალებებია (კვირა 30.11 - 06.12.2026, „დღეს“ = ხუთშაბათი, 3 დეკემბერი), რომ მხოლოდ ვიზუალი შეადაროთ. ეს მხოლოდ ნახაზებია - სისტემაში ჯერ არაფერი შეცვლილა.</p>
+
+<section><header><b>0</b><h2>ერთი ზედა ზოლი ყველა კალენდარში</h2><p>ისრები, „დღეს“, პერიოდი და გადამრთველი დღე / კვირა / თვე / წელი - ყველგან ერთნაირი და ერთ ადგილას</p></header>
+<div class="stage"><div class="where" id="v0"></div></div>
+<ul class="notes"><li>დღეს დავალებების კალენდარში და შვებულებებში ეს ღილაკები სხვადასხვანაირად გამოიყურება და სხვადასხვა ადგილასაა (შვებულებებში - ჩამოსაშლელი „წელი“, დავალებებში - ცალკე ღილაკების ჯგუფი).</li><li>შეთავაზება: ერთი და იგივე ზოლი ყველა კალენდარში - დავალებებში, შვებულებებში და სხვაგანაც; ქვემოთ A - D ვარიანტებშიც ეს ზოლია.</li><li>დღეების სახეც ერთი იქნება: „დღეს“ - მუქი იისფერი, შაბათ-კვირა - ღია ნაცრისფერი, როგორც შვებულებების კალენდარში.</li></ul></section>
+
+<section><header><b>A</b><h2>მშვიდი ზოლები</h2><p>იგივე კვირის ხაზი, ოღონდ დაშტრიხვისა და წითელი ფონის გარეშე</p></header>
+<div class="stage"><div class="blk" id="vA"></div></div>
+<ul class="notes"><li>ზოლი დავალების სტატუსის ფერისაა და ვადაზე მთავრდება; შევსებული ნაწილი - შესრულების პროცენტი.</li><li>გადაცილება ჩანს წვრილი წყვეტილი ხაზით და პატარა წითელი ნიშნით („+2 დღე“), მთელი ხაზი წითლად აღარ იღებება.</li><li>სტატუსის ფილტრის შვიდი ღილაკის ნაცვლად ერთი ჩამოსაშლელი სია.</li></ul></section>
+
+<section><header><b>B</b><h2>კვირა დღეებად</h2><p>როგორც შვებულებების კალენდარი: შვიდი სვეტი, დავალება თავისი ვადის დღეს დევს</p></header>
+<div class="stage"><div class="blk" id="vB"></div></div>
+<ul class="notes"><li>ყოველი დავალება ერთხელ ჩანს - იმ დღეს, როცა ვადა აქვს; ზოლები საერთოდ არ არის.</li><li>ვადაგადაცილებულები ცალკე, ზედა ზოლშია და კვირის სურათს არ ფარავს.</li><li>არ ჩანს, რამდენ ხანს გრძელდება დავალება - მხოლოდ როდის უნდა დასრულდეს.</li></ul></section>
+
+<section><header><b>C</b><h2>სია ვადების მიხედვით</h2><p>კალენდრის ნაცვლად დაჯგუფებული სია: გადაცილებული, დღეს, ამ კვირაში</p></header>
+<div class="stage"><div class="blk" id="vC"></div></div>
+<ul class="notes"><li>ყველაზე ადვილად იკითხება და ტელეფონზეც კარგად ეტევა.</li><li>ჩანს სტატუსი, პროექტი, შესრულების პროცენტი და ვადა ერთ ხაზზე.</li><li>დროის ხაზი (რა როდის იწყება) აღარ ჩანს.</li></ul></section>
+
+<section><header><b>D</b><h2>მოკლე შეჯამება</h2><p>სამი რიცხვი, კვირის პატარა ზოლი და უახლოესი დავალებები</p></header>
+<div class="stage"><div class="blk" id="vD"></div></div>
+<ul class="notes"><li>„მთავარ“ გვერდზე ყველაზე ნაკლებ ადგილს იკავებს; დეტალური კალენდარი იხსნება ღილაკით „ყველა“.</li><li>კვირის ზოლზე წერტილები აჩვენებს, რომელ დღეს რამდენი ვადაა.</li><li>სრული სია და ფილტრები ამ ბლოკში არ არის.</li></ul></section>
+
+<script>
+const DAYS = [['ორშ', 30], ['სამ', 1], ['ოთხ', 2], ['ხუთ', 3], ['პარ', 4], ['შაბ', 5], ['კვ', 6]];
+const TODAY = 3, WE = [5, 6];
+const ST = { new: 'არ დაწყებული', prog: 'მიმდინარე', rev: 'შემოწმებაზე', done: 'დასრულებული' };
+// s / e = first day / deadline as a day index of this week (negative = before the week)
+const T = [
+  { t: 'ინტერნეტების გადასახადი', s: -12, e: -10, st: 'new', pr: 0, late: 13, dl: '20.11' },
+  { t: 'მომწოდებლის ინვოისის გადახდა', s: -4, e: -2, st: 'new', pr: 0, late: 5, dl: '28.11' },
+  { t: '[ნიმუში] დაცვის გრაფიკის შედგენა', s: 0, e: 1, st: 'prog', pr: 50, late: 2, dl: '01.12' },
+  { t: 'შეხვედრის ოქმის დაგზავნა', s: 0, e: 1, st: 'done', pr: 100, dl: '01.12' },
+  { t: 'ოფისის ინვენტარის აღწერა', s: 1, e: 3, st: 'rev', pr: 100, dl: '03.12' },
+  { t: 'იჯარის ხელშეკრულების განახლება', s: 0, e: 4, st: 'prog', pr: 30, dl: '04.12' },
+  { t: 'თვის ანგარიშის მომზადება', s: 4, e: 5, st: 'new', pr: 0, dl: '05.12' },
+  { t: 'ახალი თანამშრომლის მიღება', s: 3, e: 6, st: 'prog', pr: 10, dl: '06.12' },
+];
+const P = 'ადმინისტრაცია';
+const TOOLBAR = (on, per) => `<div class="bar1"><span class="ar">‹</span><span class="ar">›</span><span class="tdy">დღეს</span><span class="per">${per}</span>
+  <span class="sw">${['დღე', 'კვირა', 'თვე', 'წელი'].map((k) => `<span class="${k === on ? 'on' : ''}">${k}</span>`).join('')}</span></div>`;
+document.getElementById('v0').innerHTML = [['დავალებები - „მთავარი“ გვერდის კალენდარი', 'კვირა', '30.11.2026 - 06.12.2026'],
+  ['დავალებები - კალენდრის ხედი', 'თვე', 'დეკემბერი 2026'], ['შვებულებები - კალენდარი', 'წელი', '2026'], ['განყოფილების შვებულებები', 'თვე', 'დეკემბერი 2026']]
+  .map((r) => `<div class="blk"><div class="blk-h"><h3>${r[0]}</h3>${TOOLBAR(r[1], r[2])}</div></div>`).join('');
+const head = (extra) => `<div class="blk-h"><h3>ჩემი დავალებები კალენდარზე</h3>${extra || ''}
+  ${TOOLBAR('კვირა', '30.11.2026 - 06.12.2026')}<span class="all">ყველა ›</span></div>`;
+const cls = (i) => (i === TODAY ? 'td' : WE.includes(i) ? 'we' : '');
+const pct = (n) => (n / 7 * 100).toFixed(3) + '%';
+
+// A
+document.getElementById('vA').innerHTML = head('<span class="pill new" style="--s:#5c5560">სტატუსი: ღია დავალებები ▾</span>') +
+  '<div class="tl"><div class="tl-row tl-head"><div class="tl-lab">8 დავალება · <span class="red">3 გადაცილებული</span></div><div class="tl-track">' +
+  DAYS.map((d, i) => `<i class="${cls(i)}">${d[0]} ${d[1]}</i>`).join('') + '</div></div>' +
+  T.map((x) => {
+    const cells = DAYS.map((d, i) => `<i class="${cls(i)}"></i>`).join('');
+    let marks = '';
+    if (x.e >= 0) {
+      const s = Math.max(x.s, 0);
+      marks += `<div class="bar ${x.st}${x.pr ? '' : ' empty'}" style="left:calc(${pct(s)} + 6px);width:calc(${pct(x.e - s + 1)} - 12px)">` +
+        (x.pr ? `<u style="width:${Math.max(x.pr, 22)}%"></u>` : '') + `<span>${x.pr && x.st !== 'done' ? x.pr + '%' : ST[x.st]}</span></div>`;
+      if (x.late) marks += `<div class="tail" style="left:calc(${pct(x.e + 1)} - 4px);width:calc(${pct(TODAY - x.e - 0.5)} - 20px)"></div>` +
+        `<div class="badge" style="left:${pct(TODAY + 0.5)}">+${x.late} დღე</div>`;
+    } else {
+      marks += `<div class="badge edge">ვადა იყო ${x.dl} · ${x.late} დღით გადაცილებული</div>`;
+    }
+    return `<div class="tl-row"><div class="tl-lab">${x.t}<small>${P} · ვადა ${x.dl}</small></div><div class="tl-track">${cells}${marks}</div></div>`;
+  }).join('') + '</div>';
+
+// B
+const chip = (x, late) => `<span class="chip ${late ? 'late' : x.st}">${x.t}<small>${late ? x.late + ' დღით გადაცილებული' : ST[x.st] + (x.pr && x.st === 'prog' ? ' · ' + x.pr + '%' : '')}</small></span>`;
+document.getElementById('vB').innerHTML = head() +
+  `<div class="latebox"><b>ვადაგადაცილებული · 3</b>${T.filter((x) => x.late).map((x) => chip(x, true)).join('')}</div><div class="week">` +
+  DAYS.map((d, i) => `<div class="day ${cls(i)}"><h4><b>${d[1]}</b>${d[0]}</h4>${T.filter((x) => !x.late && x.e === i).map((x) => chip(x)).join('')}</div>`).join('') + '</div>';
+
+// C
+const row = (x) => `<div class="row ${x.late ? 'late' : x.st}"><span class="dot"></span><span class="t">${x.t}<small>${P}</small></span>
+  <span><span class="pill ${x.st}">${ST[x.st]}</span></span><span class="mini ${x.st}"><u style="width:${x.pr}%"></u></span>
+  <span class="d">${x.late ? `<span class="red">${x.late} დღით გადაცილებული</span>` : `<span class="muted">ვადა</span> ${x.dl}`}</span></div>`;
+const grp = (title, list, c) => list.length ? `<div class="grp"><h4 class="${c || ''}">${title}<i>${list.length}</i></h4>${list.map(row).join('')}</div>` : '';
+document.getElementById('vC').innerHTML = head() +
+  grp('<span class="red">ვადაგადაცილებული</span>', T.filter((x) => x.late)) +
+  grp('დღეს', T.filter((x) => !x.late && x.e === TODAY)) +
+  grp('ამ კვირაში', T.filter((x) => !x.late && x.e > TODAY)) +
+  grp('<span class="muted">დასრულებული ამ კვირაში</span>', T.filter((x) => !x.late && x.e < TODAY));
+
+// D
+const next = T.filter((x) => x.late || x.e >= TODAY).slice(0, 5);
+document.getElementById('vD').innerHTML = head() + '<div class="sum"><div class="tiles">' +
+  `<div class="tile late"><b>3</b><span>ვადაგადაცილებული</span></div><div class="tile prog"><b>1</b><span>ვადა დღეს</span></div><div class="tile new"><b>3</b><span>ვადა ამ კვირაში</span></div></div><div>` +
+  '<div class="strip">' + DAYS.map((d, i) => `<div class="${cls(i)}">${d[0]}<b>${d[1]}</b><p>${T.filter((x) => !x.late && x.e === i).map((x) => `<i class="${x.st}"></i>`).join('')}</p></div>`).join('') + '</div>' +
+  next.map(row).join('') + '</div></div>';
+</script>
+</body>
+</html>

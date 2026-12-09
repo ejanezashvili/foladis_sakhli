@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>დავალებების ვიზუალი - ვარიანტები</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 32px 60px; font-family: "Segoe UI", "Noto Sans Georgian", sans-serif; color: #2b2430; background: #ecebee; }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  .lead { margin: 0 0 26px; max-width: 900px; color: #6b6470; font-size: 14px; line-height: 1.5; }
+  section { margin-bottom: 34px; border-radius: 20px; background: #fff; box-shadow: 0 2px 12px rgba(40, 20, 40, .08); overflow: hidden; }
+  section > header { display: flex; align-items: baseline; gap: 14px; padding: 18px 24px 14px; border-bottom: 1px solid #efecee; }
+  section > header b { flex: 0 0 auto; padding: 3px 12px; border-radius: 999px; font-size: 13px; color: #fff; background: #714b67; }
+  section > header h2 { margin: 0; font-size: 18px; }
+  section > header p { margin: 0; font-size: 13px; color: #6b6470; }
+  .notes { margin: 0; padding: 12px 24px 16px 44px; font-size: 13px; line-height: 1.55; color: #4d4652; border-top: 1px solid #efecee; }
+  .stage { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 22px; padding: 22px 24px; background: var(--page); }
+  .cap { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9a929b; }
+
+  /* ---------- shared pieces */
+  .board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .card { position: relative; margin-bottom: 12px; padding: 12px 14px; background: #fff; }
+  .card .top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .num { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .title { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  .seg { display: flex; gap: 4px; margin: 9px 0 8px; }
+  .seg i { flex: 1; height: 6px; border-radius: 3px; background: #e7e4e8; }
+  .foot { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: #5c5560; }
+  .late { color: #d64550; font-weight: 600; }
+  .av { width: 26px; height: 26px; border-radius: 50%; font-size: 11px; font-weight: 700; line-height: 26px; text-align: center; color: #fff; }
+  .s-new { --s: #6c63d9; --sb: #eeedfb; } .s-prog { --s: #7d5ba6; --sb: #f1ebf7; } .s-rev { --s: #e0912f; --sb: #fcf1e1; }
+  .s-done { --s: #1f8a57; --sb: #e8f7ee; }
+  .pill { color: var(--s); background: var(--sb); }
+  .seg i.on { background: var(--s); }
+
+  .form { position: relative; padding: 20px 20px 18px; border-radius: 18px; background: #fff; box-shadow: 0 4px 18px rgba(40, 30, 60, .08); overflow: hidden; }
+  .form::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--strip); }
+  .form .fnum { display: inline-block; padding: 3px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--soft); }
+  .form h3 { margin: 10px 0 12px; font-size: 21px; line-height: 1.25; }
+  .steps { display: flex; margin-bottom: 14px; border-radius: 10px; overflow: hidden; font-size: 11.5px; font-weight: 600; }
+  .steps span { flex: 1; padding: 7px 4px; text-align: center; color: #7a727c; background: var(--field); border-right: 2px solid #fff; }
+  .steps span.cur { color: #fff; background: var(--accent); }
+  .fld { margin-bottom: 9px; }
+  .fld label { display: block; margin-bottom: 3px; font-size: 11.5px; color: var(--muted); }
+  .fld div { padding: 7px 11px; border-radius: 9px; font-size: 13px; background: var(--field); }
+  .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .btn { padding: 8px 16px; border: 0; font: inherit; font-size: 13px; font-weight: 600; border-radius: var(--btn-r); color: #fff; background: var(--accent); }
+  .btn.light { color: var(--accent); background: var(--soft); }
+  .sect { display: flex; align-items: center; gap: 8px; margin: 14px 0 8px; font-size: 13px; font-weight: 700; }
+  .sect::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--accent); }
+
+  /* ---------- 0: today */
+  .v0 { --page: #f6f6f8; --accent: #6f63a6; --soft: #efedf7; --field: #f5f4f9; --muted: #7a7790; --strip: linear-gradient(90deg, #6f63a6, #a79ad6); --btn-r: 8px; }
+  .v0 .col, .vA .col { padding: 8px 10px 4px; border-radius: 16px; background: #f1f0f6; }
+  .v0 .colh, .vA .colh { display: flex; align-items: center; gap: 8px; padding: 6px 4px 10px; font-size: 14px; font-weight: 600; }
+  .v0 .colh::before, .vA .colh::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--s); }
+  .v0 .colh em, .vA .colh em { margin-left: auto; font-style: normal; font-size: 12px; color: var(--muted); }
+  .v0 .card, .vA .card { border: 1px solid #e9e8ef; border-radius: 14px; box-shadow: 0 1px 3px rgba(30, 20, 60, .05); }
+  .v0 .card.over, .vA .card.over { border-left: 4px solid #d64550; }
+
+  /* ---------- A: colours only */
+  .vA { --page: #f6f5f7; --accent: #714b67; --soft: #f3eaf0; --field: #f6f4f7; --muted: #8c838b; --strip: linear-gradient(90deg, #714b67, #c58bb5); --btn-r: 999px; }
+  .vA .col { background: #efecef; }
+  .vA .card { border-color: #ebe6ea; }
+  .vA .s-new { --s: #714b67; --sb: #f3eaf0; } .vA .s-prog { --s: #9a5f8a; --sb: #f6ecf3; }
+
+  /* ---------- B: the time off look */
+  .vB { --page: #f6f5f7; --accent: #714b67; --soft: #f3eaf0; --field: #f6f4f7; --muted: #8c838b; --strip: linear-gradient(90deg, #714b67, #c58bb5); --btn-r: 999px; }
+  .vB .colh, .vC .colh { position: relative; margin-bottom: 22px; padding: 16px 18px 12px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgba(40, 20, 40, .07); overflow: hidden; font-size: 14px; font-weight: 600; }
+  .vB .colh::before, .vC .colh::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, #714b67, #a07895); }
+  .vB .colh em, .vC .colh em { display: block; margin-top: 2px; font-style: normal; font-size: 32px; font-weight: 700; line-height: 1.1; color: #714b67; }
+  .vB .colh small, .vC .colh small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .vB .card { margin-bottom: 22px; padding: 18px 16px 12px; border-left: 4px solid var(--s); border-radius: 14px; box-shadow: 0 2px 10px rgba(40, 20, 40, .07); }
+  .vB .card .pill { position: absolute; top: -11px; left: 14px; }
+  .vB .card.over { border-left-color: #d64550; }
+  .vB .card .top { justify-content: flex-end; margin: -6px 0 2px; }
+  .vB .seg { display: none; }
+  .vB .form h3::before { content: "✓"; display: inline-block; width: 34px; height: 34px; margin-right: 10px; border-radius: 10px; font-size: 17px; line-height: 34px; text-align: center; color: #fff; background: #714b67; vertical-align: 2px; }
+
+  /* ---------- C: mixed - time off shapes, status colours kept */
+  .vC { --page: #f6f5f7; --accent: #714b67; --soft: #f3eaf0; --field: #f6f4f7; --muted: #8c838b; --strip: linear-gradient(90deg, #714b67, #c58bb5); --btn-r: 999px; }
+  .vC .colh::before { background: var(--s); }
+  .vC .colh em { color: var(--s); }
+  .vC .colh { margin-bottom: 12px; }
+  .vC .card { border-radius: 14px; box-shadow: 0 2px 10px rgba(40, 20, 40, .07); }
+  .vC .card.over { border-left: 4px solid #d64550; }
+
+  @media (max-width: 900px) { .stage { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>დავალებების ნაწილის ვიზუალი - ვარიანტები</h1>
+<p class="lead">მიზანი: დავალებების დაფა და დავალების ფორმა იმავე სტილში იყოს, რაც „შვებულებებია“ (ქლიავისფერი, თბილი ნაცრისფერი ფონი, თეთრი ბარათები ფერადი ზოლით, მრგვალი ღილაკები). ქვემოთ ჯერ დღევანდელი სახეა, შემდეგ სამი ვარიანტი. ეს ნახატია და არა სისტემა - მონაცემები გამოგონილია, ველები და წესები არცერთ ვარიანტში არ იცვლება.</p>
+
+<!-- one block is repeated with a different class; the markup is the same so the variants are compared fairly -->
+<section class="v0">
+  <header><b>ახლა</b><h2>დღევანდელი სახე</h2><p>ლურჯ-იისფერი, ნაცრისფერი სვეტები, სტატუსის ფერადი ზოლი ბარათზე</p></header>
+  <div class="stage">
+    <div><p class="cap">დაფა</p><div class="board">
+      <div class="col s-new"><div class="colh">ახალი <em>4</em><small></small></div>
+        <div class="card s-new"><div class="top"><span class="pill">ახალი</span><span class="num">T-0412</span></div><div class="title">არმატურის შეკვეთა მე-3 ობიექტისთვის</div><div class="sub">მომარაგების განყოფილება</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span>12 დეკ.</span><span class="av" style="background:#3d8fd6">ნ</span></div></div>
+        <div class="card s-new over"><div class="top"><span class="pill">ახალი</span><span class="num">T-0398</span></div><div class="title">ხარჯთაღრიცხვის გადამოწმება</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span class="late">ვადა გასულია · 5 დეკ.</span><span class="av" style="background:#c2255c">მ</span></div></div>
+      </div>
+      <div class="col s-prog"><div class="colh">მიმდინარე <em>7</em><small></small></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0377</span></div><div class="title">ობიექტის დათვალიერება და ფოტოები</div><div class="sub">მშენებლობა · 2 ნაბიჯი 3-დან</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>10 დეკ.</span><span class="av" style="background:#2b9a4a">ვ</span></div></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0365</span></div><div class="title">ხელშეკრულების პროექტი მომწოდებელთან</div><div class="sub">იურიდიული</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>15 დეკ.</span><span class="av" style="background:#7d5ba6">ს</span></div></div>
+      </div>
+      <div class="col s-rev"><div class="colh">შემოწმებაზე <em>2</em><small></small></div>
+        <div class="card s-rev"><div class="top"><span class="pill">შემოწმებაზე</span><span class="num">T-0351</span></div><div class="title">თვის ანგარიში - ნოემბერი</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="foot"><span>9 დეკ.</span><span class="av" style="background:#e0912f">ე</span></div></div>
+      </div>
+    </div></div>
+    <div><p class="cap">დავალების ფორმა</p><div class="form">
+      <span class="fnum">T-0377</span><h3>ობიექტის დათვალიერება და ფოტოები</h3>
+      <div class="steps"><span>ახალი</span><span>მიღებული</span><span class="cur">მიმდინარე</span><span>შემოწმებაზე</span></div>
+      <div class="sect">ძირითადი</div>
+      <div class="fld"><label>შემსრულებელი</label><div>ვ. — მშენებლობის განყოფილება</div></div>
+      <div class="fld"><label>ბოლო ვადა</label><div>10.12.2026</div></div>
+      <div class="btns"><button class="btn">✔ შესრულებულია</button><button class="btn light">შეჩერება</button></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="vA">
+  <header><b>ვარიანტი A</b><h2>მხოლოდ ფერები</h2><p>განლაგება რჩება, იცვლება პალიტრა და ღილაკების ფორმა</p></header>
+  <div class="stage">
+    <div><p class="cap">დაფა</p><div class="board">
+      <div class="col s-new"><div class="colh">ახალი <em>4</em><small></small></div>
+        <div class="card s-new"><div class="top"><span class="pill">ახალი</span><span class="num">T-0412</span></div><div class="title">არმატურის შეკვეთა მე-3 ობიექტისთვის</div><div class="sub">მომარაგების განყოფილება</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span>12 დეკ.</span><span class="av" style="background:#3d8fd6">ნ</span></div></div>
+        <div class="card s-new over"><div class="top"><span class="pill">ახალი</span><span class="num">T-0398</span></div><div class="title">ხარჯთაღრიცხვის გადამოწმება</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span class="late">ვადა გასულია · 5 დეკ.</span><span class="av" style="background:#c2255c">მ</span></div></div>
+      </div>
+      <div class="col s-prog"><div class="colh">მიმდინარე <em>7</em><small></small></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0377</span></div><div class="title">ობიექტის დათვალიერება და ფოტოები</div><div class="sub">მშენებლობა · 2 ნაბიჯი 3-დან</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>10 დეკ.</span><span class="av" style="background:#2b9a4a">ვ</span></div></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0365</span></div><div class="title">ხელშეკრულების პროექტი მომწოდებელთან</div><div class="sub">იურიდიული</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>15 დეკ.</span><span class="av" style="background:#7d5ba6">ს</span></div></div>
+      </div>
+      <div class="col s-rev"><div class="colh">შემოწმებაზე <em>2</em><small></small></div>
+        <div class="card s-rev"><div class="top"><span class="pill">შემოწმებაზე</span><span class="num">T-0351</span></div><div class="title">თვის ანგარიში - ნოემბერი</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="foot"><span>9 დეკ.</span><span class="av" style="background:#e0912f">ე</span></div></div>
+      </div>
+    </div></div>
+    <div><p class="cap">დავალების ფორმა</p><div class="form">
+      <span class="fnum">T-0377</span><h3>ობიექტის დათვალიერება და ფოტოები</h3>
+      <div class="steps"><span>ახალი</span><span>მიღებული</span><span class="cur">მიმდინარე</span><span>შემოწმებაზე</span></div>
+      <div class="sect">ძირითადი</div>
+      <div class="fld"><label>შემსრულებელი</label><div>ვ. — მშენებლობის განყოფილება</div></div>
+      <div class="fld"><label>ბოლო ვადა</label><div>10.12.2026</div></div>
+      <div class="btns"><button class="btn">✔ შესრულებულია</button><button class="btn light">შეჩერება</button></div>
+    </div></div>
+  </div>
+  <ul class="notes"><li>ყველაზე მცირე ცვლილება: თანამშრომელი იმავე ადგილას ნახავს ყველაფერს, რასაც ტრენინგზე ასწავლეს; ვიდეო მანუალები ძალაში რჩება (ფერი განსხვავდება).</li><li>ლურჯ-იისფერი იცვლება შვებულებების ქლიავისფრით; ღილაკები მრგვალდება.</li><li>შვებულებებს მხოლოდ ფერით ემსგავსება, ფორმით - ნაკლებად.</li></ul>
+</section>
+
+<section class="vB">
+  <header><b>ვარიანტი B</b><h2>სრულად შვებულებების სახე</h2><p>სვეტის თავი - ბარათი დიდი რიცხვით; დავალება - ბარათი ფერადი კიდით და ზემოთ ამოწეული სტატუსით</p></header>
+  <div class="stage">
+    <div><p class="cap">დაფა</p><div class="board">
+      <div class="col s-new"><div class="colh">ახალი <em>4</em><small>დავალება</small></div>
+        <div class="card s-new"><div class="top"><span class="pill">ახალი</span><span class="num">T-0412</span></div><div class="title">არმატურის შეკვეთა მე-3 ობიექტისთვის</div><div class="sub">მომარაგების განყოფილება</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span>12 დეკ.</span><span class="av" style="background:#3d8fd6">ნ</span></div></div>
+        <div class="card s-new over"><div class="top"><span class="pill">ახალი</span><span class="num">T-0398</span></div><div class="title">ხარჯთაღრიცხვის გადამოწმება</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span class="late">ვადა გასულია · 5 დეკ.</span><span class="av" style="background:#c2255c">მ</span></div></div>
+      </div>
+      <div class="col s-prog"><div class="colh">მიმდინარე <em>7</em><small>დავალება</small></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0377</span></div><div class="title">ობიექტის დათვალიერება და ფოტოები</div><div class="sub">მშენებლობა · 2 ნაბიჯი 3-დან</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>10 დეკ.</span><span class="av" style="background:#2b9a4a">ვ</span></div></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0365</span></div><div class="title">ხელშეკრულების პროექტი მომწოდებელთან</div><div class="sub">იურიდიული</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>15 დეკ.</span><span class="av" style="background:#7d5ba6">ს</span></div></div>
+      </div>
+      <div class="col s-rev"><div class="colh">შემოწმებაზე <em>2</em><small>დავალება</small></div>
+        <div class="card s-rev"><div class="top"><span class="pill">შემოწმებაზე</span><span class="num">T-0351</span></div><div class="title">თვის ანგარიში - ნოემბერი</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="foot"><span>9 დეკ.</span><span class="av" style="background:#e0912f">ე</span></div></div>
+      </div>
+    </div></div>
+    <div><p class="cap">დავალების ფორმა</p><div class="form">
+      <span class="fnum">T-0377</span><h3>ობიექტის დათვალიერება და ფოტოები</h3>
+      <div class="steps"><span>ახალი</span><span>მიღებული</span><span class="cur">მიმდინარე</span><span>შემოწმებაზე</span></div>
+      <div class="sect">ძირითადი</div>
+      <div class="fld"><label>შემსრულებელი</label><div>ვ. — მშენებლობის განყოფილება</div></div>
+      <div class="fld"><label>ბოლო ვადა</label><div>10.12.2026</div></div>
+      <div class="btns"><button class="btn">✔ შესრულებულია</button><button class="btn light">შეჩერება</button></div>
+    </div></div>
+  </div>
+  <ul class="notes"><li>ყველაზე ახლოსაა „შვებულებებთან“: იგივე ბარათები, იგივე ფერადი კიდე და ზემოთ ამოწეული სტატუსი, რაც „ჩემს დასადასტურებელში“.</li><li>ბარათზე სტატუსების ფერადი ზოლი (4 მონაკვეთი) ქრება - სტატუსს კიდის ფერი და წარწერა აჩვენებს.</li><li>ყველაზე დიდი ცვლილება: ბარათებს შორის მანძილი იზრდება (ეკრანზე ცოტა ნაკლები ეტევა), ვიდეო მანუალები და სურათიანი ინსტრუქციები მოძველდება.</li></ul>
+</section>
+
+<section class="vC">
+  <header><b>ვარიანტი C</b><h2>შერეული</h2><p>შვებულებების ფორმები, მაგრამ სტატუსებს თავისი ფერები რჩება და ბარათი დღევანდელივით კომპაქტურია</p></header>
+  <div class="stage">
+    <div><p class="cap">დაფა</p><div class="board">
+      <div class="col s-new"><div class="colh">ახალი <em>4</em><small>დავალება</small></div>
+        <div class="card s-new"><div class="top"><span class="pill">ახალი</span><span class="num">T-0412</span></div><div class="title">არმატურის შეკვეთა მე-3 ობიექტისთვის</div><div class="sub">მომარაგების განყოფილება</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span>12 დეკ.</span><span class="av" style="background:#3d8fd6">ნ</span></div></div>
+        <div class="card s-new over"><div class="top"><span class="pill">ახალი</span><span class="num">T-0398</span></div><div class="title">ხარჯთაღრიცხვის გადამოწმება</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i></i><i></i><i></i></div><div class="foot"><span class="late">ვადა გასულია · 5 დეკ.</span><span class="av" style="background:#c2255c">მ</span></div></div>
+      </div>
+      <div class="col s-prog"><div class="colh">მიმდინარე <em>7</em><small>დავალება</small></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0377</span></div><div class="title">ობიექტის დათვალიერება და ფოტოები</div><div class="sub">მშენებლობა · 2 ნაბიჯი 3-დან</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>10 დეკ.</span><span class="av" style="background:#2b9a4a">ვ</span></div></div>
+        <div class="card s-prog"><div class="top"><span class="pill">მიმდინარე</span><span class="num">T-0365</span></div><div class="title">ხელშეკრულების პროექტი მომწოდებელთან</div><div class="sub">იურიდიული</div><div class="seg"><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="foot"><span>15 დეკ.</span><span class="av" style="background:#7d5ba6">ს</span></div></div>
+      </div>
+      <div class="col s-rev"><div class="colh">შემოწმებაზე <em>2</em><small>დავალება</small></div>
+        <div class="card s-rev"><div class="top"><span class="pill">შემოწმებაზე</span><span class="num">T-0351</span></div><div class="title">თვის ანგარიში - ნოემბერი</div><div class="sub">ფინანსები</div><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="foot"><span>9 დეკ.</span><span class="av" style="background:#e0912f">ე</span></div></div>
+      </div>
+    </div></div>
+    <div><p class="cap">დავალების ფორმა</p><div class="form">
+      <span class="fnum">T-0377</span><h3>ობიექტის დათვალიერება და ფოტოები</h3>
+      <div class="steps"><span>ახალი</span><span>მიღებული</span><span class="cur">მიმდინარე</span><span>შემოწმებაზე</span></div>
+      <div class="sect">ძირითადი</div>
+      <div class="fld"><label>შემსრულებელი</label><div>ვ. — მშენებლობის განყოფილება</div></div>
+      <div class="fld"><label>ბოლო ვადა</label><div>10.12.2026</div></div>
+      <div class="btns"><button class="btn">✔ შესრულებულია</button><button class="btn light">შეჩერება</button></div>
+    </div></div>
+  </div>
+  <ul class="notes"><li>სვეტის თავი ხდება შვებულებების ბარათი (ფერადი ზოლი, დიდი რიცხვი), ნაცრისფერი სვეტის ჩარჩო ქრება, ბარათებს ჩრდილი აქვს.</li><li>ბარათის შიგთავსი არ იცვლება - სტატუსების ზოლი და ყველა წარწერა ადგილზეა, ამიტომ მანუალები თითქმის ძალაშია.</li><li>ფორმა და ღილაკები ქლიავისფერია, როგორც A-ში.</li></ul>
+</section>
+</body>
+</html>

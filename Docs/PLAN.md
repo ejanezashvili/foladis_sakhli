@@ -170,6 +170,9 @@ website only; OCA `web_responsive` does not style apps.
       bundled in the module (proposal: Noto Sans Georgian, open licence) for the backend, the login page and the website.
 - [ ] 8.2 `steelhouse_task_flow`: accent colours -> the shared palette (9 scss files, ~50 places); board column header
       white with a thin coloured bar („დღეს“ red). Status colours and the overdue red stay.
+      Owner, 2026-12-09: the dropdown lists too (departments, employees) - the rounded card of the Time Off forms
+      (`leave_form_design.scss`, „dropdown lists“) - and the date picker (`date_picker.scss`) in plum instead of
+      blue-violet. Pictures: sections 11 - 13 of the same html.
 - [ ] 8.3 `steelhouse_hr`, `steelhouse_hr_tasks`, `steelhouse_elearning` (backend), later `steelhouse_access`: their local
       colour variables -> the shared palette, so a later change is made in one place. Time Off must look the same after it.
 - [ ] 8.4 Deploy: `steelhouse_task_flow` holds undeployed work (`task_edit_lock.py`, commit f87e3a6) - decide with the
