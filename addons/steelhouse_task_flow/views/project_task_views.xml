@@ -188,7 +188,10 @@
                         confirm-label="კი, დადასტურდეს" cancel-label="არა"
                         invisible="is_template or not project_id or sh_kind != 'review' or (uid not in reviewer_ids and not sh_is_admin)"/>
                 <span class="badge text-bg-success fs-6 px-3 py-2" invisible="sh_kind != 'done'">✔ შემოწმებულია</span>
-                <button name="action_sh_mark_done" type="object" string="✔ შესრულებულია" class="btn-success"
+                <!-- the colour tells the state: grey button = not done yet; light green label = done, waiting for the reviewer -->
+                <span class="badge fs-6 px-3 py-2 bg-success-subtle text-success-emphasis border border-success-subtle"
+                      invisible="sh_kind != 'review'">✔ შესრულებულია</span>
+                <button name="action_sh_mark_done" type="object" string="✔ შესრულებულია" class="btn-secondary"
                         confirm="დავალება გადავა შემოწმებაზე." confirm-title="დარწმუნებული ხარ?"
                         confirm-label="კი, შესრულდა" cancel-label="არა"
                         invisible="is_template or not project_id or uid not in user_ids or sh_kind not in ('accepted', 'in_progress', 'returned') or state == '04_waiting_normal' or sh_step_wait"/>
