@@ -1,0 +1,9 @@
+// The main colours of Odoo (D-41). The standard file declares them with !default, so the values set here win:
+// the top bar, primary buttons, links, focus and selection colours of every app follow.
+$o-community-color: #2f6aa8;
+$o-brand-odoo: #235291;      // the top bar
+$o-brand-primary: #2f6aa8;   // buttons, links, marks
+
+// One font everywhere: the bundled family first, the device fonts only as a fallback (emoji, rare scripts).
+$o-system-fonts: ("Noto Sans Georgian", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+$o-headings-font-family: $o-system-fonts;   // the standard puts "SF Pro Display" first - a different font on Apple devices

@@ -1,10 +1,10 @@
 // Configuration > Job positions: list rows as cards (briefcase badge), form in the new look. Look only.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 
 .o_action:has(.o_sh_job_list, .o_sh_job_form) .o_content {
     background-color: $sh-page;
@@ -30,7 +30,7 @@ $sh-text: #2b2430;
         border: 0 !important;
         border-radius: 18px;
         background: linear-gradient(180deg, #fbf3f7 0, #fff 140px);
-        box-shadow: 0 4px 18px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 4px 18px rgba(20, 29, 40, 0.08);
 
         &::before {
             content: "";
@@ -40,7 +40,7 @@ $sh-text: #2b2430;
             right: 0;
             height: 5px;
             border-radius: 18px 18px 0 0;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5);
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9);
         }
     }
 
@@ -65,7 +65,7 @@ $sh-text: #2b2430;
             text-align: center;
             color: $sh-plum;
             background-color: $sh-plum-soft;
-            box-shadow: 0 6px 16px rgba(113, 75, 103, 0.12);
+            box-shadow: 0 6px 16px rgba(47, 106, 168, 0.12);
         }
         > label,
         > .o_form_label {
@@ -85,7 +85,7 @@ $sh-text: #2b2430;
             border: 1px solid $sh-line !important;
             border-radius: 14px;
             font-size: 22px;
-            background-color: #f6f3f6;
+            background-color: #f2f4f7;
 
             &:focus {
                 border-color: $sh-plum !important;
@@ -152,7 +152,7 @@ $sh-text: #2b2430;
         padding: 8px 12px;
         border: 1px solid transparent !important;
         border-radius: 10px;
-        background-color: #f4f1f4;
+        background-color: #eff2f6;
 
         &:focus {
             border-color: $sh-plum !important;
@@ -168,7 +168,7 @@ $sh-text: #2b2430;
             align-items: center;
             padding: 2px 10px 2px 3px;
             border-radius: 999px;
-            background-color: #f4f1f4;
+            background-color: #eff2f6;
         }
         img {
             border-radius: 6px !important;

@@ -1,15 +1,15 @@
 // "შვებულების რეპორტი" page (leave_report.xml)
-$lr-ink: #1f1d2b;
-$lr-muted: #7a7790;
-$lr-line: #eeebf6;
-$lr-purple: #6b4fd8;
+$lr-ink: #19232f;
+$lr-muted: #68829f;
+$lr-line: #e8f0f9;
+$lr-purple: #5c95d6;
 $lr-green: #1f8a57;
 $lr-orange: #e07b28;
 $lr-red: #d64550;
 
 .o_sh_lr {
     height: 100%;
-    background: #f6f5fb;
+    background: #f4f8fc;
     color: $lr-ink;
 
     .o_sh_lr_scroll {
@@ -41,7 +41,7 @@ $lr-red: #d64550;
     .o_sh_lr_card {
         background: #fff;
         border-radius: 16px;
-        box-shadow: 0 4px 18px rgba(60, 40, 120, 0.06);
+        box-shadow: 0 4px 18px rgba(36, 86, 143, 0.06);
     }
     .o_sh_lr_filters {
         display: grid;
@@ -64,7 +64,7 @@ $lr-red: #d64550;
     .o_sh_lr_chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .o_sh_lr_chip {
         border: 1px solid $lr-line;
-        background: #faf9fd;
+        background: #f9fbfd;
         color: $lr-muted;
         border-radius: 999px;
         padding: 3px 12px;
@@ -74,7 +74,7 @@ $lr-red: #d64550;
         &.active.o_sh_lr_st_validate { background: $lr-green; }
         &.active.o_sh_lr_st_waiting { background: $lr-orange; }
         &.active.o_sh_lr_st_refuse { background: $lr-red; }
-        &.active.o_sh_lr_st_cancel { background: #8b88a0; }
+        &.active.o_sh_lr_st_cancel { background: #7a92ae; }
     }
 
     .o_sh_lr_tools {
@@ -91,7 +91,7 @@ $lr-red: #d64550;
         gap: 4px;
         padding: 4px;
         border-radius: 12px;
-        background: #ebe8f5;
+        background: #e5eef8;
         button {
             border: 0;
             background: none;
@@ -99,7 +99,7 @@ $lr-red: #d64550;
             padding: 6px 16px;
             font-weight: 600;
             color: $lr-muted;
-            &.active { background: #fff; color: $lr-purple; box-shadow: 0 1px 4px rgba(40, 20, 80, 0.12); }
+            &.active { background: #fff; color: $lr-purple; box-shadow: 0 1px 4px rgba(25, 48, 75, 0.12); }
         }
         &.o_sh_lr_seg_small button { padding: 4px 12px; font-size: 12px; }
     }
@@ -118,7 +118,7 @@ $lr-red: #d64550;
         border-radius: 14px;
         background: #fff;
         border-left: 4px solid $lr-line;
-        box-shadow: 0 4px 18px rgba(60, 40, 120, 0.05);
+        box-shadow: 0 4px 18px rgba(36, 86, 143, 0.05);
         b { font-size: 1.6rem; line-height: 1.2; }
         span { font-size: 12px; color: $lr-muted; }
         &.o_sh_lr_k_purple { border-left-color: $lr-purple; }
@@ -137,13 +137,13 @@ $lr-red: #d64550;
         .o_sh_lr_group { text-align: center; color: $lr-ink; border-left: 1px solid $lr-line; }
         .o_sh_lr_sub { text-align: center; }
         .o_sh_lr_first { text-align: left; position: sticky; left: 0; background: #fff; min-width: 210px; z-index: 1; }
-        .o_sh_lr_total { font-weight: 700; background: #f6f4fb; }
+        .o_sh_lr_total { font-weight: 700; background: #f3f7fc; }
         .o_sh_lr_val { color: $lr-purple; font-weight: 600; }
-        .o_sh_lr_row { cursor: pointer; &:hover td { background: #faf9fd; } }
-        tfoot td { font-weight: 700; background: #f6f4fb; border-bottom: 0; }
+        .o_sh_lr_row { cursor: pointer; &:hover td { background: #f9fbfd; } }
+        tfoot td { font-weight: 700; background: #f3f7fc; border-bottom: 0; }
         .o_sh_lr_empty { text-align: center; color: $lr-muted; padding: 24px; }
     }
-    .o_sh_lr_items > td { text-align: left; background: #fbfaff; padding: 6px 12px 10px 34px; }
+    .o_sh_lr_items > td { text-align: left; background: #fbfcfe; padding: 6px 12px 10px 34px; }
     .o_sh_lr_item {
         display: flex;
         flex-wrap: wrap;
@@ -168,7 +168,7 @@ $lr-red: #d64550;
         &.o_sh_lr_st_validate { color: $lr-green; background: #e8f7ee; }
         &.o_sh_lr_st_waiting { color: #b26a00; background: #fff4e0; }
         &.o_sh_lr_st_refuse { color: $lr-red; background: #fdecec; }
-        &.o_sh_lr_st_cancel { color: $lr-muted; background: #f1eef8; }
+        &.o_sh_lr_st_cancel { color: $lr-muted; background: #ecf3fa; }
     }
 }
 

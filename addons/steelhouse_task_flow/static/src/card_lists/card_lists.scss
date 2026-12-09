@@ -3,20 +3,20 @@
     margin-top: 4px;
     .o_sh_cl_btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .o_sh_cl_btn {
-        padding: 2px 8px; border: 1px solid #ebd5e5; border-radius: 8px; font-size: 0.78rem; line-height: 1.5;
-        color: #79426a; background: #fdfbfc;
-        &:hover { background: #f7edf4; }
-        &.o_sh_cl_on { color: #fff; background: #714b67; border-color: #714b67; }
+        padding: 2px 8px; border: 1px solid #cddff3; border-radius: 8px; font-size: 0.78rem; line-height: 1.5;
+        color: #2a65a8; background: #fafcfe;
+        &:hover { background: #eaf1fa; }
+        &.o_sh_cl_on { color: #fff; background: #2f6aa8; border-color: #2f6aa8; }
     }
-    .o_sh_cl_list { margin-top: 6px; padding-top: 4px; border-top: 1px dashed #eae1e7; }
+    .o_sh_cl_list { margin-top: 6px; padding-top: 4px; border-top: 1px dashed #dde5ee; }
     .o_sh_cl_item {
         display: flex; align-items: baseline; gap: 6px; padding: 2px 2px; border-radius: 5px;
         font-size: 0.8rem; cursor: pointer;
-        &:hover { background: #f9f2f7; }
+        &:hover { background: #f0f5fb; }
         // two-digit numbers (10, 11...) must stay on one line
-        .o_sh_cl_n { flex: none; min-width: 20px; white-space: nowrap; font-weight: 700; color: #714b67; font-variant-numeric: tabular-nums; }
+        .o_sh_cl_n { flex: none; min-width: 20px; white-space: nowrap; font-weight: 700; color: #2f6aa8; font-variant-numeric: tabular-nums; }
         .o_sh_cl_name { flex: 1 1 auto; min-width: 0; }
-        .o_sh_cl_st { flex: none; font-size: 0.72rem; color: #916585; }
+        .o_sh_cl_st { flex: none; font-size: 0.72rem; color: #5386c0; }
         // where the step stands
         .o_sh_cl_k_review { color: #b26a00; font-weight: 600; }
         .o_sh_cl_k_in_progress, .o_sh_cl_k_accepted { color: #2f6fb5; }

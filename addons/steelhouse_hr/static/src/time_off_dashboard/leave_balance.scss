@@ -1,8 +1,8 @@
 // Card-style lists ("Time off balance", "My requests"): rounded card rows,
 // icon badge before the type, pills for durations and statuses.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
 
 .o_list_renderer:has(.o_sh_card_list),
 .o_sh_card_list {
@@ -46,7 +46,7 @@ table.o_sh_card_list,
 
     tbody tr.o_data_row {
         background-color: #fff;
-        box-shadow: 0 1px 6px rgba(40, 20, 40, 0.06);
+        box-shadow: 0 1px 6px rgba(20, 29, 40, 0.06);
 
         > td {
             padding-top: 14px !important;
@@ -103,7 +103,7 @@ table.o_sh_card_list,
     padding: 3px 10px;
     border-radius: 999px;
     font-weight: 600;
-    background-color: #efedf0;
+    background-color: #eaeef3;
 }
 
 // status badges: soft colour with a dot
@@ -178,7 +178,7 @@ table.o_sh_card_list,
         content: "\2192";
         margin-right: 8px;
         font-weight: normal;
-        color: #b9b0b7;
+        color: #abb4be;
     }
 }
 
@@ -203,7 +203,7 @@ table.o_sh_card_list,
         content: "\2192";
         margin-right: 8px;
         font-weight: normal;
-        color: #b9b0b7;
+        color: #abb4be;
     }
     td.o_sh_schedule_pill > * {
         display: inline-block;
@@ -211,7 +211,7 @@ table.o_sh_card_list,
         border-radius: 999px;
         font-size: 12px;
         color: #6b6169;
-        background-color: #efedf0;
+        background-color: #eaeef3;
     }
     td.o_sh_schedule_pill input::placeholder {
         color: #6b6169;
@@ -223,7 +223,7 @@ table.o_sh_card_list,
 .o_sh_balance_list {
     tbody tr.o_group_header {
         background-color: #fff;
-        box-shadow: 0 1px 6px rgba(40, 20, 40, 0.06);
+        box-shadow: 0 1px 6px rgba(20, 29, 40, 0.06);
         cursor: pointer;
 
         > th,
@@ -244,7 +244,7 @@ table.o_sh_card_list,
         .o_group_name {
             font-size: 15px;
             font-weight: 700;
-            color: #2b2430;
+            color: #1d2937;
         }
         // number of types next to the name as a soft pill
         .o_group_name .o_group_count,
@@ -283,7 +283,7 @@ table.o_sh_card_list,
 
 // drag handle muted
 .o_sh_card_list td.o_handle_cell {
-    color: #c9c1c7;
+    color: #b6c4d3;
 }
 
 // "Time off balance": no buttons and no title in the control panel

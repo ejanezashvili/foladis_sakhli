@@ -1,14 +1,14 @@
 // Employee form (card): white rounded sheet with a plum strip, soft header, filled fields,
 // tabs with a plum mark, section titles with a plum bar, cards for org chart / resume.
 // Look only - fields, rules and settings are unchanged.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-plum-dark: #4b3a5a;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
-$sh-field-bg: #f6f4f7;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-plum-dark: #245081;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
+$sh-field-bg: #f3f5f8;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 $sh-green: #1f8a57;
 $sh-blue: #2f6fd6;
 $sh-blue-soft: #e8f0fe;
@@ -45,7 +45,7 @@ $sh-blue-soft: #e8f0fe;
         border: 0 !important;
         border-radius: 18px;
         background: linear-gradient(180deg, #fbf3f7 0, #fff 230px);
-        box-shadow: 0 4px 18px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 4px 18px rgba(20, 29, 40, 0.08);
 
         &::before {
             content: "";
@@ -55,7 +55,7 @@ $sh-blue-soft: #e8f0fe;
             right: 0;
             height: 5px;
             border-radius: 18px 18px 0 0;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5);
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9);
         }
     }
 
@@ -66,7 +66,7 @@ $sh-blue-soft: #e8f0fe;
         border: 0 !important;
         border-radius: 22px !important;
         object-fit: cover !important;
-        box-shadow: 0 8px 22px rgba(113, 75, 103, 0.25);
+        box-shadow: 0 8px 22px rgba(47, 106, 168, 0.25);
     }
 
     // new employee without a photo: dashed box with a camera, plum "+" button in the corner
@@ -76,9 +76,9 @@ $sh-blue-soft: #e8f0fe;
             position: relative;
             width: 128px;
             height: 128px;
-            border: 2px dashed #d9cdd5;
+            border: 2px dashed #c8d2de;
             border-radius: 22px;
-            background-color: #faf8fa;
+            background-color: #f7f9fb;
 
             &::before {
                 content: "\f030";
@@ -88,7 +88,7 @@ $sh-blue-soft: #e8f0fe;
                 transform: translate(-50%, -50%);
                 font-family: FontAwesome;
                 font-size: 34px;
-                color: #a99ca5;
+                color: #94a2b1;
             }
         }
         img {
@@ -113,7 +113,7 @@ $sh-blue-soft: #e8f0fe;
             border-radius: 9px !important;
             color: #fff !important;
             background-color: $sh-plum !important;
-            box-shadow: 0 3px 8px rgba(113, 75, 103, 0.35);
+            box-shadow: 0 3px 8px rgba(47, 106, 168, 0.35);
 
             .fa-pencil::before {
                 content: "\f067";
@@ -150,10 +150,10 @@ $sh-blue-soft: #e8f0fe;
             padding: 6px 12px;
             border-radius: 10px;
             font-size: 13px;
-            background-color: #f4f1f4;
+            background-color: #eff2f6;
 
             .fa {
-                color: #b3a8b0 !important;
+                color: #a1adba !important;
             }
             .o_field_widget {
                 width: 100% !important;
@@ -248,7 +248,7 @@ $sh-blue-soft: #e8f0fe;
             &:focus {
                 border-color: $sh-plum !important;
                 background-color: #fff;
-                box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.12);
+                box-shadow: 0 0 0 3px rgba(47, 106, 168, 0.12);
             }
         }
     }
@@ -266,8 +266,8 @@ $sh-blue-soft: #e8f0fe;
     // note: dashed box
     .o_field_widget[name="additional_note"] textarea {
         min-height: 80px;
-        border: 1.5px dashed #e2d7de !important;
-        background-color: #fbfafb;
+        border: 1.5px dashed #d3dce6 !important;
+        background-color: #f9fafc;
     }
 
     // usual work location: one small dashed card per weekday
@@ -286,10 +286,10 @@ $sh-blue-soft: #e8f0fe;
             align-items: center;
             margin: 0 !important;
             padding: 10px 8px;
-            border: 1.5px dashed #e4dbe1;
+            border: 1.5px dashed #d7dfe8;
             border-radius: 12px;
             text-align: center;
-            background-color: #fbfafb;
+            background-color: #f9fafc;
 
             .o_cell {
                 width: 100%;
@@ -312,7 +312,7 @@ $sh-blue-soft: #e8f0fe;
     #o_employee_org_chart .o_field_hr_org_chart {
         padding: 14px;
         border-radius: 14px;
-        background-color: #f4f1f4;
+        background-color: #eff2f6;
     }
     .o_org_chart_entry {
         margin-bottom: 10px;
@@ -320,7 +320,7 @@ $sh-blue-soft: #e8f0fe;
         border: 1px solid $sh-line;
         border-radius: 12px;
         background-color: #fff;
-        box-shadow: 0 1px 6px rgba(40, 20, 40, 0.05);
+        box-shadow: 0 1px 6px rgba(20, 29, 40, 0.05);
 
         .o_media_object {
             width: 34px !important;
@@ -340,7 +340,7 @@ $sh-blue-soft: #e8f0fe;
     }
     .o_org_chart_entry_self {
         border: 1.5px solid $sh-plum;
-        box-shadow: 0 4px 12px rgba(113, 75, 103, 0.15);
+        box-shadow: 0 4px 12px rgba(47, 106, 168, 0.15);
     }
 
     // ---------- resume: green dot on the line, every entry a white card, dashed "add" pill
@@ -354,7 +354,7 @@ $sh-blue-soft: #e8f0fe;
         border: 1px solid $sh-line;
         border-radius: 12px;
         background-color: #fff;
-        box-shadow: 0 1px 6px rgba(40, 20, 40, 0.05);
+        box-shadow: 0 1px 6px rgba(20, 29, 40, 0.05);
 
         .o_resume_line_dates {
             color: $sh-green;
@@ -366,11 +366,11 @@ $sh-blue-soft: #e8f0fe;
     }
     .o_field_resume_one2many .btn-secondary,
     .o_field_skills_one2many .btn-secondary {
-        border: 1.5px dashed #dcbfd2 !important;
+        border: 1.5px dashed #b3cce8 !important;
         border-radius: 10px;
         font-weight: 600;
         color: $sh-plum;
-        background-color: #fbf5f9;
+        background-color: #f4f8fc;
     }
     .o_field_skills_one2many .btn-primary,
     .o_field_skills_one2many .o_nocontent_help .btn {
@@ -381,20 +381,20 @@ $sh-blue-soft: #e8f0fe;
     }
     .o_group_skills .o_field_nocontent,
     .o_group_skills .o_view_nocontent {
-        border: 1.5px dashed #e2d7de;
+        border: 1.5px dashed #d3dce6;
         border-radius: 14px;
-        background-color: #fbfafb;
+        background-color: #f9fafc;
     }
 
     // ---------- file uploads: dashed plum pills
     .o_field_binary .o_select_file_button,
     .o_field_binary .btn,
     .o_field_work_permit_upload .btn {
-        border: 1.5px dashed #dcbfd2 !important;
+        border: 1.5px dashed #b3cce8 !important;
         border-radius: 10px;
         font-weight: 600;
         color: $sh-plum;
-        background-color: #fbf5f9;
+        background-color: #f4f8fc;
     }
 
     // ---------- payroll and settings accents
@@ -438,7 +438,7 @@ $sh-blue-soft: #e8f0fe;
         border: 0 !important;
         border-radius: 18px;
         background: linear-gradient(180deg, #fbf3f7 0, #fff 160px);
-        box-shadow: 0 4px 18px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 4px 18px rgba(20, 29, 40, 0.08);
 
         &::before {
             content: "";
@@ -448,7 +448,7 @@ $sh-blue-soft: #e8f0fe;
             right: 0;
             height: 5px;
             border-radius: 18px 18px 0 0;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5);
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9);
         }
     }
 
@@ -469,7 +469,7 @@ $sh-blue-soft: #e8f0fe;
             text-align: center;
             color: $sh-plum;
             background-color: $sh-plum-soft;
-            box-shadow: 0 6px 18px rgba(113, 75, 103, 0.12);
+            box-shadow: 0 6px 18px rgba(47, 106, 168, 0.12);
         }
         h1 {
             flex: 1 1 auto;
@@ -480,7 +480,7 @@ $sh-blue-soft: #e8f0fe;
             border: 1px solid $sh-line !important;
             border-radius: 14px;
             font-weight: 700;
-            background-color: #f6f3f6;
+            background-color: #f2f4f7;
 
             &:focus {
                 border-color: $sh-plum !important;
@@ -500,7 +500,7 @@ $sh-blue-soft: #e8f0fe;
             padding: 9px 12px;
             border: 1px solid $sh-line !important;
             border-radius: 10px;
-            background-color: #f6f3f6;
+            background-color: #f2f4f7;
 
             &:focus {
                 border-color: $sh-plum !important;
@@ -528,11 +528,11 @@ $sh-blue-soft: #e8f0fe;
             width: auto;
             min-width: 180px;
             padding-left: 36px !important;
-            border-color: #e8d6e1 !important;
+            border-color: #cfdeef !important;
             border-radius: 999px !important;
             font-weight: 600;
             color: $sh-plum;
-            background-color: #f7eef4 !important;
+            background-color: #ebf2fa !important;
         }
     }
 

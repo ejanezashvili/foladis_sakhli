@@ -1,6 +1,6 @@
 // Configuration > Departure reasons: card rows (narrower), exit badge in red / orange / blue by row. Look only.
 .o_action:has(.o_sh_departure_list) .o_content {
-    background-color: #f6f5f7;
+    background-color: #f4f6f8;
 }
 .o_sh_departure_list {
     max-width: 960px;
@@ -9,7 +9,7 @@
         vertical-align: middle;
     }
     td[name="name"] {
-        color: #2b2430;
+        color: #1d2937;
     }
     td.o_sh_type_cell::before {
         content: "\f08b";

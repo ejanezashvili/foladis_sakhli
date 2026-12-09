@@ -1,11 +1,11 @@
 // Employees > Configuration > Settings: white rounded cards per setting, switches on the right,
 // options as cards, apps list on the left as a card. Look only - no setting is changed.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 $sh-blue: #2f6fd6;
 
 body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
@@ -14,7 +14,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
     .o_action:has(.o_setting_container) .o_control_panel {
         .o_form_button_save {
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(113, 75, 103, 0.25);
+            box-shadow: 0 3px 10px rgba(47, 106, 168, 0.25);
         }
         .o_form_button_cancel {
             border: 1px solid $sh-line;
@@ -34,7 +34,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
             border: 0 !important;
             border-radius: 14px;
             background-color: #fff;
-            box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+            box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 
             .tab {
                 margin: 2px 0;
@@ -46,11 +46,11 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
                     width: 24px;
                     height: 24px;
                     border-radius: 7px;
-                    background-color: #f4f1f4 !important;
+                    background-color: #eff2f6 !important;
                     background-size: 16px !important;
                 }
                 &:hover {
-                    background-color: #faf7f9;
+                    background-color: #f6f8fb;
                 }
                 &.selected {
                     font-weight: 600;
@@ -117,7 +117,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
                 padding: 16px 64px 16px 18px !important;
                 border: 0 !important;
                 border-radius: 14px;
-                box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+                box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 
                 > .o_form_label,
                 > label.o_form_label {
@@ -147,8 +147,8 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
                     height: 1.4em;
                     margin: 0;
                     border-radius: 999px;
-                    border-color: #d9d3d8;
-                    background-color: #e9e5e8;
+                    border-color: #ccd5e0;
+                    background-color: #e1e7ed;
                     background-image: radial-gradient(circle, #fff 45%, transparent 47%);
                     background-position: left center;
                     background-size: 1.4em 1.4em;
@@ -179,7 +179,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
             padding: 10px 14px !important;
             border: 1px solid $sh-line;
             border-radius: 10px;
-            background-color: #f8f6f8;
+            background-color: #f5f7f9;
 
             .form-check-input {
                 float: none;
@@ -202,7 +202,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) {
                 padding: 8px 12px;
                 border: 1px solid transparent !important;
                 border-radius: 10px;
-                background-color: #f4f1f4;
+                background-color: #eff2f6;
 
                 &:focus {
                     border-color: $sh-plum !important;

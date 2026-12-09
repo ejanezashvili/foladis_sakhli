@@ -1,13 +1,13 @@
 // "My activities" list: rows as cards (red left edge when late, orange when due today),
 // type as a pill, deadline as a pill with a clock, actions as pill buttons. Look only.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-text: #2b2430;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-text: #1d2937;
 $sh-green: #1f8a57;
 $sh-red: #d64550;
 
 .o_action:has(.o_sh_activity_list) .o_content {
-    background-color: #f6f5f7;
+    background-color: #f4f6f8;
 }
 
 .o_sh_activity_list {
@@ -70,7 +70,7 @@ $sh-red: #d64550;
         background-color: #e8f7ee;
     }
     .o_sh_act_link_dash {
-        color: #c3bac0;
+        color: #b5bec8;
     }
     .o_sh_act_link_person {
         font-weight: 700;
@@ -87,7 +87,7 @@ $sh-red: #d64550;
         border-radius: 999px;
         font-size: 12.5px;
         font-weight: 600;
-        background-color: #f4f1f4;
+        background-color: #eff2f6;
 
         &::before {
             content: "\f017";
@@ -113,7 +113,7 @@ $sh-red: #d64550;
         align-items: center;
         gap: 6px;
         padding: 5px 12px !important;
-        border: 1px solid #eee8ec;
+        border: 1px solid #e6ebf0;
         border-radius: 10px;
         text-decoration: none;
         color: $sh-text !important;

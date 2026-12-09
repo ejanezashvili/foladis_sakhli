@@ -1,10 +1,10 @@
 // Configuration > Accrual plans: list rows as cards (unnamed plans greyed with a note), levels as a
 // pill; form as a card with a big title box, options as cards, a switch, dashed levels box. Look only.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
-$sh-text: #2b2430;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
+$sh-text: #1d2937;
 
 .o_action:has(.o_sh_accrual_list, .o_sh_accrual_plan_form) .o_content {
     background-color: $sh-page;
@@ -54,13 +54,13 @@ $sh-text: #2b2430;
             content: " ეტაპი";
         }
         &.text-muted {
-            color: #a99ca5 !important;
-            background-color: #f1eef1;
+            color: #94a2b1 !important;
+            background-color: #eceff3;
         }
     }
     td.o_sh_levels_cell.text-muted > span {
-        color: #a99ca5 !important;
-        background-color: #f1eef1;
+        color: #94a2b1 !important;
+        background-color: #eceff3;
     }
 }
 
@@ -74,7 +74,7 @@ $sh-text: #2b2430;
         border: 0 !important;
         border-radius: 18px;
         background-color: #fff;
-        box-shadow: 0 4px 18px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 4px 18px rgba(20, 29, 40, 0.08);
 
         &::before {
             content: "";
@@ -84,7 +84,7 @@ $sh-text: #2b2430;
             right: 0;
             height: 5px;
             border-radius: 18px 18px 0 0;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5);
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9);
         }
     }
 
@@ -106,7 +106,7 @@ $sh-text: #2b2430;
             border: 1px solid $sh-line !important;
             border-radius: 14px;
             font-size: 22px;
-            background-color: #f6f3f6;
+            background-color: #f2f4f7;
 
             &:focus {
                 border-color: $sh-plum !important;
@@ -175,7 +175,7 @@ $sh-text: #2b2430;
         padding: 10px 14px !important;
         border: 1px solid $sh-line;
         border-radius: 10px;
-        background-color: #f8f6f8;
+        background-color: #f5f7f9;
 
         .o_radio_input {
             flex: 0 0 auto;
@@ -203,8 +203,8 @@ $sh-text: #2b2430;
         height: 1.4em;
         margin: 0;
         border-radius: 999px;
-        border-color: #d9d3d8;
-        background-color: #e9e5e8;
+        border-color: #ccd5e0;
+        background-color: #e1e7ed;
         background-image: radial-gradient(circle, #fff 45%, transparent 47%);
         background-position: left center;
         background-size: 1.4em 1.4em;
@@ -222,9 +222,9 @@ $sh-text: #2b2430;
     // levels box: dashed, soft background; "create a milestone" as a plum pill with "+"
     .o_accrual_plan_levels {
         margin-top: 18px !important;
-        border: 1.5px dashed #e2d7de !important;
+        border: 1.5px dashed #d3dce6 !important;
         border-radius: 16px !important;
-        background: linear-gradient(180deg, #fbf8fa, #f6f3f6) !important;
+        background: linear-gradient(180deg, #f7f9fc, #f2f4f7) !important;
 
         .o_nocontent_help {
             .btn-primary {
@@ -233,7 +233,7 @@ $sh-text: #2b2430;
                 border-radius: 12px;
                 font-weight: 600;
                 background-color: $sh-plum;
-                box-shadow: 0 4px 12px rgba(113, 75, 103, 0.3);
+                box-shadow: 0 4px 12px rgba(47, 106, 168, 0.3);
 
                 &::before {
                     content: "+";

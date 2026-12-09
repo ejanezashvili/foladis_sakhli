@@ -1,9 +1,9 @@
 // Time off request and days (allocation) request forms, dialog or page:
 // soft filled inputs, pills, plum accents. Look only - fields and logic unchanged.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-field-bg: #f6f4f7;
-$sh-field-border: #ebe6ea;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-field-bg: #f3f5f8;
+$sh-field-border: #e3e8ee;
 $sh-muted: #8c838b;
 $sh-green: #1f8a57;
 $sh-green-soft: #e8f7ee;
@@ -13,20 +13,20 @@ $sh-green-soft: #e8f7ee;
     overflow: hidden;
     border: 0;
     border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(40, 20, 40, 0.18);
+    box-shadow: 0 12px 40px rgba(20, 29, 40, 0.18);
 
     // coloured bar on top
     &::before {
         content: "";
         display: block;
         height: 5px;
-        background: linear-gradient(90deg, $sh-plum, #c58bb5);
+        background: linear-gradient(90deg, $sh-plum, #5ba3d9);
     }
 
     .modal-header {
         align-items: center;
         padding: 18px 24px;
-        border-bottom: 1px solid #f0ecef;
+        border-bottom: 1px solid #eaeef2;
 
         .modal-title {
             display: flex;
@@ -59,8 +59,8 @@ $sh-green-soft: #e8f7ee;
 
     .modal-footer {
         padding: 14px 24px;
-        background-color: #faf8fa;
-        border-top: 1px solid #f0ecef;
+        background-color: #f7f9fb;
+        border-top: 1px solid #eaeef2;
         justify-content: flex-start;
 
         .btn {
@@ -71,7 +71,7 @@ $sh-green-soft: #e8f7ee;
         .btn-primary {
             border-color: $sh-plum;
             background-color: $sh-plum;
-            box-shadow: 0 3px 10px rgba(113, 75, 103, 0.3);
+            box-shadow: 0 3px 10px rgba(47, 106, 168, 0.3);
 
             &::before {
                 font-family: FontAwesome;
@@ -118,7 +118,7 @@ $sh-green-soft: #e8f7ee;
         &:focus {
             border-color: $sh-plum !important;
             background-color: #fff;
-            box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.12);
+            box-shadow: 0 0 0 3px rgba(47, 106, 168, 0.12);
         }
     }
 
@@ -202,11 +202,11 @@ $sh-green-soft: #e8f7ee;
     .o_field_many2many_binary .o_attach,
     .o_field_many2many_binary .btn {
         padding: 7px 16px;
-        border: 1px dashed #d9c6d3 !important;
+        border: 1px dashed #becee1 !important;
         border-radius: 10px;
         font-weight: 600;
         color: $sh-plum;
-        background-color: #fbf7fa;
+        background-color: #f5f9fd;
     }
 
     // "Deputies" section title with a plum mark
@@ -215,7 +215,7 @@ $sh-green-soft: #e8f7ee;
         padding-left: 12px;
         font-size: 14px;
         font-weight: 700;
-        color: #2b2430;
+        color: #1d2937;
 
         &::before {
             content: "";
@@ -240,12 +240,12 @@ $sh-green-soft: #e8f7ee;
             font-size: 12px;
             font-weight: 500;
             color: $sh-muted;
-            background-color: #faf8fa;
+            background-color: #f7f9fb;
         }
         .o_field_x2many_list_row_add a {
             display: inline-block;
             padding: 5px 14px;
-            border: 1px dashed #d9c6d3;
+            border: 1px dashed #becee1;
             border-radius: 10px;
             font-weight: 600;
             color: $sh-plum;
@@ -259,7 +259,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
     padding: 8px;
     border: 0;
     border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(40, 20, 40, 0.16);
+    box-shadow: 0 10px 30px rgba(20, 29, 40, 0.16);
 
     .o-autocomplete--dropdown-item .dropdown-item {
         display: flex;
@@ -280,7 +280,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
     // "Search more..." with a search icon, below a dashed line
     .o_m2o_dropdown_option_search_more .dropdown-item {
         margin-top: 6px;
-        border-top: 1px dashed #ebe6ea;
+        border-top: 1px dashed #e3e8ee;
         border-radius: 0 0 10px 10px;
         color: $sh-muted;
 
@@ -369,7 +369,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
     padding: 8px;
     border: 0;
     border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(40, 20, 40, 0.16);
+    box-shadow: 0 10px 30px rgba(20, 29, 40, 0.16);
 
     .dropdown-item,
     .o_menu_item {
@@ -394,14 +394,14 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
 // switches in plum, section titles with a plum mark (style only)
 .o_sh_type_form {
     .o_form_sheet_bg {
-        background-color: #f6f5f7;
+        background-color: #f4f6f8;
     }
     .o_form_sheet {
         position: relative;
         overflow: hidden;
         border: 0 !important;
         border-radius: 18px;
-        box-shadow: 0 4px 18px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 4px 18px rgba(20, 29, 40, 0.08);
 
         &::before {
             content: "";
@@ -410,7 +410,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
             left: 0;
             right: 0;
             height: 5px;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5);
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9);
         }
     }
 
@@ -434,7 +434,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
         }
         label {
             font-weight: 500;
-            color: #2b2430;
+            color: #1d2937;
         }
     }
     .o_field_radio .o_horizontal {
@@ -451,7 +451,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
 
             &:has(input:checked) {
                 background-color: #fff;
-                box-shadow: 0 1px 4px rgba(40, 20, 40, 0.1);
+                box-shadow: 0 1px 4px rgba(20, 29, 40, 0.1);
             }
         }
     }
@@ -479,8 +479,8 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
             width: 2.4em;
             height: 1.3em;
             border-radius: 999px;
-            border-color: #d9d3d8;
-            background-color: #e9e5e8;
+            border-color: #ccd5e0;
+            background-color: #e1e7ed;
             background-image: radial-gradient(circle, #fff 45%, transparent 47%);
             background-position: left center;
             background-size: 1.3em 1.3em;
@@ -500,7 +500,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
     .o_wrap_label label {
         font-size: 12.5px;
         font-weight: 600;
-        color: #2b2430;
+        color: #1d2937;
     }
 
     // name: small plum label above, thin line below
@@ -517,7 +517,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
 
         .o_field_widget[name="name"] input {
             border-color: transparent !important;
-            background-color: #f3f1f4;
+            background-color: #eff2f6;
         }
     }
 
@@ -554,12 +554,12 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
             padding: 0 !important;
             border: 1px solid $sh-field-border;
             border-radius: 12px;
-            background-color: #f6f4f7;
+            background-color: #f3f5f8;
 
             &:has(input:checked) {
                 border-color: $sh-plum;
                 background-color: $sh-plum-soft;
-                box-shadow: 0 2px 8px rgba(113, 75, 103, 0.18);
+                box-shadow: 0 2px 8px rgba(47, 106, 168, 0.18);
             }
         }
         .o_radio_input {
@@ -609,7 +609,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
             height: 16px;
             margin: 0 !important;
             padding: 0 !important;
-            border: 1px solid #c9c1c7 !important;
+            border: 1px solid #b6c4d3 !important;
             border-radius: 50% !important;
             background-color: #fff;
         }
@@ -621,7 +621,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
         label {
             margin: 0;
             font-weight: 500;
-            color: #2b2430;
+            color: #1d2937;
             cursor: pointer;
         }
 
@@ -689,7 +689,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
             &:focus {
                 border-color: $sh-plum !important;
                 background-color: #fff;
-                box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.12);
+                box-shadow: 0 0 0 3px rgba(47, 106, 168, 0.12);
             }
         }
         > select,
@@ -761,7 +761,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
             width: 16px;
             height: 16px;
             margin: 0 !important;
-            border: 1px solid #c9c1c7;
+            border: 1px solid #b6c4d3;
             border-radius: 50%;
             background-color: #fff;
         }
@@ -774,7 +774,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o-
         > label {
             margin: 0;
             font-weight: 600;
-            color: #2b2430;
+            color: #1d2937;
         }
 
         &:has(> .o_radio_input:checked) {
@@ -798,7 +798,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o_
     height: 18px;
     min-width: 0;
     padding: 0;
-    border: 1.5px solid #b9afb6 !important;
+    border: 1.5px solid #a9b3bf !important;
     border-radius: 5px;
     background-color: #fff;
     cursor: pointer;
@@ -808,6 +808,6 @@ body:has(.o_menu_brand[data-menu-xmlid="hr_holidays.menu_hr_holidays_root"]) .o_
         background-color: $sh-plum;
     }
     &:focus {
-        box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.15);
+        box-shadow: 0 0 0 3px rgba(47, 106, 168, 0.15);
     }
 }

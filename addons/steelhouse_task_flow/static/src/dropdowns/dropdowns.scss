@@ -1,16 +1,16 @@
-// Dropdown lists of the tasks part (apps „დავალებების მართვა“, „რეპორტინგი“, „დადასტურებები“, „კონფიგურაცია“ (deploy/setup_config_app.py) and the task form
+// Dropdown lists of the tasks part (apps „დავალებების მართვა“, „რეპორტინგი“, „დადასტურებები“, „კალენდარი“, „კონფიგურაცია“ (deploy/setup_config_app.py) and the task form
 // wherever it opens): the rounded card of the Time Off forms - soft shadow, rounded rows, the highlighted
 // row in soft plum, "Search more..." under a dashed line. Look only.
 // Same rules as steelhouse_hr/static/src/time_off_dashboard/leave_form_design.scss ("dropdown lists").
-$sh-dd-plum: #714b67;
-$sh-dd-soft: #f3eaf0;
+$sh-dd-plum: #2f6aa8;
+$sh-dd-soft: #e8f0f8;
 $sh-dd-muted: #8c838b;
 
 @mixin sh-dd-card {
     padding: 8px;
     border: 0;
     border-radius: 14px;
-    box-shadow: 0 10px 30px rgba(40, 20, 40, 0.16);
+    box-shadow: 0 10px 30px rgba(20, 29, 40, 0.16);
 }
 
 // ---------- field lists (departments, employees, projects, ...)
@@ -18,6 +18,7 @@ $sh-dd-muted: #8c838b;
 body:has(.o_menu_brand[data-menu-xmlid="project.menu_main_pm"]) .o-autocomplete--dropdown-menu,
 body:has(.o_menu_brand[data-menu-xmlid="project.menu_project_report"]) .o-autocomplete--dropdown-menu,
 body:has(.o_menu_brand[data-menu-xmlid="steelhouse_task_flow.menu_sh_approvals_root"]) .o-autocomplete--dropdown-menu,
+body:has(.o_menu_brand[data-menu-xmlid="calendar.mail_menu_calendar"]) .o-autocomplete--dropdown-menu,
 body:has(.o_menu_brand[data-menu-xmlid="__steelhouse__.menu_sh_config_root"]) .o-autocomplete--dropdown-menu {
     @include sh-dd-card;
 
@@ -40,7 +41,7 @@ body:has(.o_menu_brand[data-menu-xmlid="__steelhouse__.menu_sh_config_root"]) .o
     // "Search more..." with a search icon, below a dashed line
     .o_m2o_dropdown_option_search_more .dropdown-item {
         margin-top: 6px;
-        border-top: 1px dashed #ebe6ea;
+        border-top: 1px dashed #e3e8ee;
         border-radius: 0 0 10px 10px;
         color: $sh-dd-muted;
 
@@ -80,6 +81,7 @@ body:has(.o_menu_brand[data-menu-xmlid="__steelhouse__.menu_sh_config_root"]) .o
 body:has(.o_menu_brand[data-menu-xmlid="project.menu_main_pm"]) .o-dropdown--menu,
 body:has(.o_menu_brand[data-menu-xmlid="project.menu_project_report"]) .o-dropdown--menu,
 body:has(.o_menu_brand[data-menu-xmlid="steelhouse_task_flow.menu_sh_approvals_root"]) .o-dropdown--menu,
+body:has(.o_menu_brand[data-menu-xmlid="calendar.mail_menu_calendar"]) .o-dropdown--menu,
 body:has(.o_menu_brand[data-menu-xmlid="__steelhouse__.menu_sh_config_root"]) .o-dropdown--menu {
     @include sh-dd-card;
 

@@ -1,5 +1,5 @@
 $sh-line: #ababb1;
-$sh-frame: #4b3a5a;
+$sh-frame: #245081;
 
 .o_sh_tree {
     // Cards of one level. "dense" lets the cards after an opened one fill its row,
@@ -48,7 +48,7 @@ $sh-frame: #4b3a5a;
         padding: 14px;
         border: 2px solid $sh-frame;
         border-radius: 6px;
-        background-color: rgba(75, 58, 90, 0.05);
+        background-color: rgba(36, 80, 129, 0.05);
 
         // Arrow pointing at the opened card.
         &:before {

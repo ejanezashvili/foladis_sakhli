@@ -1,31 +1,31 @@
 // Courses website look from the owner's visuals (ვიზუალი/kursebi_vizualebi_v2, k01-k10; Milestone 5).
 // Only the eLearning pages (body.o_wslides_body) - the rest of the website keeps its style.
 
-$o-sh-violet: #6f63a6;
-$o-sh-violet-dark: #5b5093;
-$o-sh-violet-soft: #efedf7;
-$o-sh-band: linear-gradient(100deg, #4b2fc0 0%, #6d45d9 45%, #a866e6 100%);
-$o-sh-page: #f6f6fa;
-$o-sh-border: #e9e8f1;
-$o-sh-text: #1f1d2b;
-$o-sh-muted: #757389;
+$o-sh-violet: #5490d4;
+$o-sh-violet-dark: #337acb;
+$o-sh-violet-soft: #eaf1fa;
+$o-sh-band: linear-gradient(100deg, #3d81cf 0%, #5c95d6 45%, #5c95d6 100%);
+$o-sh-page: #f4f8fc;
+$o-sh-border: #e4ecf5;
+$o-sh-text: #19232f;
+$o-sh-muted: #667c96;
 $o-sh-radius: 16px;
-$o-sh-shadow: 0 1px 2px rgba(31, 29, 43, .04), 0 6px 20px rgba(31, 29, 43, .05);
+$o-sh-shadow: 0 1px 2px rgba(25, 35, 47, .04), 0 6px 20px rgba(25, 35, 47, .05);
 
 // course cover gradients by the standard colour index (0 = no colour = violet)
 $o-sh-covers: (
-    0: (#7562a8, #b9b0d8),
+    0: (#5591d5, #a1c2e7),
     1: (#d9474f, #f19a98),
     2: (#e85d22, #f4a67d),
     3: (#e0a10b, #f5d27a),
     4: (#2f86dd, #8fc2f0),
-    5: (#5b3d8f, #a58cd0),
+    5: (#2e6eb7, #5c95d6),
     6: (#e0675c, #f6b3a4),
     7: (#14928c, #79d1c6),
-    8: (#2e4a9e, #8ea3dd),
+    8: (#2e6eb7, #8ea3dd),
     9: (#b8327c, #ec95c3),
     10: (#2f9a55, #8fd6a4),
-    11: (#7b3fc4, #c39af0),
+    11: (#4f8dd3, #a2c3e8),
 );
 
 @each $index, $pair in $o-sh-covers {
@@ -52,7 +52,7 @@ $o-sh-covers: (
         height: 150px;
         border-radius: $o-sh-radius;
         border: 3px solid rgba(255, 255, 255, .45);
-        box-shadow: 0 14px 30px rgba(60, 40, 140, .25);
+        box-shadow: 0 14px 30px rgba(40, 97, 161, .25);
     }
     &.o_sh_cover_big > .fa {
         font-size: 64px;
@@ -98,7 +98,7 @@ $o-sh-covers: (
         border-radius: 6px;
     }
     .progress {
-        background-color: #e9e8f1;
+        background-color: #e4ecf5;
         border-radius: 999px;
         .progress-bar {
             background-color: $o-sh-violet;
@@ -159,7 +159,7 @@ $o-sh-covers: (
         transition: transform .15s ease, box-shadow .15s ease;
         &:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(31, 29, 43, .10);
+            box-shadow: 0 10px 28px rgba(25, 35, 47, .10);
         }
         .card-title {
             font-weight: 700;
@@ -170,7 +170,7 @@ $o-sh-covers: (
             color: $o-sh-muted;
         }
         .card-footer {
-            background: #fafafd;
+            background: #f9fbfe;
             border-top: 1px solid $o-sh-border;
             color: $o-sh-muted;
         }
@@ -237,17 +237,17 @@ $o-sh-covers: (
                 color: $o-sh-text;
             }
             input::placeholder {
-                color: #a3a1b5;
+                color: #96aac0;
             }
             .btn, .fa-search, .oi-search {
-                color: #a3a1b5 !important;
+                color: #96aac0 !important;
             }
         }
     }
     .o_wslides_course_pict {
         border-radius: $o-sh-radius;
         border: 3px solid rgba(255, 255, 255, .45);
-        box-shadow: 0 14px 30px rgba(60, 40, 140, .25);
+        box-shadow: 0 14px 30px rgba(40, 97, 161, .25);
         object-fit: cover;
     }
 
@@ -335,7 +335,7 @@ $o-sh-covers: (
             min-height: 58px;
             background: #fff !important;
             &:not(:last-child) {
-                border-bottom: 1px solid #f0eff6 !important;
+                border-bottom: 1px solid #ecf2f9 !important;
             }
             a.o_wslides_js_slides_list_slide_link {
                 color: $o-sh-text;
@@ -345,7 +345,7 @@ $o-sh-covers: (
                 border-left: 0 !important;
             }
             .text-danger {
-                color: #b9b7c8 !important;
+                color: #b0becf !important;
             }
             .text-primary {
                 color: $o-sh-violet !important;
@@ -393,7 +393,7 @@ $o-sh-covers: (
         overflow: hidden;
         box-shadow: $o-sh-shadow;
         .card-footer {
-            background: #fafafd !important;
+            background: #f9fbfe !important;
             border-top: 1px solid $o-sh-border;
         }
     }

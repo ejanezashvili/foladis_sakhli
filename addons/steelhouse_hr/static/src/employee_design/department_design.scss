@@ -1,10 +1,10 @@
 // Departments: list, cards and org chart in the new look. Look only - data unchanged.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 
 .o_action:has(.o_sh_dept_list, .o_sh_dept_kanban, .o_sh_dept_tree) .o_content {
     background-color: $sh-page;
@@ -30,7 +30,7 @@ $sh-text: #2b2430;
         border-radius: 999px;
         font-weight: 700;
         color: $sh-text;
-        background-color: #f1eef1;
+        background-color: #eceff3;
 
         &::before {
             content: "\f0c0";
@@ -61,16 +61,16 @@ $sh-text: #2b2430;
 .o_sh_dept_kanban .o_kanban_record:not(.o_kanban_ghost) {
     padding: 14px 16px !important;
     border: 1px solid transparent !important;
-    border-top: 3px solid #e8d3e1 !important;
+    border-top: 3px solid #cbdcf0 !important;
     border-radius: 16px;
     background-color: #fff;
-    box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+    box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 
     &::after {
         display: none !important;
     }
     &:hover {
-        border-color: #e2d5de !important;
+        border-color: #d0dbe7 !important;
         border-top-color: $sh-plum !important;
     }
 
@@ -151,7 +151,7 @@ $sh-text: #2b2430;
             font-size: 12.5px;
             font-weight: 600;
             color: $sh-text !important;
-            background-color: #f4f1f4 !important;
+            background-color: #eff2f6 !important;
             box-shadow: none !important;
         }
         img {
@@ -163,7 +163,7 @@ $sh-text: #2b2430;
     .o_sh_no_head {
         margin-top: 10px;
         font-size: 12.5px;
-        color: #b9afb6;
+        color: #a9b3bf;
     }
 
     // "N employees": plum pill with a people icon; grey outline when nobody is there
@@ -185,7 +185,7 @@ $sh-text: #2b2430;
         }
         &.o_sh_zero {
             border: 1px solid $sh-line;
-            color: #b9afb6;
+            color: #a9b3bf;
             background-color: #fff;
         }
     }
@@ -220,11 +220,11 @@ $sh-text: #2b2430;
         border: 1px solid $sh-line !important;
         border-radius: 12px !important;
         background-color: #fff;
-        box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07) !important;
+        box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07) !important;
     }
     .o_sh_tree_card_open .o_hierarchy_node {
         border: 1.5px solid $sh-plum !important;
-        box-shadow: 0 6px 18px rgba(113, 75, 103, 0.18) !important;
+        box-shadow: 0 6px 18px rgba(47, 106, 168, 0.18) !important;
     }
 
     // header: building badge + name on white, a thin line below (no coloured strip)
@@ -294,7 +294,7 @@ $sh-text: #2b2430;
             background-color: rgba(255, 255, 255, 0.85);
         }
         &.btn-secondary {
-            border: 1px solid #ead8e3;
+            border: 1px solid #d1e0f1;
             color: $sh-plum;
             background-color: $sh-plum-soft;
         }
@@ -315,16 +315,16 @@ $sh-text: #2b2430;
             padding: 32px 16px 16px;
             border-radius: 18px;
             background-color: #fff;
-            box-shadow: 0 2px 14px rgba(40, 20, 40, 0.07);
+            box-shadow: 0 2px 14px rgba(20, 29, 40, 0.07);
         }
     }
 
     // nested frames: dashed pink instead of the dark border
     .o_sh_tree_frame {
         padding-top: 30px;
-        border: 1.5px dashed #dcbfd2;
+        border: 1.5px dashed #b3cce8;
         border-radius: 14px;
-        background-color: #fbf5f9;
+        background-color: #f4f8fc;
 
         &:before {
             display: none;
@@ -348,14 +348,14 @@ $sh-text: #2b2430;
     .o_sh_tree_frame > .o_sh_team_label {
         color: $sh-text;
         background-color: #fff;
-        border: 1px solid #e2cbd9;
+        border: 1px solid #c2d5eb;
     }
 
     // positions inside a unit: same white card; "vacant" as an orange pill
     .o_sh_position {
         border: 1px solid $sh-line;
         border-radius: 12px;
-        box-shadow: 0 2px 10px rgba(40, 20, 40, 0.06);
+        box-shadow: 0 2px 10px rgba(20, 29, 40, 0.06);
 
         .o_sh_position_title {
             padding: 10px 12px;

@@ -1,10 +1,10 @@
 // Configuration > Work schedules: list and form in the new look. Look only - schedule data unchanged.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 $sh-blue: #2f6fd6;
 $sh-blue-soft: #e8f0fe;
 
@@ -28,11 +28,11 @@ $sh-blue-soft: #e8f0fe;
         .o_progress {
             height: 8px;
             border-radius: 999px;
-            background-color: #efe9ee;
+            background-color: #e7ecf1;
         }
         .bg-primary {
             border-radius: 999px;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5) !important;
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9) !important;
         }
         .o_progressbar_value {
             font-weight: 600;
@@ -60,7 +60,7 @@ $sh-blue-soft: #e8f0fe;
         border: 0 !important;
         border-radius: 18px;
         background: linear-gradient(180deg, #fbf3f7 0, #fff 120px);
-        box-shadow: 0 4px 18px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 4px 18px rgba(20, 29, 40, 0.08);
 
         &::before {
             content: "";
@@ -70,7 +70,7 @@ $sh-blue-soft: #e8f0fe;
             right: 0;
             height: 5px;
             border-radius: 18px 18px 0 0;
-            background: linear-gradient(90deg, $sh-plum, #c58bb5);
+            background: linear-gradient(90deg, $sh-plum, #5ba3d9);
         }
     }
 
@@ -94,7 +94,7 @@ $sh-blue-soft: #e8f0fe;
             text-align: center;
             color: #fff;
             background-color: $sh-plum;
-            box-shadow: 0 6px 16px rgba(113, 75, 103, 0.3);
+            box-shadow: 0 6px 16px rgba(47, 106, 168, 0.3);
         }
         h1 {
             flex: 1 1 auto;
@@ -119,7 +119,7 @@ $sh-blue-soft: #e8f0fe;
             gap: 4px;
             padding: 4px;
             border-radius: 12px;
-            background-color: #f4f1f4;
+            background-color: #eff2f6;
         }
         .o_radio_item {
             display: flex;
@@ -139,7 +139,7 @@ $sh-blue-soft: #e8f0fe;
             }
             &:has(.o_radio_input:checked) {
                 background-color: #fff;
-                box-shadow: 0 1px 4px rgba(40, 20, 40, 0.12);
+                box-shadow: 0 1px 4px rgba(20, 29, 40, 0.12);
             }
         }
     }
@@ -151,9 +151,9 @@ $sh-blue-soft: #e8f0fe;
         width: 2.6em;
         height: 1.4em;
         padding: 0 !important;
-        border: 1px solid #d9d3d8 !important;
+        border: 1px solid #ccd5e0 !important;
         border-radius: 999px !important;
-        background-color: #e9e5e8;
+        background-color: #e1e7ed;
 
         > i {
             visibility: hidden;
@@ -190,7 +190,7 @@ $sh-blue-soft: #e8f0fe;
         font-weight: 700;
         text-align: center;
         color: $sh-plum;
-        background-color: #f6f3f6;
+        background-color: #f2f4f7;
     }
     [name="resource_working_hours"] .o_cell > div,
     [name="flex_details"] .o_cell > div {
@@ -215,7 +215,7 @@ $sh-blue-soft: #e8f0fe;
         border: 0 !important;
         border-radius: 999px;
         font-weight: 600;
-        background-color: #f1eef1;
+        background-color: #eceff3;
     }
     .o_field_widget[name="tz"] select {
         width: auto;
@@ -262,7 +262,7 @@ $sh-blue-soft: #e8f0fe;
             padding: 6px 14px;
             border: 1px solid $sh-line;
             border-radius: 10px;
-            background-color: #faf8fa;
+            background-color: #f7f9fb;
 
             .o_form_label {
                 font-size: 12px;
@@ -291,7 +291,7 @@ $sh-blue-soft: #e8f0fe;
             font-size: 12px;
             font-weight: 500;
             color: $sh-muted;
-            background-color: #faf8fa;
+            background-color: #f7f9fb;
         }
         td[name="dayofweek"] > span {
             display: inline-block;
@@ -299,7 +299,7 @@ $sh-blue-soft: #e8f0fe;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600;
-            background-color: #f1eef1;
+            background-color: #eceff3;
         }
         td[name="day_period"] span[raw-value] {
             display: inline-flex;
@@ -342,13 +342,13 @@ $sh-blue-soft: #e8f0fe;
         .o_field_x2many_list_row_add a {
             display: inline-block;
             padding: 5px 14px;
-            border: 1px dashed #d9c6d3;
+            border: 1px dashed #becee1;
             border-radius: 10px;
             font-weight: 600;
             color: $sh-plum;
         }
         td.o_handle_cell {
-            color: #c9c1c7;
+            color: #b6c4d3;
         }
     }
 }

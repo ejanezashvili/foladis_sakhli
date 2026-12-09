@@ -1,9 +1,9 @@
 // "დადასტურებები": the reviewer's queue (outside) and the review page of one task (inside)
-$ap-ink: #2b1d27;
-$ap-muted: #6b5365;
-$ap-purple: #603455;
-$ap-line: #eedfe9;
-$ap-ground: #f8f3f6;
+$ap-ink: #19232f;
+$ap-muted: #475d77;
+$ap-purple: #215085;
+$ap-line: #d9e6f4;
+$ap-ground: #f1f5fa;
 $ap-green: #1b6b36;
 $ap-red: #a8123e;
 
@@ -32,22 +32,22 @@ $ap-red: #a8123e;
         i { position: absolute; left: 14px; top: 14px; color: $ap-muted; }
     }
     .o_sh_ap_search {
-        width: 100%; height: 44px; padding: 0 14px 0 40px; border: 1px solid #e3d2de; border-radius: 12px;
+        width: 100%; height: 44px; padding: 0 14px 0 40px; border: 1px solid #cbd9ea; border-radius: 12px;
         background: #fff; color: $ap-ink;
         &:focus { outline: 2px solid $ap-purple; outline-offset: 1px; }
     }
     .o_sh_ap_tabs {
-        display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: #f2e6ee; border-radius: 14px;
+        display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: #e1ebf7; border-radius: 14px;
         align-self: flex-start; max-width: 100%;
     }
     .o_sh_ap_tab {
         min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: transparent;
-        color: #4b3444; font-weight: 500; display: flex; align-items: center; gap: 9px;
+        color: #2c3e53; font-weight: 500; display: flex; align-items: center; gap: 9px;
         &:hover { color: $ap-ink; }
-        &.active { background: #fff; color: $ap-ink; font-weight: 600; box-shadow: 0 1px 3px rgba(74, 36, 64, 0.14); }
+        &.active { background: #fff; color: $ap-ink; font-weight: 600; box-shadow: 0 1px 3px rgba(36, 54, 74, 0.14); }
     }
     .o_sh_ap_badge {
-        min-width: 24px; padding: 1px 8px; border-radius: 999px; background: #fff; color: #4b3444;
+        min-width: 24px; padding: 1px 8px; border-radius: 999px; background: #fff; color: #2c3e53;
         font-size: 0.82rem; font-weight: 700; text-align: center;
     }
     .o_sh_ap_tab.active .o_sh_ap_badge { background: $ap-purple; color: #fff; }
@@ -55,7 +55,7 @@ $ap-red: #a8123e;
     // ------------------------------------------------------------------ numbers: one strip
     .o_sh_ap_stats {
         display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px;
-        background: #eadae5; border: 1px solid #eadae5; border-radius: 16px; overflow: hidden;
+        background: #d4e1f0; border: 1px solid #d4e1f0; border-radius: 16px; overflow: hidden;
     }
     .o_sh_ap_stat {
         background: #fff; padding: 14px 20px;
@@ -66,7 +66,7 @@ $ap-red: #a8123e;
         &.o_sh_ap_s_again b { color: #1d5fa8; }
     }
     .o_sh_ap_empty {
-        background: #fff; border: 1px dashed #dfcad9; border-radius: 16px; padding: 40px 16px; text-align: center;
+        background: #fff; border: 1px dashed #c2d3e7; border-radius: 16px; padding: 40px 16px; text-align: center;
         color: $ap-muted; font-size: 1.05rem;
         i { display: block; font-size: 2.2rem; color: $ap-green; margin-bottom: 8px; }
     }
@@ -75,20 +75,20 @@ $ap-red: #a8123e;
     .o_sh_ap_group { display: flex; flex-direction: column; gap: 10px; }
     .o_sh_ap_grouphead {
         display: flex; align-items: center; gap: 10px;
-        h2 { font-size: 0.9rem; color: #4b3444; }
+        h2 { font-size: 0.9rem; color: #2c3e53; }
         span { color: $ap-muted; font-size: 0.88rem; white-space: nowrap; }
         &.o_sh_ap_grouphead_late h2 { color: #9a3d00; }
     }
-    .o_sh_ap_rule { flex: 1 1 auto; height: 1px; background: #eadae5; }
+    .o_sh_ap_rule { flex: 1 1 auto; height: 1px; background: #d4e1f0; }
     .o_sh_ap_card {
         display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; background: #fff;
         border: 1px solid $ap-line; border-radius: 16px; padding: 14px 18px;
         transition: box-shadow 0.15s;
-        &:hover { box-shadow: 0 6px 18px rgba(74, 36, 64, 0.08); }
+        &:hover { box-shadow: 0 6px 18px rgba(36, 54, 74, 0.08); }
     }
     // how long it waits - the first thing to read on a card
     .o_sh_ap_days {
-        flex: 0 0 64px; width: 64px; min-height: 54px; border-radius: 12px; background: #f5ecf2; color: #4b3444;
+        flex: 0 0 64px; width: 64px; min-height: 54px; border-radius: 12px; background: #e8f0f9; color: #2c3e53;
         display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1;
         b { font-size: 1.4rem; font-weight: 700; }
         small { font-size: 0.75rem; font-weight: 600; }
@@ -97,18 +97,18 @@ $ap-red: #a8123e;
         &.o_sh_ap_days_late { background: #fdebd9; color: #7a3000; }
         &.o_sh_ap_days_ok { background: #dff2e5; color: $ap-green; }
         &.o_sh_ap_days_no { background: #e1edfa; color: #184f8c; }
-        &.o_sh_ap_days_start { background: #f3eaf0; color: #714b67; }
+        &.o_sh_ap_days_start { background: #e8f0f8; color: #2f6aa8; }
     }
     .o_sh_ap_main { flex: 999 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
     .o_sh_ap_chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
     .o_sh_ap_num { font-size: 0.85rem; font-weight: 700; color: $ap-purple; }
     .o_sh_ap_chip {
-        padding: 1px 9px; border-radius: 999px; background: #f5ecf2; color: #4b3444; font-size: 0.8rem; font-weight: 600;
+        padding: 1px 9px; border-radius: 999px; background: #e8f0f9; color: #2c3e53; font-size: 0.8rem; font-weight: 600;
         &.o_sh_ap_chip_due { background: #fbe1e8; color: #8f0f35; }
         &.o_sh_ap_chip_again { background: #e1edfa; color: #184f8c; }
         &.o_sh_ap_chip_late { background: #fdebd9; color: #7a3000; }
         &.o_sh_ap_chip_ok { background: #dff2e5; color: #14552a; }
-        &.o_sh_ap_chip_start { background: #f3eaf0; color: #5b3b53; }
+        &.o_sh_ap_chip_start { background: #e8f0f8; color: #255183; }
     }
     .o_sh_ap_title {
         border: 0; background: transparent; padding: 0; text-align: left; color: $ap-ink;
@@ -132,7 +132,7 @@ $ap-red: #a8123e;
         display: inline-flex; align-items: center; justify-content: center; gap: 7px;
     }
     .o_sh_ap_ok { background: $ap-green; color: #fff; &:hover, &:focus { background: darken($ap-green, 5%); color: #fff; } }
-    .o_sh_ap_no { background: #fff; color: $ap-ink; border-color: #cfb3c8; &:hover, &:focus { background: #f8f3f6; color: $ap-ink; } }
+    .o_sh_ap_no { background: #fff; color: $ap-ink; border-color: #a8bfda; &:hover, &:focus { background: #f1f5fa; color: $ap-ink; } }
     .o_sh_ap_rej { background: $ap-red; color: #fff; &:hover, &:focus { background: darken($ap-red, 5%); color: #fff; } }
     .o_sh_ap_red { color: #8f0f35; }
 
@@ -140,10 +140,10 @@ $ap-red: #a8123e;
     .o_sh_ap_topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
     .o_sh_ap_grow { flex: 1 1 auto; }
     .o_sh_ap_back, .o_sh_ap_nav {
-        min-height: 44px; border: 1px solid #e3d2de; border-radius: 11px; background: #fff; color: $ap-ink; font-weight: 600;
+        min-height: 44px; border: 1px solid #cbd9ea; border-radius: 11px; background: #fff; color: $ap-ink; font-weight: 600;
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        &:hover { background: #f8f3f6; }
-        &:disabled { color: #baa5b4; background: #fff; cursor: default; }
+        &:hover { background: #f1f5fa; }
+        &:disabled { color: #9caec3; background: #fff; cursor: default; }
     }
     .o_sh_ap_back { padding: 0 14px 0 12px; }
     .o_sh_ap_nav { width: 44px; }
@@ -157,7 +157,7 @@ $ap-red: #a8123e;
         display: flex; flex-direction: column; gap: 12px; min-width: 0;
         label { font-weight: 600; font-size: 0.9rem; margin: 0; }
         textarea {
-            width: 100%; padding: 10px 12px; border: 1px solid #cfb3c8; border-radius: 12px; color: $ap-ink; resize: vertical;
+            width: 100%; padding: 10px 12px; border: 1px solid #a8bfda; border-radius: 12px; color: $ap-ink; resize: vertical;
             &:focus { outline: 2px solid $ap-purple; outline-offset: 1px; }
         }
     }
@@ -174,7 +174,7 @@ $ap-red: #a8123e;
                 position: relative; padding-left: 30px; margin-bottom: 6px;
                 &::before {
                     content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 6px;
-                    border: 1.5px solid #cfb3c8; background: #fff;
+                    border: 1.5px solid #a8bfda; background: #fff;
                 }
                 &.o_checked::before { background: $ap-green; border-color: $ap-green; }
                 &.o_checked::after {
@@ -187,7 +187,7 @@ $ap-red: #a8123e;
     .o_sh_ap_subs { display: flex; flex-direction: column; gap: 8px; }
     .o_sh_ap_sub { display: flex; align-items: flex-start; gap: 10px; overflow-wrap: anywhere; }
     .o_sh_ap_box {
-        flex: 0 0 22px; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #cfb3c8; background: #fff; color: #fff;
+        flex: 0 0 22px; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #a8bfda; background: #fff; color: #fff;
         display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem;
         &.o_sh_ap_box_on { background: $ap-green; border-color: $ap-green; }
     }
@@ -196,14 +196,14 @@ $ap-red: #a8123e;
         span { font-size: 0.9rem; font-weight: 600; color: $ap-green; white-space: nowrap; }
     }
     .o_sh_ap_bar {
-        flex: 1 1 auto; height: 8px; border-radius: 999px; background: #efe3eb; overflow: hidden;
+        flex: 1 1 auto; height: 8px; border-radius: 999px; background: #dee8f4; overflow: hidden;
         div { height: 100%; background: $ap-green; border-radius: 999px; }
     }
     .o_sh_ap_files { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
     .o_sh_ap_file {
-        min-height: 44px; padding: 10px 12px; border: 1px solid #e3d2de; border-radius: 12px; color: $ap-ink;
+        min-height: 44px; padding: 10px 12px; border: 1px solid #cbd9ea; border-radius: 12px; color: $ap-ink;
         text-decoration: none; display: flex; align-items: center; gap: 10px; min-width: 0;
-        &:hover { background: #f8f3f6; border-color: #cfb3c8; }
+        &:hover { background: #f1f5fa; border-color: #a8bfda; }
         i { font-size: 1.3rem; color: $ap-purple; }
         span { min-width: 0; display: flex; flex-direction: column; }
         b { font-weight: 600; font-size: 0.9rem; overflow-wrap: anywhere; }
@@ -213,13 +213,13 @@ $ap-red: #a8123e;
     .o_sh_ap_ev { display: flex; gap: 14px; }
     .o_sh_ap_rail { flex: 0 0 14px; display: flex; flex-direction: column; align-items: center; }
     .o_sh_ap_dot {
-        flex: 0 0 12px; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: #a08699;
+        flex: 0 0 12px; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: #7891ae;
         &.o_sh_ap_dot_review { background: $ap-purple; }
         &.o_sh_ap_dot_return { background: #184f8c; }
         &.o_sh_ap_dot_hold { background: #9a3d00; }
         &.o_sh_ap_dot_cancel { background: $ap-red; }
     }
-    .o_sh_ap_stem { flex: 1 1 auto; width: 2px; background: #eadae5; }
+    .o_sh_ap_stem { flex: 1 1 auto; width: 2px; background: #d4e1f0; }
     .o_sh_ap_evtext {
         min-width: 0; padding-bottom: 14px; display: flex; flex-direction: column;
         b { font-weight: 600; }
@@ -244,17 +244,17 @@ $ap-red: #a8123e;
 
     // ------------------------------------------------------------------ confirm / reject window
     .o_sh_ap_shade {
-        position: absolute; inset: 0; z-index: 20; background: rgba(53, 26, 46, 0.45);
+        position: absolute; inset: 0; z-index: 20; background: rgba(26, 39, 53, 0.45);
         display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .o_sh_ap_dlg {
         width: 520px; max-width: 100%; background: #fff; border-radius: 16px; overflow: hidden;
-        box-shadow: 0 18px 50px rgba(47, 23, 41, 0.35);
+        box-shadow: 0 18px 50px rgba(23, 34, 47, 0.35);
         h3 { margin: 0; padding: 16px 20px; font-size: 1.15rem; }
         &.o_sh_ap_dlg_ok h3 { background: #dff2e5; color: #14552a; }
         &.o_sh_ap_dlg_no h3 { background: #fbe1e8; color: #8f0f35; }
         label { font-weight: 600; display: block; margin-bottom: 6px; }
-        textarea { border: 1.5px solid #cfb3c8; border-radius: 10px; padding: 10px; resize: vertical; }
+        textarea { border: 1.5px solid #a8bfda; border-radius: 10px; padding: 10px; resize: vertical; }
     }
     .o_sh_ap_dlg_in { padding: 18px 20px 14px; }
     .o_sh_ap_what { background: $ap-ground; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; overflow-wrap: anywhere; }

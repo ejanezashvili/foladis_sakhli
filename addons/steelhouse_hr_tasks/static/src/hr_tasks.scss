@@ -13,7 +13,7 @@
     .o_field_property_label {
         font-size: 13px;
         font-weight: 500;
-        color: #6e6a7c;
+        color: #5f7287;
         @media (min-width: 576px) {
             flex: 0 0 166px;      // the same label column as the other fields
             width: 166px;
@@ -32,12 +32,12 @@
             font-size: 14px;
             border: 1px solid transparent !important;
             border-radius: 10px;
-            background-color: #f5f4f9;
+            background-color: #f2f6fb;
 
             &:focus {
-                border-color: #6f63a6 !important;
+                border-color: #5490d4 !important;
                 background-color: #fff;
-                box-shadow: 0 0 0 3px rgba(111, 99, 166, 0.12);
+                box-shadow: 0 0 0 3px rgba(84, 144, 212, 0.12);
             }
         }
     }

@@ -190,6 +190,21 @@ website only; OCA `web_responsive` does not style apps.
       owner whether it goes out together. Look check by the owner on every app; video manuals differ by colour afterwards.
 Open: the font (owner picks from 2-3 samples); whether the top bar and the website (courses) take the same accent.
 
+## Milestone 12 — One look in every app: blue, one font, emblem in the top bar (D-41) — live 2026-12-09
+- [x] 12.1 Module `steelhouse_theme` 19.0.1.0.0 (colour variables, page tint, dropdown cards, one font - Noto Sans
+      Georgian bundled, the company emblem in the top bar).
+- [x] 12.2 Colours of `steelhouse_task_flow` (214), `steelhouse_hr` (73), `steelhouse_hr_tasks` (28),
+      `steelhouse_elearning` (28) moved to blue; board columns as in the pictures. The changed scss files compile.
+- [x] 12.3 Deployed 2026-12-09 (owner: „ატვირთე“): backup `steelhouse_20261209_1148_before_blue_theme.dump`, old files
+      `before_blue_files_20261209_1148`; the 43 changed files only (their server copies were equal to git),
+      `-i steelhouse_theme -u` of the four modules clean; `setup_config_app.py` (`save`) run again after it; bundle
+      `node --check` ok, no style error, the font loads; looked at as `demo.manager`: home, board, task form, both
+      lists, date picker, approvals, time off, calendar, employees, all tasks, login page.
+- [ ] 12.3a The owner looks at every app in the browser (Ctrl+Shift+R); real boards with cards and the HR / time
+      off officer screens were not looked at. Standard pictures of Odoo (empty-state drawings) stay purple.
+- [ ] 12.4 Not in scope of 12.1 - 12.2, ask the owner: outline icons instead of FontAwesome. If the company logo
+      changes, `static/img/emblem.png` of the module is cut again.
+
 ## Milestone 11 — App „კონფიგურაცია“ for the main administrator only — live 2026-12-09, D-40
 - [x] 11.1 `deploy/setup_config_app.py` (`save`) on the live server: group, top menu „კონფიგურაცია“, ten configuration
       menus moved under it. Checked with the menus each internal user really loads: only the administrator gets them.
@@ -263,6 +278,9 @@ Owner, 2026-12-09: „იქნებ დადასტურებებში
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-09 (3): on the server - `steelhouse_theme` 19.0.1.0.0 installed (D-41: blue, one font, emblem), `steelhouse_task_flow` 214, `steelhouse_hr` 73, `steelhouse_hr_tasks` 28, `steelhouse_elearning` 28 (colours only); backup `steelhouse_20261209_1148_before_blue_theme.dump`;
+next: owner looks at every app; outline icons were not done (12.4); video manuals and user manuals show the old colours;
+watch out: the plum of Milestone 8.2 lived on the server for about five hours and is replaced; `$sh-plum...` variables hold blue values.
 Last session 2026-12-09 (2): on the server - `steelhouse_task_flow` 19.0.1.211.0 (tasks part in the Time Off plum, dropdown lists, date picker; Milestone 8.2) and the app „კონფიგურაცია“ for the main administrator only (D-40, `deploy/setup_config_app.py`); backup `steelhouse_20261209_1046_before_task_flow_211_config_app.dump`; the mockup pages of `Docs/` are in git now (bd40dd6);
 next: owner looks at the boards / forms and at the new app in the browser; tell HR about the moved configuration menus (11.2);
 watch out: the server copy of `steelhouse_task_flow` still differs from git in 8 files (`task_edit_lock.py`, `task_step_assignees.py`, `project_rules.xml`, `task_chat.js`, `task_handover.js`, `main_only_actions.xml`, `__init__.py`, README) plus the teammate's `conf_role*` files - only the changed style files were copied; a changed scss file needs an Odoo restart to reach the browser.

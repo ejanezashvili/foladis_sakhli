@@ -1,0 +1,89 @@
+// One look in every app (D-41), on top of the colour variables: a soft blue-grey page, the active top menu as a
+// light pill, dropdown lists and menus as rounded cards. Look only.
+$sh-th-accent: #2f6aa8;
+$sh-th-soft: #e8f0f8;
+$sh-th-page: #f2f5f9;
+$sh-th-muted: #6b7a8c;
+
+// ---------- page behind boards and form sheets
+.o_web_client .o_kanban_view .o_content,
+.o_web_client .o_form_view .o_form_sheet_bg {
+    background-color: $sh-th-page;
+}
+
+// ---------- top bar: the company emblem on a white tile before the app name; the open menu as a light pill
+.o_main_navbar {
+    .o_menu_brand::before {
+        content: "";
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        margin-right: 10px;
+        border-radius: 8px;
+        vertical-align: middle;
+        background: #fff url("/steelhouse_theme/static/img/emblem.png") center / 22px 22px no-repeat;
+    }
+    .o_menu_sections .o_nav_entry,
+    .o_menu_sections .dropdown-toggle {
+        border-radius: 8px;
+
+        &:hover,
+        &.show,
+        &.active {
+            background-color: rgba(255, 255, 255, 0.16) !important;
+        }
+    }
+}
+
+// ---------- dropdown lists of fields, in every app
+.o_web_client .o-autocomplete--dropdown-menu {
+    padding: 8px;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(20, 40, 70, 0.16);
+
+    .o-autocomplete--dropdown-item .dropdown-item {
+        margin: 2px 0;
+        padding: 9px 12px;
+        border-radius: 10px;
+        white-space: normal;
+
+        &.ui-state-active,
+        &:hover {
+            color: inherit;
+            background-color: $sh-th-soft;
+        }
+    }
+    .o_m2o_dropdown_option_search_more .dropdown-item {
+        margin-top: 6px;
+        border-top: 1px dashed #dde5ee;
+        border-radius: 0 0 10px 10px;
+        color: $sh-th-muted;
+    }
+}
+
+// ---------- menus (view switch, filters, group by, the gear menu), in every app
+.o_web_client .o-dropdown--menu {
+    padding: 8px;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(20, 40, 70, 0.16);
+
+    .dropdown-item,
+    .o_menu_item {
+        margin: 1px 0;
+        padding: 8px 12px;
+        border-radius: 10px;
+
+        &:hover,
+        &.focus,
+        &.active,
+        &.selected {
+            color: inherit;
+            background-color: $sh-th-soft;
+        }
+    }
+    .dropdown-divider {
+        border-top-style: dashed;
+    }
+}

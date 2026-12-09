@@ -1,12 +1,12 @@
 // Time off dashboard ("კალენდარი"): cards with a coloured top bar, big numbers,
 // pill buttons, every month in its own card, round day cells
 // (weekend grey, public holiday green ring with a dot, today filled).
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-page: #f6f5f7;
-$sh-card-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-page: #f4f6f8;
+$sh-card-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 $sh-muted: #8c838b;
-$sh-weekend-bg: #f1eff2;
+$sh-weekend-bg: #edf0f4;
 $sh-weekend-fg: #9b929a;
 $sh-holiday-ring: #8fd3ad;
 $sh-holiday-bg: #e8f7ee;
@@ -39,7 +39,7 @@ $sh-holiday-fg: #1f8a57;
             left: 0;
             right: 0;
             height: 6px;
-            background: linear-gradient(90deg, $sh-plum, #a07895);
+            background: linear-gradient(90deg, $sh-plum, #6b96c7);
         }
 
         & > *,
@@ -53,7 +53,7 @@ $sh-holiday-fg: #1f8a57;
             margin-bottom: 6px;
             font-size: 15px;
             font-weight: 600;
-            color: #2b2430;
+            color: #1d2937;
             text-decoration: none;
         }
 
@@ -134,7 +134,7 @@ $sh-holiday-fg: #1f8a57;
         .fc-toolbar-title {
             font-size: 17px;
             font-weight: 700;
-            color: #2b2430;
+            color: #1d2937;
         }
 
         .fc-col-header-cell {
@@ -198,7 +198,7 @@ $sh-holiday-fg: #1f8a57;
     // ---------- month view: same round days, light weekend columns
     .fc-dayGridMonth-view {
         td.o_calendar_disabled {
-            background-color: #faf9fb !important;
+            background-color: #f8fafc !important;
         }
         .fc-daygrid-day-number {
             position: relative;
@@ -248,7 +248,7 @@ $sh-holiday-fg: #1f8a57;
 
             h5 {
                 padding-bottom: 10px;
-                border-bottom: 1px solid #eee8ec;
+                border-bottom: 1px solid #e6ebf0;
                 font-weight: 700;
             }
         }
@@ -340,7 +340,7 @@ $sh-holiday-fg: #1f8a57;
     > h5 + div,
     > div.mt-4 {
         background-color: #fff;
-        border: 1px solid #ece8ec;
+        border: 1px solid #e5eaef;
     }
     > h5 {
         margin: 0;
@@ -362,7 +362,7 @@ $sh-holiday-fg: #1f8a57;
         h5 {
             margin-bottom: 8px;
             padding-bottom: 10px;
-            border-bottom: 1px solid #eee8ec;
+            border-bottom: 1px solid #e6ebf0;
             font-size: 15px;
             font-weight: 700;
         }
@@ -400,7 +400,7 @@ $sh-holiday-fg: #1f8a57;
 .o_timeoff_calendar .fc-dayGridMonth-view {
     .fc-col-header-cell {
         padding: 8px 0;
-        background-color: #faf8fa;
+        background-color: #f7f9fb;
         .o_sh_weekday {
             font-size: 12px;
             font-weight: 600;
@@ -408,13 +408,13 @@ $sh-holiday-fg: #1f8a57;
         }
     }
     td.fc-day-other {
-        background: repeating-linear-gradient(135deg, #fbfafb 0, #fbfafb 6px, #f1eef1 6px, #f1eef1 7px) !important;
+        background: repeating-linear-gradient(135deg, #f9fafc 0, #f9fafc 6px, #eceff3 6px, #eceff3 7px) !important;
         .fc-daygrid-day-number {
             color: #c2bcc1 !important;
         }
     }
     td.fc-day-today {
-        background-color: #faf5f9 !important;
+        background-color: #f3f7fc !important;
         box-shadow: inset 0 3px 0 $sh-plum;
     }
 }

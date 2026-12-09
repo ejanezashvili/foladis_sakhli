@@ -12,9 +12,9 @@
     .o_sh_chain_scroll {
         overflow-x: auto;
         max-width: 100%;
-        border: 1px solid #efe3eb;
+        border: 1px solid #dee8f4;
         border-radius: 8px;
-        background: #fcf9fb;
+        background: #f8fafd;
     }
     .o_sh_chain_canvas {
         position: relative;
@@ -33,21 +33,21 @@
         gap: 3px;
         padding: 8px 10px 10px;
         background: #fff;
-        border: 1px solid #e6d5e1;
-        border-left: 5px solid #714b67;
+        border: 1px solid #cedced;
+        border-left: 5px solid #2f6aa8;
         border-radius: 8px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
         overflow: hidden;
         &.o_sh_clickable {
             cursor: pointer;
             &:hover {
-                box-shadow: 0 3px 10px rgba(113, 75, 103, 0.25);
+                box-shadow: 0 3px 10px rgba(47, 106, 168, 0.25);
             }
         }
         &.o_sh_current {
-            border: 2px solid #714b67;
-            border-left: 5px solid #714b67;
-            box-shadow: 0 0 0 3px rgba(113, 75, 103, 0.18);
+            border: 2px solid #2f6aa8;
+            border-left: 5px solid #2f6aa8;
+            box-shadow: 0 0 0 3px rgba(47, 106, 168, 0.18);
         }
         &.o_sh_status_done {
             border-left-color: #28a745;
@@ -55,7 +55,7 @@
         }
         &.o_sh_status_waiting {
             border-left-color: #adb5bd;
-            background: #f6f4f5;
+            background: #f2f5f8;
             .o_sh_chain_name, .o_sh_chain_dept { color: #6c757d; }
             .o_sh_chain_status { color: #6c757d; }
         }
@@ -66,7 +66,7 @@
             .o_sh_chain_status { color: #dc3545; }
         }
         &.o_sh_status_active .o_sh_chain_status {
-            color: #714b67;
+            color: #2f6aa8;
         }
     }
     .o_sh_chain_card > * {
@@ -77,7 +77,7 @@
         gap: 6px;
     }
     .o_sh_chain_num {
-        color: #714b67;
+        color: #2f6aa8;
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
@@ -112,7 +112,7 @@
         i {
             display: block;
             height: 100%;
-            background: #714b67;
+            background: #2f6aa8;
         }
     }
     .o_sh_status_done .o_sh_chain_bar i { background: #28a745; }
@@ -123,29 +123,29 @@
     }
     .o_sh_chain_empty {
         padding: 14px;
-        border: 1px dashed #e6d5e1;
+        border: 1px dashed #cedced;
         border-radius: 8px;
     }
     .o_sh_chain_side {
-        border: 1px solid #efe3eb;
+        border: 1px solid #dee8f4;
         border-radius: 8px;
         padding: 10px 12px;
         height: 100%;
     }
     .o_sh_status_icon_done { color: #28a745; }
     .o_sh_status_icon_waiting { color: #6c757d; }
-    .o_sh_status_icon_active { color: #714b67; }
+    .o_sh_status_icon_active { color: #2f6aa8; }
     .o_sh_status_icon_cancelled { color: #dc3545; }
     .o_sh_chain_box {
-        border: 1px solid #e4c8dd;
-        background: #fdfcfd;
+        border: 1px solid #bdd4ef;
+        background: #fcfcfd;
         border-radius: 8px;
         padding: 12px 14px;
     }
     .o_sh_chain_result {
         cursor: pointer;
         border-radius: 4px;
-        &:hover { background: #f5e9f1; }
+        &:hover { background: #e5eef9; }
     }
     .o_sh_step_num {
         position: absolute;
@@ -156,7 +156,7 @@
         justify-content: center;
         font-weight: 600;
         color: #6c757d;
-        &.o_sh_step_active { color: #714b67; }
+        &.o_sh_step_active { color: #2f6aa8; }
         &.o_sh_step_done { color: #28a745; }
     }
     .o_sh_step_circle {
@@ -171,29 +171,29 @@
         font-weight: 700;
         font-size: 13px;
     }
-    .o_sh_step_active .o_sh_step_circle { background: #714b67; }
+    .o_sh_step_active .o_sh_step_circle { background: #2f6aa8; }
     .o_sh_step_done .o_sh_step_circle { background: #28a745; }
-    .o_sh_chain_box .o_sh_step_circle { background: #714b67; }
+    .o_sh_chain_box .o_sh_step_circle { background: #2f6aa8; }
     .o_sh_chain_slot {
         position: absolute;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        border: 1px dashed #e4c8dd;
+        border: 1px dashed #bdd4ef;
         font-size: 13px;
         border-radius: 8px;
-        color: #9f638f;
+        color: #4e8cd3;
         cursor: pointer;
         font-weight: 600;
         &:hover {
-            border-color: #714b67;
-            color: #714b67;
-            background: #f8f2f6;
+            border-color: #2f6aa8;
+            color: #2f6aa8;
+            background: #f0f5fa;
         }
     }
     .o_sh_this {
-        background: #714b67;
+        background: #2f6aa8;
         color: #fff;
         font-weight: 500;
     }
@@ -207,9 +207,9 @@
         padding: 0;
         line-height: 18px;
         border-radius: 50%;
-        border: 1px solid #e4c8dd;
+        border: 1px solid #bdd4ef;
         background: #fff;
-        color: #714b67;
+        color: #2f6aa8;
         font-weight: 700;
         opacity: 0;
         transition: opacity 0.15s;
@@ -222,7 +222,7 @@
         padding: 0;
         line-height: 15px;
         border-radius: 50%;
-        border: 1px solid #e6d5e1;
+        border: 1px solid #cedced;
         background: #fff;
         color: #999;
         font-size: 13px;
@@ -234,8 +234,8 @@
         }
     }
     .o_sh_chain_chip {
-        background: #f5e9f1;
-        color: #4f2b46;
+        background: #e5eef9;
+        color: #2b3c4f;
         font-weight: 500;
         padding: 3px 10px 3px 3px;
         .o_sh_chip_x { cursor: pointer; opacity: 0.6; &:hover { opacity: 1; } }
@@ -270,10 +270,10 @@
     z-index: 6;
     padding: 12px 14px;
     background: #fff;
-    border: 1px solid #e4c8dd;
-    border-top: 4px solid #714b67;
+    border: 1px solid #bdd4ef;
+    border-top: 4px solid #2f6aa8;
     border-radius: 12px;
-    box-shadow: 0 10px 28px rgba(74, 36, 64, 0.18);
+    box-shadow: 0 10px 28px rgba(36, 54, 74, 0.18);
     font-size: 0.9rem;
     .o_sh_pop_sub {
         display: grid;
@@ -301,11 +301,11 @@
     z-index: 0;
     border-radius: 10px;
     &.o_sh_drop_into {
-        background: rgba(113, 75, 103, 0.10);
-        border: 2px dashed #714b67;
+        background: rgba(47, 106, 168, 0.10);
+        border: 2px dashed #2f6aa8;
     }
     &.o_sh_drop_before {
-        background: #714b67;
+        background: #2f6aa8;
         border-radius: 3px;
     }
 }
@@ -328,7 +328,7 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #714b67;
+    background: #2f6aa8;
     color: #fff;
     font-size: 11px;
     display: inline-flex;
@@ -339,8 +339,8 @@
 // ✎ edit button in the top-right corner of every step card
 .o_sh_chain_card .o_sh_chain_edit {
     padding: 0; width: 24px; height: 24px; margin-left: 6px; border-radius: 6px; line-height: 1;
-    color: #a897a3; background: transparent; border: 0; font-size: 0.85rem;
-    &:hover { background: #f5ebf2; color: #9a5387; }
+    color: #8d9eb2; background: transparent; border: 0; font-size: 0.85rem;
+    &:hover { background: #e7eff9; color: #3b80ce; }
 }
 
 // done switch on a step card (same switch as the sub-tasks), a bit smaller
@@ -356,8 +356,8 @@
     margin-bottom: 8px;
     padding: 7px 12px;
     border-radius: 8px;
-    background: #f4e9f0;
-    color: #6e3f61;
+    background: #e5eef8;
+    color: #275d9b;
     font-size: 0.9rem;
     a { font-weight: 600; }
 }
@@ -380,12 +380,12 @@
 
 // the user's own step in the sequence: bold, dark lilac - found at a glance
 .o_sh_chain .o_sh_chain_card.o_sh_mine {
-    border: 2px solid #6c3a5e;
-    border-left: 6px solid #6c3a5e;
+    border: 2px solid #255995;
+    border-left: 6px solid #255995;
     background: #fff;
-    box-shadow: 0 2px 10px rgba(108, 58, 94, 0.28);
-    .o_sh_chain_name { color: #6c3a5e; font-weight: 800; }
-    .o_sh_chain_num, .o_sh_chain_status, .o_sh_chain_meta { color: #6c3a5e; font-weight: 600; }
+    box-shadow: 0 2px 10px rgba(37, 89, 149, 0.28);
+    .o_sh_chain_name { color: #255995; font-weight: 800; }
+    .o_sh_chain_num, .o_sh_chain_status, .o_sh_chain_meta { color: #255995; font-weight: 600; }
 }
 .o_sh_chain .o_sh_chain_mine_tag {
     position: absolute;
@@ -395,7 +395,7 @@
     transform: translate(12px, -10px);
     padding: 0 9px;
     border-radius: 10px;
-    background: #6c3a5e;
+    background: #255995;
     color: #fff;
     font-size: 0.7rem;
     font-weight: 700;
@@ -403,4 +403,4 @@
     white-space: nowrap;
     pointer-events: none;
 }
-.o_sh_chain .o_sh_step_mine .o_sh_step_circle { background: #6c3a5e; }
+.o_sh_chain .o_sh_step_mine .o_sh_step_circle { background: #255995; }

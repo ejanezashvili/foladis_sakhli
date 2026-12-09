@@ -1,12 +1,12 @@
 // Employees app: cards, list and org chart in the new look (plum accents, white rounded cards).
 // Look only - fields, data and the place where an opened team appears are unchanged.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-plum-dark: #4b3a5a;
-$sh-page: #f6f5f7;
-$sh-line: #eee8ec;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-plum-dark: #245081;
+$sh-page: #f4f6f8;
+$sh-line: #e6ebf0;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 
 // ---------- control panel of the Employees app: rounded "New", soft search box, segmented view switcher
 body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
@@ -15,7 +15,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         border-radius: 10px;
         padding-left: 16px;
         padding-right: 16px;
-        box-shadow: 0 3px 10px rgba(113, 75, 103, 0.25);
+        box-shadow: 0 3px 10px rgba(47, 106, 168, 0.25);
     }
     // "New" on an opened card: same plum button as on the lists
     .o_control_panel_main_buttons .o_form_button_create {
@@ -24,13 +24,13 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         background-color: $sh-plum !important;
 
         &:hover {
-            background-color: #5f3f57 !important;
+            background-color: #2a5587 !important;
         }
     }
     .o_searchview {
         border: 1px solid $sh-line !important;
         border-radius: 12px;
-        background-color: #faf9fa;
+        background-color: #f8f9fb;
         padding-left: 10px;
     }
     .o_cp_switch_buttons,
@@ -38,7 +38,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         padding: 3px;
         border: 1px solid $sh-line;
         border-radius: 12px;
-        background-color: #faf9fa;
+        background-color: #f8f9fb;
 
         .btn {
             border: 0 !important;
@@ -49,7 +49,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
             &.active {
                 color: $sh-plum;
                 background-color: #fff;
-                box-shadow: 0 1px 4px rgba(40, 20, 40, 0.1);
+                box-shadow: 0 1px 4px rgba(20, 29, 40, 0.1);
             }
         }
     }
@@ -64,7 +64,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
     padding: 14px 12px !important;
     border-radius: 14px;
     background-color: #fff;
-    box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+    box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 
     .o_search_panel_section_header {
         padding-bottom: 8px;
@@ -84,7 +84,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         border-radius: 999px;
         font-size: 11px;
         color: $sh-muted;
-        background-color: #f1eef1;
+        background-color: #eceff3;
     }
 }
 
@@ -101,12 +101,12 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
     border: 1px solid transparent !important;
     border-radius: 16px;
     background-color: #fff;
-    box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+    box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
     transition: border-color 0.15s, box-shadow 0.15s;
 
     &:hover {
-        border-color: #e2d5de !important;
-        box-shadow: 0 6px 18px rgba(40, 20, 40, 0.1);
+        border-color: #d0dbe7 !important;
+        box-shadow: 0 6px 18px rgba(20, 29, 40, 0.1);
     }
 
     // photo: rounded square with a soft light-to-dark sheen
@@ -116,7 +116,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         min-height: 118px;
         overflow: hidden;
         border-radius: 14px;
-        box-shadow: 0 4px 12px rgba(40, 20, 40, 0.12);
+        box-shadow: 0 4px 12px rgba(20, 29, 40, 0.12);
 
         .o_field_background_image,
         .o_field_background_image > * {
@@ -189,7 +189,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
             color: $sh-muted;
         }
         .fa.text-primary {
-            color: #b9afb6 !important;
+            color: #a9b3bf !important;
         }
     }
 
@@ -226,7 +226,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         color: $sh-text;
     }
     td[name="job_title"] {
-        color: #5c535a;
+        color: #4e5761;
     }
 
     // heads: soft pill around avatar + name
@@ -254,7 +254,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         font-size: 12px;
         font-weight: 600;
         color: $sh-text;
-        background-color: #f1eef1;
+        background-color: #eceff3;
     }
     .o_sh_dept_root {
         padding: 0;
@@ -268,7 +268,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
     }
     .o_sh_dept_sep {
         font-size: 11px;
-        color: #c3bac0;
+        color: #b5bec8;
     }
 }
 
@@ -282,11 +282,11 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         border: 1px solid $sh-line !important;
         border-radius: 14px !important;
         background-color: #fff;
-        box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07) !important;
+        box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07) !important;
     }
     .o_sh_tree_card_open .o_hierarchy_node {
         border: 1.5px solid $sh-plum !important;
-        box-shadow: 0 6px 18px rgba(113, 75, 103, 0.18) !important;
+        box-shadow: 0 6px 18px rgba(47, 106, 168, 0.18) !important;
     }
 
     // photo: rounded square sitting on the top edge (no coloured strip)
@@ -304,7 +304,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
             > img,
             > div {
                 border-radius: 12px !important;
-                box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(40, 20, 40, 0.15);
+                box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(20, 29, 40, 0.15);
             }
         }
     }
@@ -342,7 +342,7 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         }
         &.btn-primary {
             color: $sh-text;
-            background-color: #f1eef1;
+            background-color: #eceff3;
 
             > span.text-end {
                 min-width: 18px;
@@ -369,16 +369,16 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         border: 0;
         border-radius: 18px;
         background-color: #fff;
-        box-shadow: 0 2px 14px rgba(40, 20, 40, 0.07);
+        box-shadow: 0 2px 14px rgba(20, 29, 40, 0.07);
 
         &:before {
             display: none;
         }
 
         .o_sh_tree_frame {
-            border: 1.5px dashed #dcbfd2;
+            border: 1.5px dashed #b3cce8;
             border-radius: 14px;
-            background-color: #fbf5f9;
+            background-color: #f4f8fc;
             box-shadow: none;
         }
     }
@@ -396,12 +396,12 @@ body:has(.o_menu_brand[data-menu-xmlid="hr.menu_hr_root"]) .o_control_panel {
         white-space: nowrap;
         color: #fff;
         background-color: $sh-plum;
-        box-shadow: 0 2px 6px rgba(113, 75, 103, 0.25);
+        box-shadow: 0 2px 6px rgba(47, 106, 168, 0.25);
     }
     .o_sh_tree_frame .o_sh_tree_frame > .o_sh_team_label {
         color: $sh-text;
         background-color: #fff;
-        border: 1px solid #e2cbd9;
+        border: 1px solid #c2d5eb;
         box-shadow: none;
     }
 }

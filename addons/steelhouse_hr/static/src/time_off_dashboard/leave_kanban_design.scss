@@ -1,8 +1,8 @@
 // "Waiting for me" / Management > Time Off (kanban): white rounded cards with a
 // coloured left edge by status, status pill on top, approve / refuse buttons.
 // Look only - fields and buttons unchanged.
-$sh-plum: #714b67;
-$sh-page: #f6f5f7;
+$sh-plum: #2f6aa8;
+$sh-page: #f4f6f8;
 $sh-muted: #8c838b;
 $sh-orange: #e0912f;
 $sh-green: #1f8a57;
@@ -19,10 +19,10 @@ $sh-red: #d64550;
         margin: 10px 0 0 0 !important;
         padding: 16px 18px !important;
         border: 0 !important;
-        border-left: 4px solid #d9d3d8 !important;
+        border-left: 4px solid #ccd5e0 !important;
         border-radius: 14px;
         background-color: #fff;
-        box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+        box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 
         &:has(.ribbon .text-bg-warning) { border-left-color: $sh-orange !important; }
         &:has(.ribbon .bg-success) { border-left-color: $sh-green !important; }
@@ -106,7 +106,7 @@ $sh-red: #d64550;
 
         .fw-bold {
             font-size: 15px;
-            color: #2b2430;
+            color: #1d2937;
         }
     }
 
@@ -156,11 +156,11 @@ $sh-red: #d64550;
     padding: 14px 12px !important;
     border-radius: 14px;
     background-color: #fff;
-    box-shadow: 0 2px 10px rgba(40, 20, 40, 0.07);
+    box-shadow: 0 2px 10px rgba(20, 29, 40, 0.07);
 
     .o_search_panel_category_value header.active,
     .o_search_panel_category_value .active {
         border-radius: 8px;
-        background-color: #f3eaf0;
+        background-color: #e8f0f8;
     }
 }

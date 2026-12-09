@@ -32,7 +32,7 @@
         <Dialog title="'⛓ შემსრულებელი თანმიმდევრობაშია'" size="'md'">
             <div class="o_sh_step_warn">
                 <p class="mb-2"><b t-esc="props.user"/> ამ დავალების თანმიმდევრობაში ნაბიჯის შემსრულებელია:</p>
-                <div t-foreach="props.steps" t-as="step" t-key="step_index" class="o_sh_step_warn_step mb-2" style="background:#f4edf2;border-left:4px solid #714b67;border-radius:6px;padding:8px 12px">
+                <div t-foreach="props.steps" t-as="step" t-key="step_index" class="o_sh_step_warn_step mb-2" style="background:#eaf0f7;border-left:4px solid #2f6aa8;border-radius:6px;padding:8px 12px">
                     ⛓ <b t-esc="step.number"/> „<t t-esc="step.name"/>“ <span class="text-muted">· <t t-esc="step.stage"/></span>
                 </div>
                 <p class="mt-3 mb-1">მთავარი დავალებიდან ვერ მოიხსნება, სანამ ნაბიჯს ასრულებს. მოსახსნელად ჯერ ჩანართ <b>„თანმიმდევრობაში“</b>:</p>

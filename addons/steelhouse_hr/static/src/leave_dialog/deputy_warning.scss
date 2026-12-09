@@ -1,13 +1,13 @@
 // "Deputy is on leave" warning as a centred card: orange strip, warning badge, the deputy as a chip,
 // their time off as a small card with a status pill, plum close button. Look only.
-$sh-plum: #714b67;
+$sh-plum: #2f6aa8;
 $sh-orange: #e0912f;
 
 .modal-content.o_sh_deputy_dialog {
     overflow: hidden;
     border: 0;
     border-radius: 20px;
-    box-shadow: 0 16px 44px rgba(40, 20, 40, 0.22);
+    box-shadow: 0 16px 44px rgba(20, 29, 40, 0.22);
 
     &::before {
         content: "";
@@ -40,7 +40,7 @@ $sh-orange: #e0912f;
             border-radius: 12px;
             font-weight: 600;
             background-color: $sh-plum;
-            box-shadow: 0 4px 12px rgba(113, 75, 103, 0.3);
+            box-shadow: 0 4px 12px rgba(47, 106, 168, 0.3);
         }
     }
 }
@@ -63,7 +63,7 @@ $sh-orange: #e0912f;
         margin-bottom: 8px;
         font-size: 19px;
         font-weight: 700;
-        color: #2b2430;
+        color: #1d2937;
     }
     .o_sh_dep_who {
         display: flex;
@@ -82,8 +82,8 @@ $sh-orange: #e0912f;
         padding: 2px 10px 2px 3px;
         border-radius: 999px;
         font-weight: 700;
-        color: #2b2430;
-        background-color: #f4f1f4;
+        color: #1d2937;
+        background-color: #eff2f6;
     }
     .o_sh_dep_avatar {
         width: 20px;
@@ -100,10 +100,10 @@ $sh-orange: #e0912f;
         align-items: center;
         gap: 12px;
         padding: 12px 14px;
-        border: 1px solid #eee8ec;
+        border: 1px solid #e6ebf0;
         border-radius: 14px;
         text-align: left;
-        background-color: #faf8fa;
+        background-color: #f7f9fb;
     }
     .o_sh_dep_cal {
         flex: 0 0 36px;
@@ -113,7 +113,7 @@ $sh-orange: #e0912f;
         text-align: center;
         color: $sh-plum;
         background-color: #fff;
-        box-shadow: 0 1px 4px rgba(40, 20, 40, 0.08);
+        box-shadow: 0 1px 4px rgba(20, 29, 40, 0.08);
     }
     .o_sh_dep_leave_text {
         flex: 1 1 auto;
@@ -121,7 +121,7 @@ $sh-orange: #e0912f;
     }
     .o_sh_dep_type {
         font-weight: 700;
-        color: #2b2430;
+        color: #1d2937;
     }
     .o_sh_dep_dates {
         font-size: 12px;

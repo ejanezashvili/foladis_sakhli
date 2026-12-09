@@ -1,22 +1,22 @@
 // "My preferences" dialog: plum header with a person badge, soft alert, big rounded photo,
 // contacts as pills, plum tabs, notification choices as cards with icons. Look only.
-$sh-plum: #714b67;
-$sh-plum-soft: #f3eaf0;
-$sh-line: #eee8ec;
+$sh-plum: #2f6aa8;
+$sh-plum-soft: #e8f0f8;
+$sh-line: #e6ebf0;
 $sh-muted: #8c838b;
-$sh-text: #2b2430;
+$sh-text: #1d2937;
 
 // ---------- dialog frame
 .modal-content:has(.o_sh_prefs_form) {
     overflow: hidden;
     border: 0;
     border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(40, 20, 40, 0.18);
+    box-shadow: 0 12px 40px rgba(20, 29, 40, 0.18);
 
     .modal-header {
         align-items: center;
         padding: 16px 22px;
-        border-bottom: 1px solid #f0ecef;
+        border-bottom: 1px solid #eaeef2;
 
         .modal-title {
             display: flex;
@@ -47,8 +47,8 @@ $sh-text: #2b2430;
     .modal-footer {
         justify-content: flex-start;
         padding: 14px 22px;
-        border-top: 1px solid #f0ecef;
-        background-color: #faf8fa;
+        border-top: 1px solid #eaeef2;
+        background-color: #f7f9fb;
 
         .btn {
             padding: 8px 18px;
@@ -58,7 +58,7 @@ $sh-text: #2b2430;
         .btn-primary {
             border-color: $sh-plum;
             background-color: $sh-plum;
-            box-shadow: 0 3px 10px rgba(113, 75, 103, 0.3);
+            box-shadow: 0 3px 10px rgba(47, 106, 168, 0.3);
 
             &::before {
                 content: "\f00c";
@@ -110,7 +110,7 @@ $sh-text: #2b2430;
         border: 0 !important;
         border-radius: 22px !important;
         object-fit: cover;
-        box-shadow: 0 8px 22px rgba(40, 20, 40, 0.18);
+        box-shadow: 0 8px 22px rgba(20, 29, 40, 0.18);
     }
 
     // name + contacts as pills in one row
@@ -137,10 +137,10 @@ $sh-text: #2b2430;
             padding: 5px 12px;
             border-radius: 10px;
             font-size: 13px;
-            background-color: #f4f1f4;
+            background-color: #eff2f6;
 
             .fa {
-                color: #a99ca5 !important;
+                color: #94a2b1 !important;
             }
             .o_field_widget {
                 width: auto !important;
@@ -188,7 +188,7 @@ $sh-text: #2b2430;
             padding: 8px 12px;
             border: 1px solid transparent !important;
             border-radius: 10px;
-            background-color: #f4f1f4;
+            background-color: #eff2f6;
 
             &:focus {
                 border-color: $sh-plum !important;
@@ -224,7 +224,7 @@ $sh-text: #2b2430;
         > div {
             border: 0 !important;
             border-radius: 12px;
-            background-color: #f4f1f4;
+            background-color: #eff2f6;
         }
     }
 
@@ -246,7 +246,7 @@ $sh-text: #2b2430;
             padding: 10px 14px !important;
             border: 1px solid $sh-line;
             border-radius: 10px;
-            background-color: #f8f6f8;
+            background-color: #f5f7f9;
 
             .o_radio_input {
                 float: none;

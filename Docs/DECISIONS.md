@@ -504,3 +504,26 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   holidays, accrual plans, job positions, „კადრები -> პარამეტრები“, course groups - the administrator does it, or the
   person is added to the group. Only the menus are hidden: access rights are unchanged, a direct link still opens.
   An upgrade (`-u`) of a module that owns a moved menu puts it back - run the script with `save` again.
+
+## D-41 — One look in every app: blue (pictures `davalebebi_lurji`), replaces the plum of Milestone 8.2
+- Date: 2026-12-09. Owner in chat: „davalebebi lurji ქვია ამ ფოლდერში - ამ სტილში გადააკეთე ყველა მოდულში ყველაფერი,
+  ახალი ფუნქციონალი არ დაამატო“ (15 pictures of the tasks part in blue: a navy top bar, blue buttons and marks, a
+  soft blue-grey page). Earlier the same day the tasks part was moved to the Time Off plum (19.0.1.211.0); in
+  Milestone 8 a dark-blue accent with Time Off recoloured had been rejected - this decision overrides both.
+- Standard checked: Odoo Community has no backend colour setting; the colours are scss variables
+  (`$o-community-color`, `$o-brand-odoo`, `$o-brand-primary`, all `!default`) in `web._assets_primary_variables` -
+  a module may put its own file before the standard one. OCA `web_responsive` does not set colours.
+- Decision: new module `steelhouse_theme` (depends on `web`, scss only): the colour variables (top bar `#235291`,
+  primary `#2f6aa8`), a soft page behind boards and form sheets, dropdown lists and menus as rounded cards in every
+  app. The plum / violet accents written in the scss / xml / js files of `steelhouse_task_flow`, `steelhouse_hr`,
+  `steelhouse_hr_tasks`, `steelhouse_elearning` (backend and website) are moved to the same blue hue by one
+  mapping (638 places, 39 files); status, priority and overdue colours are not touched. Board columns: one soft
+  blue-grey tint with a bar in the column's colour, the header plain.
+- Font and logo (owner, same day: „ერთნაირი შრიფტი უნდა იყოს მთლიანად“, „ლოგოც გვინდა ზედა ზოლში“): one family for
+  the backend, the login page and the website - Noto Sans Georgian (Georgian + Latin, variable weight, SIL Open Font
+  Licence), three woff2 files served by the module, set through `$o-system-fonts` / `$o-headings-font-family`; the
+  company emblem (cut from the company logo) on a white tile before the app name in the top bar - CSS only.
+- Not done (the pictures differ here): outline icons instead of FontAwesome.
+- Consequences: the scss variables named `$sh-plum...` now hold blue values; the colours are still written file by
+  file (no shared palette); video manuals and user manuals show the old colours; uninstalling `steelhouse_theme`
+  returns only the standard Odoo colours.
