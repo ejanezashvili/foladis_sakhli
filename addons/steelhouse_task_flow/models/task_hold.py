@@ -29,6 +29,8 @@ class ProjectTask(models.Model):
     sh_held_by_project = fields.Boolean(copy=False, readonly=True)
     # the stage the task had when it was put on hold - a resume brings it back there
     sh_pre_hold_stage_id = fields.Many2one('project.task.type', copy=False, readonly=True)
+    # resumed after a hold (the step card says „განახლებული“); a new hold clears it
+    sh_resumed = fields.Boolean('განახლებული', copy=False, readonly=True)
     # the assignee chose to go on although a previous task is on hold
     sh_continue_ok = fields.Boolean('გაგრძელდა შეჩერებული წინა დავალების გარეშე', copy=False, readonly=True)
     sh_prev_held = fields.Boolean(compute='_compute_sh_prev_held')
@@ -195,7 +197,8 @@ class ProjectTask(models.Model):
         kind = self.env['project.task.type'].browse(vals['stage_id']).sh_kind
         if kind == 'on_hold':
             for task in self.filtered(lambda t: t.stage_id and t.stage_id.sh_kind != 'on_hold'):
-                task.sudo().with_context(sh_flow_internal=True).write({'sh_pre_hold_stage_id': task.stage_id.id})
+                task.sudo().with_context(sh_flow_internal=True).write(
+                    {'sh_pre_hold_stage_id': task.stage_id.id, 'sh_resumed': False})
         # cancelling / returning a held task keeps its own way; any working stage means "resume"
         # the button „განახლება“ may also go back to "დაბრუნებული" (the stage before the hold)
         is_resume = kind in RESUME_KINDS or self.env.context.get('sh_resume_button')
@@ -213,7 +216,7 @@ class ProjectTask(models.Model):
             task_vals.pop('state', None)
             super(ProjectTask, task.with_context(sh_resume_new=True)).write(task_vals)
             task.sudo().with_context(sh_flow_internal=True).write(
-                {'sh_held_by_project': False, 'sh_pre_hold_stage_id': False})
+                {'sh_held_by_project': False, 'sh_pre_hold_stage_id': False, 'sh_resumed': True})
             task._sh_resumed_notify()
         return res
 

@@ -9,6 +9,7 @@
             <xpath expr="//div[hasclass('o_sh_card_top')]" position="before">
                 <field name="sh_is_step" invisible="1"/>
                 <field name="sh_step_main_label" invisible="1"/>
+                <field name="sh_resumed" invisible="1"/>
                 <div t-if="record.sh_step_main_label.raw_value" class="o_sh_step_main">
                     <span class="o_sh_step_main_k">მთავარი დავალება:</span>
                     <span class="o_sh_step_main_v" t-esc="record.sh_step_main_label.raw_value"/>
@@ -16,7 +17,9 @@
             </xpath>
             <xpath expr="//div[hasclass('o_sh_card_top')]" position="after">
                 <t t-if="record.sh_step_main_label.raw_value">
-                    <div class="o_sh_step_stage"><span>ეტაპი: <t t-esc="record.stage_id.value"/></span></div>
+                    <div class="o_sh_step_stage"><span>ეტაპი: <t t-esc="record.stage_id.value"/></span>
+                        <span t-if="record.sh_resumed.raw_value and record.sh_kind.raw_value !== 'on_hold' and !['1_done', '1_canceled'].includes(record.state.raw_value)"
+                              class="o_sh_resumed_pill">▶ განახლებული</span></div>
                     <widget name="sh_card_lists"/>
                 </t>
             </xpath>

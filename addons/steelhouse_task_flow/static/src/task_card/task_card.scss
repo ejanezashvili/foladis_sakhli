@@ -280,3 +280,17 @@
     td { background: transparent; }
     .o_sh_hold_now { background: #fdf5dc; color: #7a5a00; border-radius: 10px; padding: 1px 9px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
 }
+
+// step card: resumed after a hold (models/task_hold.py, sh_resumed)
+.o_sh_resumed_pill {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 0 9px;
+    border-radius: 10px;
+    background: #e3f3e9;
+    color: #1d7a45;
+    border: 1px solid #bfe3cc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
