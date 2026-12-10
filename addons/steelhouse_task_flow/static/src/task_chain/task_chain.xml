@@ -110,8 +110,11 @@
                                 <t t-esc="node.department"/>
                                 <t t-if="node.user_name"> · <t t-esc="node.user_name"/></t>
                             </div>
-                            <div t-if="node.deadline" t-att-class="'small mt-auto ' + (node.overdue ? 'text-danger fw-bold' : 'text-muted')">
-                                <i class="fa fa-clock-o me-1" title="ვადა"/><t t-esc="node.deadline"/>
+                            <div t-if="node.deadline or node.resumed" class="d-flex align-items-center small mt-auto">
+                                <span t-if="node.deadline" t-att-class="node.overdue ? 'text-danger fw-bold' : 'text-muted'">
+                                    <i class="fa fa-clock-o me-1" title="ვადა"/><t t-esc="node.deadline"/>
+                                </span>
+                                <span t-if="node.resumed" class="o_sh_resumed_pill ms-auto" title="შეჩერებიდან განახლდა"><i class="fa fa-play me-1"/>განახლებული</span>
                             </div>
                             <button t-if="!state.readonly" class="o_sh_card_plus" title="ნაბიჯის დამატება ამის შემდეგ"
                                     t-on-click.stop="() => this.openForm('between', node)">+</button>

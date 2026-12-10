@@ -576,4 +576,6 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   exceptions above stay (open steps, HR before approval -> „ახალი“).
   19.0.1.224.0 (owner: „ბიჯის ბარათზე გარედან უბრალოდ დაეწეროს განახლებული“): a step card says „▶ განახლებული“
   after a resume (`sh_resumed`), until it is held again or closed; steps already resumed got the mark on upgrade.
+  19.0.1.225.0: the same mark on the step cards of the sequence diagram (`task_chain`, node `resumed`), next to the
+  deadline; a play icon instead of the „▶“ character, which Edge drew as a blue emoji.
 - Consequences: the earlier test 3 (resume -> „ახალი“) no longer holds; the task does not need „მიღება“ again.

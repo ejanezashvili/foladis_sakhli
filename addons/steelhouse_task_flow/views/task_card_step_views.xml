@@ -19,7 +19,7 @@
                 <t t-if="record.sh_step_main_label.raw_value">
                     <div class="o_sh_step_stage"><span>ეტაპი: <t t-esc="record.stage_id.value"/></span>
                         <span t-if="record.sh_resumed.raw_value and record.sh_kind.raw_value !== 'on_hold' and !['1_done', '1_canceled'].includes(record.state.raw_value)"
-                              class="o_sh_resumed_pill">▶ განახლებული</span></div>
+                              class="o_sh_resumed_pill"><i class="fa fa-play me-1"/>განახლებული</span></div>
                     <widget name="sh_card_lists"/>
                 </t>
             </xpath>

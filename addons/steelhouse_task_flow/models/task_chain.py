@@ -163,6 +163,8 @@ class ProjectTask(models.Model):
                 'current': t.id == self.id,
                 'can_open': t.id in readable,
                 'progress': t.sh_progress,
+                # resumed after a hold (task_hold.py, D-44): a green „▶ განახლებული“ on the card
+                'resumed': bool(t.sh_resumed and t.sh_kind != 'on_hold' and t.state not in CLOSED),
                 # a step the user performs or is the main responsible of: drawn bold in dark lilac,
                 # and the tab opens scrolled to it (the main task itself is never "mine" here)
                 'mine': bool(t.sudo().dependent_ids) and uid in (t.user_ids | t.sh_responsible_id).ids,
