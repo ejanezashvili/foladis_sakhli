@@ -568,4 +568,6 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   (19.0.1.219.0 - 220.0). 19.0.1.221.0.
   An HR request („კადრები“) held before the director's approval is resumed into „ახალი“ (`_sh_resume_kind`,
   steelhouse_hr_tasks 19.0.1.29.0), so the approval is not skipped.
+  19.0.1.222.0: a main task whose steps are not all done is resumed into „ახალი“ too - it may be in
+  „მიმდინარე“ only after its steps (the button gave „ჯერ ვერ მიიღება“ on ADM-0177).
 - Consequences: the earlier test 3 (resume -> „ახალი“) no longer holds; the task does not need „მიღება“ again.

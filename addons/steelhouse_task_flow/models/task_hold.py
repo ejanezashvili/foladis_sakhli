@@ -207,9 +207,10 @@ class ProjectTask(models.Model):
         return res
 
     def _sh_resume_kind(self):
-        """Where a resumed task lands; other modules may keep a task in "ახალი" (HR before approval)."""
+        """Where a resumed task lands; other modules may keep a task in "ახალი" (HR before approval).
+        A main task whose steps are not all done yet cannot be in "მიმდინარე" (task_step_wait.py): "ახალი"."""
         self.ensure_one()
-        return 'in_progress'
+        return 'new' if self._sh_step_wait_steps() else 'in_progress'
 
     def action_sh_resume(self):
         """Button „განახლება“ on a held task: back to work, stage "მიმდინარე" (see write)."""
