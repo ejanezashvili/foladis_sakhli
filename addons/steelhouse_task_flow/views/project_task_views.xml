@@ -226,8 +226,14 @@
                 <attribute name="default_group_by">sh_phase</attribute>
             </xpath>
             <xpath expr="//t[@t-name='card']/main" position="replace">
-                <main t-att-class="'o_sh_card' + (['1_done', '1_canceled'].includes(record.state.raw_value) ? ' o_sh_card_closed' : '') + (record.sh_step_badge.raw_value === 'wait' ? ' o_sh_card_waitstep' : '') + (record.sh_is_mine.raw_value ? ' o_sh_card_mine' : '')">
+                <main t-att-class="'o_sh_card' + (['1_done', '1_canceled'].includes(record.state.raw_value) ? ' o_sh_card_closed' : '') + (record.sh_step_badge.raw_value === 'wait' ? ' o_sh_card_waitstep' : '') + (record.sh_is_mine.raw_value ? ' o_sh_card_mine' : '') + (record.sh_kind.raw_value === 'on_hold' ? ' o_sh_card_hold' : '')">
                     <field name="sh_is_mine" invisible="1"/>
+                    <field name="hold_date" invisible="1"/>
+                    <!-- on hold: a yellow band on top (also on a main task of a sequence), the card hatched (scss) -->
+                    <div t-if="record.sh_kind.raw_value === 'on_hold'" class="o_sh_hold_band">
+                        <span><i class="fa fa-pause me-1"/>შეჩერებულია</span>
+                        <span t-if="record.hold_date.raw_value"><t t-esc="record.hold_date.value"/>-დან</span>
+                    </div>
                     <field name="sh_kind" invisible="1"/>
                     <field name="priority" invisible="1"/>
                     <field name="sh_deadline_str" invisible="1"/>
@@ -247,10 +253,10 @@
                         <field name="name" class="o_sh_card_title"/>
                         <field name="sh_number" class="o_sh_card_num"/>
                     </div>
-                    <!-- "მუშავდება" holds four stages: the card says which one. A main task of a sequence
+                    <!-- "მუშავდება" holds four stages: the card says which one (on hold: the band above). A main task of a sequence
                          has no single stage of its own - each step shows where it stands in the list below -->
                     <field name="sh_step_total" invisible="1"/>
-                    <div t-if="!record.sh_step_total.raw_value and ['accepted', 'in_progress', 'on_hold', 'returned'].includes(record.sh_kind.raw_value)">
+                    <div t-if="!record.sh_step_total.raw_value and ['accepted', 'in_progress', 'returned'].includes(record.sh_kind.raw_value)">
                         <span t-att-class="'o_sh_stpill o_sh_stpill_' + record.sh_kind.raw_value" t-esc="record.stage_id.value"/>
                     </div>
                     <div t-if="record.project_id.raw_value or record.parent_id.raw_value" class="o_sh_card_sub">

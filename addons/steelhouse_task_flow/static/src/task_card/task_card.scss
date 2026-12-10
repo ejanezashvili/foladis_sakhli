@@ -246,3 +246,23 @@
     // sent back by the reviewer: to be corrected and sent again
     &.o_sh_my_step_returned { background: #fdecea; color: #b3362d; border: 1px solid #f1bdb7; }
 }
+
+// on hold: yellow band on top, hatched card, grey title (seen from afar in the column)
+.o_kanban_project_tasks .o_kanban_record:has(.o_sh_card_hold) {
+    background: repeating-linear-gradient(135deg, #fff 0 10px, #fbf6e6 10px 20px) !important;
+    border-color: #ecd98f !important;
+}
+.o_sh_card_hold .o_sh_card_title { color: #5b6475; }
+.o_sh_hold_band {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: #d4a017;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
