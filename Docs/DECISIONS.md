@@ -557,7 +557,7 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
 - Consequences: a task of another department where the employee takes part is found in „ჩემი დავალებები“ /
   „მთავარი დავალებები“, not through that department's card.
 
-## D-44 — Resume goes to „მიმდინარე“; button „განახლება“; hold history on the task
+## D-44 — Resume goes back to the stage before the hold; button „განახლება“; hold history on the task
 - Date: 2026-12-10. Status: accepted (owner, in chat: „button სახელად განახლება ... მიმდინარეში უნდა ჩავარდეს ... შეჩერებული იყო თარიღიც ... როდის დაბრუნდა“; mockup approved: „კი გააკეთე“).
 - Standard checked: the stage bar can move a task out of „შეჩერებული“, but the old rule sent it to „ახალი“ (B-10) and the
   form showed nothing after a resume; the hold / resume events were already written (`sh.task.flow.event`) for the report.
@@ -570,4 +570,8 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   steelhouse_hr_tasks 19.0.1.29.0), so the approval is not skipped.
   19.0.1.222.0: a main task whose steps are not all done is resumed into „ახალი“ too - it may be in
   „მიმდინარე“ only after its steps (the button gave „ჯერ ვერ მიიღება“ on ADM-0177).
+  19.0.1.223.0 (owner: „იმ სტატუსზე დაბრუნდეს დავალება საიდანაც გადავიდა შეჩერებულზე“): a resume - the button,
+  a stage click or a project resume - brings the task back to the stage it had before the hold
+  (`sh_pre_hold_stage_id`; for older holds the history line „ეტაპი: X → შეჩერებული“; unknown -> „ახალი“). The two
+  exceptions above stay (open steps, HR before approval -> „ახალი“).
 - Consequences: the earlier test 3 (resume -> „ახალი“) no longer holds; the task does not need „მიღება“ again.

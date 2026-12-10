@@ -75,7 +75,7 @@
                         invisible="not sh_can_hold or sh_on_hold"/>
                 <button name="action_sh_project_resume" type="object" string="▶ პროექტის განახლება" class="btn-success"
                         invisible="not sh_can_hold or not sh_on_hold"
-                        confirm="პროექტი განახლდეს? მასთან ერთად შეჩერებული დავალებები დაბრუნდება „ახალში“."/>
+                        confirm="პროექტი განახლდეს? მასთან ერთად შეჩერებული დავალებები დაბრუნდება იმ სტადიაზე, სადაც შეჩერებამდე იყო."/>
             </xpath>
             <xpath expr="//sheet" position="before">
                 <div class="alert alert-info mb-0" role="alert" invisible="not sh_on_hold">
@@ -106,7 +106,7 @@
         <field name="arch" type="xml">
             <form>
                 <field name="project_id" invisible="1"/>
-                <p class="text-muted">პროექტის ყველა ღია დავალება გადავა „შეჩერებულზე“. განახლებისას ისინი დაბრუნდება „ახალში“.</p>
+                <p class="text-muted">პროექტის ყველა ღია დავალება გადავა „შეჩერებულზე“. განახლებისას ისინი დაბრუნდება იმ სტადიაზე, სადაც შეჩერებამდე იყო.</p>
                 <group>
                     <field name="reason" placeholder="მოკლედ დაწერეთ მიზეზი"/>
                     <field name="resume_date"/>

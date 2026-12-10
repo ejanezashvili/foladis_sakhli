@@ -1,21 +1,24 @@
 """Hold and resume (შეჩერება / განახლება):
 
-- a task taken out of "შეჩერებული" (the button „განახლება“ or any working stage) always lands in
-  "მიმდინარე" (owner 2026-12-10; before: "ახალი");
+- a task taken out of "შეჩერებული" (the button „განახლება“ or any working stage) goes back to the stage
+  it had before the hold (owner 2026-12-10, D-44; before: always "ახალი"). A main task whose steps are not all
+  done cannot be "მიღებული" / "მიმდინარე" - then "ახალი"; HR requests before approval stay in "ახალი";
 - a whole concrete project can be put on hold (administrators / the project manager): all its open
-  tasks go to "შეჩერებული"; resuming the project brings back to "ახალი" only the tasks the project
+  tasks go to "შეჩერებული"; resuming the project brings back to their earlier stage only the tasks the project
   hold stopped (a task held on its own stays held, a finished one stays finished);
 - a single task on hold: only it stops. The next task(s) in its sequence get a notice and a
   permission button (optional, manual): the performer, main responsible or reviewer of the HELD
   task (or an administrator) may let the next one start without waiting. Nobody else can.
 """
+import re
+
 from markupsafe import Markup
 
 from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
 CLOSED = ('1_done', '1_canceled')
-# leaving "შეჩერებული" for one of these stages = resume -> "მიმდინარე" (a project resume: "ახალი")
+# leaving "შეჩერებული" for one of these stages = resume -> the stage before the hold
 RESUME_KINDS = ('new', 'accepted', 'in_progress', 'review', 'done')
 
 
@@ -24,6 +27,8 @@ class ProjectTask(models.Model):
 
     # put on hold together with its project (resuming the project resumes only these)
     sh_held_by_project = fields.Boolean(copy=False, readonly=True)
+    # the stage the task had when it was put on hold - a resume brings it back there
+    sh_pre_hold_stage_id = fields.Many2one('project.task.type', copy=False, readonly=True)
     # the assignee chose to go on although a previous task is on hold
     sh_continue_ok = fields.Boolean('გაგრძელდა შეჩერებული წინა დავალების გარეშე', copy=False, readonly=True)
     sh_prev_held = fields.Boolean(compute='_compute_sh_prev_held')
@@ -154,7 +159,7 @@ class ProjectTask(models.Model):
         """The switch on a step card does not skip "განახლება": a held step is resumed first."""
         task = self._sh_chain_member(task_id)
         if task._sh_is_held():
-            raise UserError(_("„%s“ შეჩერებულია - ჯერ განაახლეთ (გადავა „მიმდინარეში“).", task.name))
+            raise UserError(_("„%s“ შეჩერებულია - ჯერ განაახლეთ (დაბრუნდება წინა სტადიაზე).", task.name))
         return super().sh_chain_toggle_done(task_id)
 
     # ------------------------------------------------------------------ hold: tell the next task
@@ -182,43 +187,79 @@ class ProjectTask(models.Model):
                 body=body, partner_ids=users.partner_id.ids, author_id=self.env.user.partner_id.id,
                 message_type='comment', subtype_xmlid='mail.mt_comment')
 
-    # ------------------------------------------------------------------ resume: always "ახალი"
+    # ------------------------------------------------------------------ resume: back to the stage before the hold
     def write(self, vals):
         if (not vals.get('stage_id') or self.env.context.get('sh_flow_internal')
                 or self.env.context.get('sh_resume_new')):
             return super().write(vals)
         kind = self.env['project.task.type'].browse(vals['stage_id']).sh_kind
+        if kind == 'on_hold':
+            for task in self.filtered(lambda t: t.stage_id and t.stage_id.sh_kind != 'on_hold'):
+                task.sudo().with_context(sh_flow_internal=True).write({'sh_pre_hold_stage_id': task.stage_id.id})
         # cancelling / returning a held task keeps its own way; any working stage means "resume"
-        resumed = self.filtered(lambda t: t.stage_id.sh_kind == 'on_hold') if kind in RESUME_KINDS else self.browse()
+        # the button „განახლება“ may also go back to "დაბრუნებული" (the stage before the hold)
+        is_resume = kind in RESUME_KINDS or self.env.context.get('sh_resume_button')
+        resumed = self.filtered(lambda t: t.stage_id.sh_kind == 'on_hold') if is_resume else self.browse()
         if not resumed:
             return super().write(vals)
         res = True
         rest = self - resumed
         if rest:
             res = super(ProjectTask, rest).write(vals)
-        # each resumed task goes to the "მიმდინარე" stage of its own department ("ახალი" on a project resume)
+        # each resumed task goes back to the stage it had before the hold (see _sh_resume_stage)
         for task in resumed:
-            new = task._sh_stage_of_kind(self.env.context.get('sh_resume_kind') or task._sh_resume_kind())
+            new = task._sh_resume_stage()
             task_vals = dict(vals, stage_id=(new or task.env['project.task.type'].browse(vals['stage_id'])).id)
             task_vals.pop('state', None)
             super(ProjectTask, task.with_context(sh_resume_new=True)).write(task_vals)
-            task.sudo().with_context(sh_flow_internal=True).write({'sh_held_by_project': False})
+            task.sudo().with_context(sh_flow_internal=True).write(
+                {'sh_held_by_project': False, 'sh_pre_hold_stage_id': False})
             task._sh_resumed_notify()
         return res
 
-    def _sh_resume_kind(self):
-        """Where a resumed task lands; other modules may keep a task in "ახალი" (HR before approval).
-        A main task whose steps are not all done yet cannot be in "მიმდინარე" (task_step_wait.py): "ახალი"."""
+    def _sh_pre_hold_stage(self):
+        """The stage before the hold: kept on the task, or (holds older than 19.0.1.223.0) read from the
+        task history line „⏸ დავალება შეჩერდა · ეტაპი: <stage> → შეჩერებული“ (task_log.py)."""
         self.ensure_one()
-        return 'new' if self._sh_step_wait_steps() else 'in_progress'
+        if self.sh_pre_hold_stage_id:
+            return self.sh_pre_hold_stage_id
+        msg = self.env['mail.message'].sudo().search([
+            ('model', '=', 'project.task'), ('res_id', '=', self.id),
+            ('body', 'ilike', 'დავალება შეჩერდა'), ('body', 'ilike', 'ეტაპი')], order='id desc', limit=1)
+        text = re.sub(r'<[^>]+>', ' ', msg.body or '')
+        found = re.search(r'ეტაპი:\s*(.+?)\s*→', text)
+        if not found:
+            return self.env['project.task.type']
+        name = ' '.join(found.group(1).split())
+        stages = self.project_id.type_ids.with_context(lang='ka_GE')
+        return stages.filtered(lambda st: st.name == name and st.sh_kind != 'on_hold')[:1]
+
+    def _sh_resume_kind(self):
+        """Kind of the stage a resumed task goes back to: the one before the hold ("ახალი" when unknown).
+        A main task whose steps are not all done cannot be "მიღებული" / "მიმდინარე" (task_step_wait.py);
+        other modules may keep a task in "ახალი" too (HR before approval)."""
+        self.ensure_one()
+        prev = self._sh_pre_hold_stage()
+        kind = prev.sh_kind if prev.sh_kind in RESUME_KINDS + ('returned',) else 'new'
+        if kind in ('accepted', 'in_progress') and self._sh_step_wait_steps():
+            kind = 'new'
+        return kind
+
+    def _sh_resume_stage(self):
+        self.ensure_one()
+        kind = self._sh_resume_kind()
+        prev = self._sh_pre_hold_stage()
+        if prev.sh_kind == kind and prev in self.project_id.type_ids:
+            return prev
+        return self._sh_stage_of_kind(kind) or self._sh_stage_of_kind('new')
 
     def action_sh_resume(self):
-        """Button „განახლება“ on a held task: back to work, stage "მიმდინარე" (see write)."""
+        """Button „განახლება“ on a held task: back to the stage before the hold (see write)."""
         for task in self.filtered(lambda t: t._sh_is_held()):
-            stage = task._sh_stage_of_kind(task._sh_resume_kind()) or task._sh_stage_of_kind('new')
+            stage = task._sh_resume_stage()
             if not stage:
-                raise UserError(_("დეპარტამენტს „მიმდინარე“ სტადია არ აქვს."))
-            task.write({'stage_id': stage.id})
+                raise UserError(_("დეპარტამენტს „ახალი“ სტადია არ აქვს."))
+            task.with_context(sh_resume_button=True).write({'stage_id': stage.id})
         return True
 
     def _sh_resumed_notify(self):
@@ -292,13 +333,13 @@ class ProjectProject(models.Model):
             ('sh_project_id', '=', self.id), ('sh_held_by_project', '=', True), ('state', 'not in', CLOSED)])
         tasks = tasks.filtered(lambda t: t.stage_id.sh_kind == 'on_hold')
         for task in tasks:
-            new = task._sh_stage_of_kind('new')
+            new = task._sh_resume_stage()
             if new:
-                task.with_context(sh_resume_kind='new').write({'stage_id': new.id})
+                task.write({'stage_id': new.id})
         self.env['project.task'].sudo().search([('sh_project_id', '=', self.id), ('sh_held_by_project', '=', True)]) \
             .with_context(sh_flow_internal=True).write({'sh_held_by_project': False})
         self.sudo().write({'sh_on_hold': False, 'sh_resume_date': fields.Date.context_today(self)})
-        self.message_post(body=Markup('▶ <b>%s</b>') % _("პროექტი განახლდა - %s დავალება დაბრუნდა „ახალში“", len(tasks)))
+        self.message_post(body=Markup('▶ <b>%s</b>') % _("პროექტი განახლდა - %s დავალება დაბრუნდა წინა სტადიაზე", len(tasks)))
         return True
 
 
