@@ -556,3 +556,16 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   old action sent no context key and kept showing all 52).
 - Consequences: a task of another department where the employee takes part is found in „ჩემი დავალებები“ /
   „მთავარი დავალებები“, not through that department's card.
+
+## D-44 — Resume goes to „მიმდინარე“; button „განახლება“; hold history on the task
+- Date: 2026-12-10. Status: accepted (owner, in chat: „button სახელად განახლება ... მიმდინარეში უნდა ჩავარდეს ... შეჩერებული იყო თარიღიც ... როდის დაბრუნდა“; mockup approved: „კი გააკეთე“).
+- Standard checked: the stage bar can move a task out of „შეჩერებული“, but the old rule sent it to „ახალი“ (B-10) and the
+  form showed nothing after a resume; the hold / resume events were already written (`sh.task.flow.event`) for the report.
+- Decision: `models/task_hold.py` - a task leaving „შეჩერებული“ lands in „მიმდინარე“ (a project resume still brings its
+  tasks back to „ახალი“, context `sh_resume_kind`); button „▶ განახლება“ (`action_sh_resume`) on a held task.
+  `models/task_hold_history.py` - the form shows every hold (date, reason, who, resumed, by whom, days) and, until the
+  task is closed, a green line „განახლდა ... · იდგა N დღე · განაახლა ...“. On the board a held card has a yellow band
+  (19.0.1.219.0 - 220.0). 19.0.1.221.0.
+  An HR request („კადრები“) held before the director's approval is resumed into „ახალი“ (`_sh_resume_kind`,
+  steelhouse_hr_tasks 19.0.1.29.0), so the approval is not skipped.
+- Consequences: the earlier test 3 (resume -> „ახალი“) no longer holds; the task does not need „მიღება“ again.

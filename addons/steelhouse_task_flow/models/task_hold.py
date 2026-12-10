@@ -1,6 +1,7 @@
 """Hold and resume (შეჩერება / განახლება):
 
-- a task taken out of "შეჩერებული" (to any stage) always lands in "ახალი" - it is accepted again;
+- a task taken out of "შეჩერებული" (the button „განახლება“ or any working stage) always lands in
+  "მიმდინარე" (owner 2026-12-10; before: "ახალი");
 - a whole concrete project can be put on hold (administrators / the project manager): all its open
   tasks go to "შეჩერებული"; resuming the project brings back to "ახალი" only the tasks the project
   hold stopped (a task held on its own stays held, a finished one stays finished);
@@ -14,7 +15,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import UserError
 
 CLOSED = ('1_done', '1_canceled')
-# leaving "შეჩერებული" for one of these stages = resume -> "ახალი"
+# leaving "შეჩერებული" for one of these stages = resume -> "მიმდინარე" (a project resume: "ახალი")
 RESUME_KINDS = ('new', 'accepted', 'in_progress', 'review', 'done')
 
 
@@ -153,7 +154,7 @@ class ProjectTask(models.Model):
         """The switch on a step card does not skip "განახლება": a held step is resumed first."""
         task = self._sh_chain_member(task_id)
         if task._sh_is_held():
-            raise UserError(_("„%s“ შეჩერებულია - ჯერ განაახლეთ (დაბრუნდება „ახალში“).", task.name))
+            raise UserError(_("„%s“ შეჩერებულია - ჯერ განაახლეთ (გადავა „მიმდინარეში“).", task.name))
         return super().sh_chain_toggle_done(task_id)
 
     # ------------------------------------------------------------------ hold: tell the next task
@@ -195,9 +196,9 @@ class ProjectTask(models.Model):
         rest = self - resumed
         if rest:
             res = super(ProjectTask, rest).write(vals)
-        # each resumed task goes to the "ახალი" stage of its own department
+        # each resumed task goes to the "მიმდინარე" stage of its own department ("ახალი" on a project resume)
         for task in resumed:
-            new = task._sh_stage_of_kind('new')
+            new = task._sh_stage_of_kind(self.env.context.get('sh_resume_kind') or task._sh_resume_kind())
             task_vals = dict(vals, stage_id=(new or task.env['project.task.type'].browse(vals['stage_id'])).id)
             task_vals.pop('state', None)
             super(ProjectTask, task.with_context(sh_resume_new=True)).write(task_vals)
@@ -205,10 +206,25 @@ class ProjectTask(models.Model):
             task._sh_resumed_notify()
         return res
 
+    def _sh_resume_kind(self):
+        """Where a resumed task lands; other modules may keep a task in "ახალი" (HR before approval)."""
+        self.ensure_one()
+        return 'in_progress'
+
+    def action_sh_resume(self):
+        """Button „განახლება“ on a held task: back to work, stage "მიმდინარე" (see write)."""
+        for task in self.filtered(lambda t: t._sh_is_held()):
+            stage = task._sh_stage_of_kind(task._sh_resume_kind()) or task._sh_stage_of_kind('new')
+            if not stage:
+                raise UserError(_("დეპარტამენტს „მიმდინარე“ სტადია არ აქვს."))
+            task.write({'stage_id': stage.id})
+        return True
+
     def _sh_resumed_notify(self):
         self.ensure_one()
         users = self.user_ids.filtered(lambda u: u.active and not u.share) - self.env.user
-        body = Markup('▶ <b>%s</b>') % _("დავალება განახლდა - დაბრუნდა „ახალში“ (განაახლა: %s)", self.env.user.name)
+        where = self.stage_id.name or ''
+        body = Markup('▶ <b>%s</b>') % _("დავალება განახლდა - გადავიდა „%s“-ში (განაახლა: %s)", where, self.env.user.name)
         self.sudo().with_context(mail_post_autofollow=False).message_post(
             body=body, partner_ids=users.partner_id.ids, author_id=self.env.user.partner_id.id,
             message_type='comment' if users else 'notification',
@@ -277,7 +293,7 @@ class ProjectProject(models.Model):
         for task in tasks:
             new = task._sh_stage_of_kind('new')
             if new:
-                task.write({'stage_id': new.id})
+                task.with_context(sh_resume_kind='new').write({'stage_id': new.id})
         self.env['project.task'].sudo().search([('sh_project_id', '=', self.id), ('sh_held_by_project', '=', True)]) \
             .with_context(sh_flow_internal=True).write({'sh_held_by_project': False})
         self.sudo().write({'sh_on_hold': False, 'sh_resume_date': fields.Date.context_today(self)})

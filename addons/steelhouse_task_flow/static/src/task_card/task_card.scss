@@ -266,3 +266,17 @@
     font-weight: 600;
     white-space: nowrap;
 }
+
+// task form: hold history (models/task_hold_history.py)
+.o_sh_hold_hist {
+    margin: 12px 0 4px;
+    border: 1px solid #f0dc9a;
+    border-radius: 10px;
+    background: #fffdf5;
+    padding: 8px 12px 4px;
+    .o_sh_hold_hist_title { font-weight: 600; margin-bottom: 4px; small { font-weight: 400; color: #6c757d; } }
+    table { background: transparent; }
+    th { font-size: 0.8rem; color: #6c757d; font-weight: 600; white-space: nowrap; background: transparent; }
+    td { background: transparent; }
+    .o_sh_hold_now { background: #fdf5dc; color: #7a5a00; border-radius: 10px; padding: 1px 9px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+}

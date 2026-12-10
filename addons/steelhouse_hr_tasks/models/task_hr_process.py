@@ -174,6 +174,12 @@ class ProjectTask(models.Model):
         it_o, it_h = iter(others), iter(hr_tasks)
         return self.browse([next(it_h).id if hr else next(it_o).id for hr in is_hr])
 
+    # a held HR request not yet approved by the director is resumed into "ახალი", not "მიმდინარე" (D-44)
+    def _sh_resume_kind(self):
+        if self.sh_hr_kind and not self.parent_id and self.sh_hr_state in ('new', 'director'):
+            return 'new'
+        return super()._sh_resume_kind()
+
     # ------------------------------------------------------------------ the shared columns follow the process
     def write(self, vals):
         if 'stage_id' in vals and not self.env.context.get('sh_hr_move'):

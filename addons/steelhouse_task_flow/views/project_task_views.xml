@@ -150,6 +150,11 @@
             <xpath expr="//page[@name='description_page']" position="before">
                 <xpath expr="//page[@name='task_dependencies']" position="move"/>
             </xpath>
+            <!-- every hold of the task: dates, reason, who, days -->
+            <xpath expr="//notebook" position="before">
+                <field name="sh_hold_count" invisible="1"/>
+                <field name="sh_hold_history" readonly="1" nolabel="1" class="w-100" invisible="not sh_hold_count"/>
+            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="sh_reasons" string="მიზეზები" invisible="sh_kind not in ('on_hold', 'returned', 'cancelled')">
                     <group>
@@ -181,6 +186,9 @@
                 <field name="sh_kind" invisible="1"/>
                 <field name="sh_is_admin" invisible="1"/>
                 <field name="sh_step_wait" invisible="1"/>
+                <!-- held: back to work, stage "მიმდინარე" (models/task_hold.py) -->
+                <button name="action_sh_resume" type="object" string="▶ განახლება" class="btn-success"
+                        invisible="is_template or not project_id or sh_kind != 'on_hold'"/>
                 <button name="action_sh_accept" type="object" string="✋ მიღება" class="btn-primary"
                         invisible="is_template or not project_id or uid not in user_ids or sh_kind != 'new' or state == '04_waiting_normal' or sh_step_wait"/>
                 <button name="action_sh_review_ok" type="object" string="☐ შემოწმებულია" class="o_sh_btn_review"
@@ -203,6 +211,11 @@
                 </div>
                 <div class="alert alert-info mb-0" role="alert" invisible="sh_kind != 'on_hold'">
                     <b>შეჩერებულია:</b> <field name="sh_hold_info" readonly="1" class="d-inline"/>
+                </div>
+                <!-- resumed: when and by whom, until the task is closed (models/task_hold_history.py) -->
+                <div class="alert alert-success mb-0" role="alert"
+                     invisible="not sh_resume_info or sh_kind in ('on_hold', 'done', 'cancelled')">
+                    <b>▶</b> <field name="sh_resume_info" readonly="1" class="d-inline"/>
                 </div>
                 <div class="alert alert-warning mb-0" role="alert" invisible="sh_kind != 'returned'">
                     <b>დაბრუნდა შესასწორებლად:</b> <field name="return_reason" readonly="1" class="d-inline"/>
