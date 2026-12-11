@@ -10,3 +10,7 @@ __pycache__/
 Docs/HR/
 Docs/*პაროლ*
 Docs/თანამშრომლების სია*.xlsx
+
+# manual generator deps
+Docs/სახელმძღვანელო/src/node_modules/
+Docs/სახელმძღვანელო/src/package-lock.json

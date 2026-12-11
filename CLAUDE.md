@@ -68,7 +68,12 @@ powershell -File deploy\manual_video\run.ps1 v4_sequence.py -Fast
 - Kanban cards on the employee's board: pick a card by `.o_sh_card_title`, not by text.
 
 ## Workflow
-PRD -> SPEC -> PLAN -> code -> check on the live server -> `/docs-sync`.
+PRD -> SPEC -> PLAN -> code -> check on the live server -> `/docs-sync` -> user manual.
+- User manual (owner 2026-12-11): every deploy that changes what users see also updates the Word manual in
+  `Docs/სახელმძღვანელო/` - outdated text and pictures removed, the new feature added - and the PDF lesson in the
+  course („ახალი თანამშრომლისთვის“ / „HR-ისთვის“). „დავალებების მართვა“ is built from `Docs/სახელმძღვანელო/src/`
+  (`tasks/guide_doc.js` + `tasks/shots/`, read-only screenshots `tasks/shots_update.py`; `build.ps1` = docx + table of
+  contents + PDF via Word). Video manuals are not updated.
 `Docs/PLAN.md` must be approved by the owner before implementation starts.
 
 ## Docs map
