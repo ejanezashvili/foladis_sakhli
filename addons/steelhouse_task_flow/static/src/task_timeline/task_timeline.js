@@ -1,4 +1,5 @@
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, useRef, useState } from "@odoo/owl";
+import { deserializeDateTime } from "@web/core/l10n/dates";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { downloadTablePdf } from "@steelhouse_task_flow/sh_pdf/sh_pdf";
@@ -57,6 +58,7 @@ export class TaskTimeline extends Component {
 
     setup() {
         this.orm = useService("orm");
+        this.kpiListRef = useRef("kpiList");
         this.action = useService("action");
         // narrower name column on phones
         // embedded on the home page ("ჩემი"): my tasks only, this week by default, statuses to pick
@@ -70,6 +72,8 @@ export class TaskTimeline extends Component {
         this.state = useState({
             view: "timeline",
             scope: "mine",
+            // a summary card pressed: its tasks are listed under the Timeline
+            kpiList: null,
             detail: false,
             showDone: false,
             work: null,
@@ -258,6 +262,7 @@ export class TaskTimeline extends Component {
     // ---------------------------------------------------------------- data
     async load() {
         this.state.loading = true;
+        this.state.kpiList = null;
         const { from, to } = this.range;
         if (this.state.view === "returns") {
             const mine = this.state.scope === "mine";
@@ -397,9 +402,40 @@ export class TaskTimeline extends Component {
             { key: "done", label: "დასრულებული ამ პერიოდში", ids: done },
         ];
     }
-    // a card opens its tasks as a list, like the numbers of the other reports
-    setKpi(k) {
-        this.openIds(k.ids, `${k.label}: ${this.periodLabel}`);
+    // a card lists its tasks under the Timeline (the page stays); pressed again: the list closes
+    async setKpi(k) {
+        if (this.state.kpiList && this.state.kpiList.key === k.key) {
+            this.state.kpiList = null;
+            return;
+        }
+        const list = { key: k.key, label: k.label, ids: k.ids, rows: [], loading: true };
+        this.state.kpiList = list;
+        const recs = await this.orm.read("project.task", k.ids,
+            ["sh_number", "name", "project_id", "user_ids", "date_deadline", "stage_id"]);
+        if (this.state.kpiList?.key !== k.key) {
+            return;
+        }
+        const byId = Object.fromEntries(recs.map((r) => [r.id, r]));
+        this.state.kpiList.rows = k.ids.filter((id) => byId[id]).map((id) => {
+            const r = byId[id];
+            return {
+                id,
+                number: r.sh_number || "",
+                name: r.name,
+                department: r.project_id ? r.project_id[1] : "",
+                users: r.user_ids,
+                deadline: r.date_deadline ? deserializeDateTime(r.date_deadline).toFormat("dd.MM.yyyy") : "-",
+                stage: r.stage_id ? r.stage_id[1] : "",
+            };
+        });
+        this.state.kpiList.loading = false;
+        setTimeout(() => this.kpiListRef.el?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    }
+    openKpiFull() {
+        const l = this.state.kpiList;
+        if (l) {
+            this.openIds(l.ids, `${l.label}: ${this.periodLabel}`);
+        }
     }
     get shownGroups() {
         if (!this.state.kpi) {

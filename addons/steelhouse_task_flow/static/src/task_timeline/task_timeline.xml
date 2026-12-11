@@ -57,8 +57,11 @@
                 <!-- summary: four cards, a press opens those tasks as a list -->
                 <div t-if="!embedded and state.data" class="o_sh_tl_kpis">
                     <t t-foreach="kpis" t-as="k" t-key="k.key">
-                        <button t-att-class="'o_sh_tl_kpi o_sh_tl_kpi_' + k.key" t-att-disabled="!k.ids.length"
-                                title="დავალებების სიის გახსნა" t-on-click="() => this.setKpi(k)">
+                        <button t-att-class="'o_sh_tl_kpi o_sh_tl_kpi_' + k.key + (state.kpiList and state.kpiList.key === k.key ? ' active' : '')"
+                                t-att-disabled="!k.ids.length"
+                                t-att-title="state.kpiList and state.kpiList.key === k.key ? 'სიის აკეცვა' : 'დავალებების სია Timeline-ის ქვემოთ'"
+                                t-on-click="() => this.setKpi(k)">
+                            <i t-if="k.ids.length" t-att-class="'fa o_sh_tl_kpi_chev ' + (state.kpiList and state.kpiList.key === k.key ? 'fa-chevron-up' : 'fa-chevron-down')"/>
                             <small><i/><t t-esc="k.label"/></small>
                             <b t-esc="k.ids.length"/>
                         </button>
@@ -171,6 +174,32 @@
                             </t>
                         </t>
                     </div>
+                </div>
+                <!-- the tasks of the pressed summary card, under the Timeline -->
+                <div t-if="!embedded and state.kpiList" class="o_sh_tl_kpilist" t-ref="kpiList">
+                    <div class="o_sh_tl_kpilist_head">
+                        <b><t t-esc="state.kpiList.label"/> · <t t-esc="state.kpiList.ids.length"/> დავალება</b>
+                        <span class="text-muted ms-1">· <t t-esc="periodLabel"/></span>
+                        <span class="ms-auto d-flex gap-3">
+                            <a href="#" t-on-click.prevent="openKpiFull"><i class="fa fa-expand me-1"/>სრულ სიად გახსნა</a>
+                            <a href="#" class="text-muted" t-on-click.prevent="() => this.state.kpiList = null"><i class="fa fa-times me-1"/>დახურვა</a>
+                        </span>
+                    </div>
+                    <div t-if="state.kpiList.loading" class="p-3 text-muted"><i class="fa fa-spinner fa-spin me-1"/>იტვირთება...</div>
+                    <table t-else="" class="o_sh_tl_kpilist_table">
+                        <thead><tr><th>№</th><th>დავალება</th><th>დეპარტამენტი</th><th>შემსრულებელი</th><th>ვადა</th><th>სტადია</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="state.kpiList.rows" t-as="r" t-key="r.id" t-on-click="() => this.openTask(r.id)" title="დავალების გახსნა">
+                                <td class="o_sh_tl_kpilist_num" t-esc="r.number"/>
+                                <td t-esc="r.name"/>
+                                <td t-esc="r.department"/>
+                                <td><img t-foreach="r.users.slice(0, 5)" t-as="u" t-key="u" class="o_sh_tl_kpilist_av" t-att-src="'/web/image/res.users/' + u + '/avatar_128'" alt=""/>
+                                    <span t-if="r.users.length > 5" class="text-muted small">+<t t-esc="r.users.length - 5"/></span></td>
+                                <td t-esc="r.deadline"/>
+                                <td><span class="o_sh_tl_kpilist_stage" t-esc="r.stage"/></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </t>
 
