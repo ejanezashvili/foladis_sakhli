@@ -54,14 +54,13 @@
 
             <!-- ============ TIMELINE ============ -->
             <t t-if="state.view === 'timeline'">
-                <!-- summary: four cards, a press shows only those tasks -->
+                <!-- summary: four cards, a press opens those tasks as a list -->
                 <div t-if="!embedded and state.data" class="o_sh_tl_kpis">
                     <t t-foreach="kpis" t-as="k" t-key="k.key">
-                        <button t-att-class="'o_sh_tl_kpi o_sh_tl_kpi_' + k.key + (state.kpi === k.key ? ' active' : '')"
-                                t-att-title="state.kpi === k.key ? 'ყველას ჩვენება' : 'მხოლოდ ამ დავალებების ჩვენება'"
-                                t-on-click="() => this.setKpi(k.key)">
+                        <button t-att-class="'o_sh_tl_kpi o_sh_tl_kpi_' + k.key" t-att-disabled="!k.ids.length"
+                                title="დავალებების სიის გახსნა" t-on-click="() => this.setKpi(k)">
                             <small><i/><t t-esc="k.label"/></small>
-                            <b t-esc="k.count"/>
+                            <b t-esc="k.ids.length"/>
                         </button>
                     </t>
                 </div>

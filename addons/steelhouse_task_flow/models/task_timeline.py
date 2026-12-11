@@ -131,10 +131,11 @@ class ProjectTask(models.Model):
             'total': len(items),
             'overdue': sum(1 for _t, i in items if i['overdue']),
             # the card "დასრულებული": done in the period, also when the list shows only open tasks
-            'done_count': self.search_count(base + [
+            'done_ids': self.search(base + [
                 ('state', '=', '1_done'),
                 ('date_last_stage_update', '>=', datetime.combine(d_from, time.min)),
-                ('date_last_stage_update', '<', datetime.combine(d_to + timedelta(days=1), time.min))]),
+                ('date_last_stage_update', '<', datetime.combine(d_to + timedelta(days=1), time.min))],
+                limit=MAX_TASKS).ids,
             'truncated': len(tasks) >= MAX_TASKS,
             'departments': [{'id': d.id, 'name': d.name} for d in depts],
             'users': [{'id': u.id, 'name': u.name} for u in users],

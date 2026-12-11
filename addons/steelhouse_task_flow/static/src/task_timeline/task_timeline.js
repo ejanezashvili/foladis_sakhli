@@ -376,33 +376,30 @@ export class TaskTimeline extends Component {
         return !this.state.kpi || this.kpiKind(t) === this.state.kpi;
     }
     get kpis() {
-        const n = { doing: 0, review: 0, late: 0 };
+        const ids = { doing: [], review: [], late: [] };
         const seen = new Set();
         for (const g of this.state.data.groups) {
             for (const t of g.tasks) {
                 if (!seen.has(t.id)) {
                     seen.add(t.id);
                     const k = this.kpiKind(t);
-                    if (k in n) {
-                        n[k]++;
+                    if (k in ids) {
+                        ids[k].push(t.id);
                     }
                 }
             }
         }
+        const done = this.state.data.done_ids || [];
         return [
-            { key: "doing", label: "მიმდინარე", count: n.doing },
-            { key: "review", label: "შემოწმებაზე", count: n.review },
-            { key: "late", label: "ვადაგადაცილებული", count: n.late },
-            { key: "done", label: "დასრულებული ამ პერიოდში", count: this.state.data.done_count || 0 },
+            { key: "doing", label: "ღია", ids: ids.doing },
+            { key: "review", label: "შემოწმებაზე", ids: ids.review },
+            { key: "late", label: "ვადაგადაცილებული", ids: ids.late },
+            { key: "done", label: "დასრულებული ამ პერიოდში", ids: done },
         ];
     }
-    // press = only these tasks; press again = all. "დასრულებული" also loads the closed ones.
-    setKpi(key) {
-        this.state.kpi = this.state.kpi === key ? null : key;
-        if (this.state.kpi === "done" && !this.state.showDone) {
-            this.state.showDone = true;
-            this.load();
-        }
+    // a card opens its tasks as a list, like the numbers of the other reports
+    setKpi(k) {
+        this.openIds(k.ids, `${k.label}: ${this.periodLabel}`);
     }
     get shownGroups() {
         if (!this.state.kpi) {

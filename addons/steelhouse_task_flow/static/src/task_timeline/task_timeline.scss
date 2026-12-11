@@ -496,7 +496,7 @@ $sh-row: 34px;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
         gap: 12px;
-        margin-bottom: 12px;
+        margin: 0 16px 12px;
     }
     .o_sh_tl_kpi {
         text-align: left;
@@ -510,7 +510,7 @@ $sh-row: 34px;
         small i { width: 10px; height: 10px; border-radius: 3px; background: #2f6aa8; }
         b { display: block; font-size: 1.75rem; line-height: 1.2; margin-top: 2px; }
         &:hover { border-color: #2f6aa8; box-shadow: 0 3px 10px rgba(35, 82, 145, 0.1); }
-        &.active { border-color: #235291; box-shadow: inset 0 0 0 1px #235291; background: #f4f8fc; }
+        &:disabled { opacity: 1; cursor: default; box-shadow: none; border-color: #dde3eb; }
     }
     .o_sh_tl_kpi_review small i { background: #f0883e; }
     .o_sh_tl_kpi_late small i { background: #dc3545; }
