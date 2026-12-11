@@ -8,6 +8,12 @@ $sh-row: 34px;
     height: 100%;
     min-height: 0;
     background: #f4f8fc;
+    // a summary card's list is open under the Timeline: the page scrolls, the Timeline keeps its own height
+    &.o_sh_tl_haslist {
+        overflow-y: auto;
+        > .o_sh_tl_scroll { flex: 0 0 auto; max-height: 62vh; }
+        > .o_sh_tl_kpilist { flex: 0 0 auto; }
+    }
 
     .o_sh_tl_bar {
         display: flex;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="steelhouse_task_flow.TaskTimeline">
-        <div t-att-class="embedded ? 'o_sh_tl o_sh_tl_embedded' : 'o_action o_sh_tl'">
+        <div t-att-class="(embedded ? 'o_sh_tl o_sh_tl_embedded' : 'o_action o_sh_tl') + (state.kpiList and state.view === 'timeline' ? ' o_sh_tl_haslist' : '')">
             <!-- top: tabs (heads only) + period -->
             <div class="o_sh_tl_bar">
                 <div t-if="!embedded" class="o_sh_tl_tabs">
