@@ -73,6 +73,6 @@
             <p class="o_view_nocontent_smiling_face">მთავარი პასუხისმგებელი ჯერ არ შეცვლილა</p>
         </field>
     </record>
-    <menuitem id="menu_sh_responsible_change" name="პასუხისმგებლის და შემსრულებლის ცვლილებები" parent="project.menu_project_report"
-              action="action_sh_responsible_change" sequence="4"/>
+    <menuitem id="menu_sh_responsible_change" name="პასუხისმგებლის და შემსრულებლის ცვლილებები" parent="menu_sh_report_more"
+              action="action_sh_responsible_change" sequence="1"/>
 </odoo>

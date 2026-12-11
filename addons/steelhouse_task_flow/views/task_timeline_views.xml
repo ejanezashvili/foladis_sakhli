@@ -19,4 +19,15 @@
     </record>
     <menuitem id="menu_sh_task_timeline_report" name="Timeline და დატვირთვა" parent="project.menu_project_report"
               action="action_sh_task_timeline" sequence="1"/>
+
+    <!-- the top bar of "რეპორტინგი" did not fit (the last items ran over the icons on the right): three main reports
+         stay on the bar, the rest go to the dropdown "სხვა" (owner 2026-12-11, variant B) -->
+    <menuitem id="menu_sh_report_more" name="სხვა" parent="project.menu_project_report" sequence="9"/>
+    <record id="project.menu_project_report_task_analysis" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_sh_report_more"/>
+    </record>
+    <!-- Odoo's customer ratings are not used -->
+    <record id="project.rating_rating_menu_project" model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
 </odoo>
