@@ -579,3 +579,16 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   19.0.1.225.0: the same mark on the step cards of the sequence diagram (`task_chain`, node `resumed`), next to the
   deadline; a play icon instead of the „▶“ character, which Edge drew as a blue emoji.
 - Consequences: the earlier test 3 (resume -> „ახალი“) no longer holds; the task does not need „მიღება“ again.
+
+## D-45 — Column „შეჩერებული“ on the boards and in „ჩემი დავალებები“
+- Date: 2026-12-11. Status: accepted (owner, in chat: „შეჩერებულია ეტაპი არ გვაქ ამ ფაიფლაინში ... რო შეაჩერებენ მთავარ
+  დავალებას გადავარდეს ... ასევე „ჩემი დავალებები“ მანდაც“; for „ჩემი დავალებები“ chose: add it to the personal columns).
+- Standard checked: the boards are grouped by `sh_phase` (task_phase.py), where a held task was in „მუშავდება“;
+  „ჩემი დავალებები“ is grouped by Odoo's personal stages (per user: შემოსულები, დღეს, ეს კვირა ...), which know
+  nothing about the task's stage.
+- Decision: `sh_phase` gets the value `hold` („შეჩერებული“, after „მუშავდება“, always shown); a card dropped there
+  opens the hold dialog (reason), a card dropped out of it is a resume. `models/task_personal_hold.py` - every user
+  gets the personal column „შეჩერებული“ (`sh_personal_hold`); a held task moves there for its assignees and goes
+  back to the personal column it was in when it leaves „შეჩერებული“; it can't be dragged into / out of it by hand.
+  On upgrade the held tasks move there. 19.0.1.227.0.
+- Consequences: every board grouped by `sh_phase` (departments, მთავარი დავალებები, ⟳ განმეორებადი) has five columns.

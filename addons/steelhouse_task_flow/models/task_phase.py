@@ -1,8 +1,8 @@
-"""Task boards show four columns instead of the stages: ახალი / მუშავდება / შემოწმებაზე / დასრულებული.
+"""Task boards show five columns instead of the stages: ახალი / მუშავდება / შეჩერებული / შემოწმებაზე / დასრულებული.
 
 The stages (and their kinds) stay as they are - reminders, work time, approvals, reports keep using
-them. `sh_phase` only groups them for the board: "მუშავდება" = მიღებული, მიმდინარე, შეჩერებული,
-დაბრუნებული. Dragging a card to another column moves the task to the matching stage, with the
+them. `sh_phase` only groups them for the board: "მუშავდება" = მიღებული, მიმდინარე, დაბრუნებული;
+a held task (also a main task of a sequence) stands in its own column "შეჩერებული" (owner 2026-12-11, D-45). Dragging a card to another column moves the task to the matching stage, with the
 usual rules. A main task of a sequence leaves "ახალი" by itself when its first step is started.
 """
 from markupsafe import Markup
@@ -13,16 +13,17 @@ from odoo.exceptions import UserError
 PHASES = [
     ('new', 'ახალი'),
     ('wip', 'მუშავდება'),
+    ('hold', 'შეჩერებული'),
     ('review', 'შემოწმებაზე'),
     ('done', 'დასრულებული'),
     ('cancelled', 'გაუქმებული'),
 ]
 KIND_PHASE = {
-    'new': 'new', 'accepted': 'wip', 'in_progress': 'wip', 'on_hold': 'wip', 'returned': 'wip',
+    'new': 'new', 'accepted': 'wip', 'in_progress': 'wip', 'on_hold': 'hold', 'returned': 'wip',
     'review': 'review', 'done': 'done', 'cancelled': 'cancelled',
 }
 # the stage kind a card gets when it is dropped into a column
-PHASE_KIND = {'new': 'new', 'wip': 'in_progress', 'review': 'review', 'done': 'done', 'cancelled': 'cancelled'}
+PHASE_KIND = {'new': 'new', 'wip': 'in_progress', 'hold': 'on_hold', 'review': 'review', 'done': 'done', 'cancelled': 'cancelled'}
 # a step in one of these kinds means the work on the sequence has begun
 STARTED_KINDS = ('accepted', 'in_progress', 'review', 'done')
 
@@ -33,7 +34,7 @@ class ProjectTask(models.Model):
     sh_phase = fields.Selection(
         PHASES, string='ეტაპი', compute='_compute_sh_phase', inverse='_inverse_sh_phase',
         store=True, index=True, group_expand='_read_group_sh_phase',
-        help="დაფის სვეტი. „მუშავდება“ აერთიანებს სტადიებს: მიმდინარე, შეჩერებული, დაბრუნებული.")
+        help="დაფის სვეტი. „მუშავდება“ აერთიანებს სტადიებს: მიღებული, მიმდინარე, დაბრუნებული.")
 
     @api.depends('stage_id.sh_kind')
     def _compute_sh_phase(self):
@@ -57,8 +58,8 @@ class ProjectTask(models.Model):
 
     @api.model
     def _read_group_sh_phase(self, values, domain):
-        """Board columns: the four phases always; "გაუქმებული" only when there are such tasks."""
-        return ['new', 'wip', 'review', 'done'] + (['cancelled'] if 'cancelled' in values else [])
+        """Board columns: the five phases always; "გაუქმებული" only when there are such tasks."""
+        return ['new', 'wip', 'hold', 'review', 'done'] + (['cancelled'] if 'cancelled' in values else [])
 
     @api.model_create_multi
     def create(self, vals_list):
