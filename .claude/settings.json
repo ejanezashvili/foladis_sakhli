@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "if command -v py >/dev/null 2>&1; then exec py .claude/hooks/manual_reminder.py; else exec python3 .claude/hooks/manual_reminder.py; fi" }
+        ]
+      }
+    ]
+  }
+}

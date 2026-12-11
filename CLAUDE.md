@@ -74,6 +74,8 @@ PRD -> SPEC -> PLAN -> code -> check on the live server -> `/docs-sync` -> user 
   course („ახალი თანამშრომლისთვის“ / „HR-ისთვის“). „დავალებების მართვა“ is built from `Docs/სახელმძღვანელო/src/`
   (`tasks/guide_doc.js` + `tasks/shots/`, read-only screenshots `tasks/shots_update.py`; `build.ps1` = docx + table of
   contents + PDF via Word). Video manuals are not updated.
+  Whoever works with Claude: after a commit that changes a view / screen / rule, tell the user in Georgian
+  „ეს ცვლილება სახელმძღვანელოშიც უნდა აისახოს - დავამატო?“ (the hook `.claude/hooks/manual_reminder.py` also says so).
 `Docs/PLAN.md` must be approved by the owner before implementation starts.
 
 ## Docs map
