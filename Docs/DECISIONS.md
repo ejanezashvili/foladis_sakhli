@@ -592,3 +592,14 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   back to the personal column it was in when it leaves „შეჩერებული“; it can't be dragged into / out of it by hand.
   On upgrade the held tasks move there. 19.0.1.227.0.
 - Consequences: every board grouped by `sh_phase` (departments, მთავარი დავალებები, ⟳ განმეორებადი) has five columns.
+
+## D-46 — An employee sees his own wage in „ჩემი პროფილი“
+- Date: 2026-12-12. Status: accepted (owner, in chat: „კი თანამშრომელსა საკუთარი ხელფასი დაინახოს“).
+- Standard checked: the wage is `hr.version.wage` with `groups="hr.group_hr_manager"`; `hr.version` has no access
+  row for plain users; the profile form (`hr.res_users_view_form_preferences`) and `SELF_READABLE_FIELDS` have no
+  wage; no setting shows it. Giving employees an HR group would show everyone's cards and wages (undone on 2026-12-09).
+- Decision: `steelhouse_hr/models/user_own_wage.py` - computed, not stored `res.users.sh_own_wage` (+ currency)
+  read with sudo from the user's current version only for the user himself (or an HR administrator); shown read-only
+  in „ჩემი პროფილი“ → „პირადი“ → „ხელფასი“. 19.0.1.75.0.
+- Consequences: empty until HR fills the wage on the card (on 2026-12-12 no employee had one); a colleague's profile
+  never shows it.

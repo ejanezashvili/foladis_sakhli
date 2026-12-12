@@ -10,3 +10,4 @@ from . import leave_report
 from . import employee_absence
 from . import mandatory_day_monthly
 from . import leave_auditlog_flush
+from . import user_own_wage

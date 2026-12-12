@@ -33,6 +33,21 @@
         </field>
     </record>
 
+    <!-- D-46: the employee's own wage on „ჩემი პროფილი“ → „პირადი“ (read-only, nobody else's) -->
+    <record id="view_users_form_preferences_sh_own_wage" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.steelhouse.own.wage</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="hr.res_users_view_form_preferences"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='private_information']/group" position="inside">
+                <group string="ხელფასი" name="sh_own_wage">
+                    <field name="sh_own_wage_currency_id" invisible="1"/>
+                    <field name="sh_own_wage" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
     <!-- "My activities" list: rows as cards, "linked to" in parts (style only) -->
     <record id="mail_activity_view_tree_steelhouse" model="ir.ui.view">
         <field name="name">mail.activity.list.steelhouse</field>
