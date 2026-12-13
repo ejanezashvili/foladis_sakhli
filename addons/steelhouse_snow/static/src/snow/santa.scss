@@ -4,14 +4,15 @@
 // The emblem tile (.o_menu_brand::before) comes from steelhouse_theme; without it the hat sits before the app name.
 .o_main_navbar {
     // the sleigh passes BEHIND the menu names and the icons but stays fully visible (owner 2026-12-13):
-    // the bar is its own stacking context; the sleigh (::before, first in the bar) and the bar's items are
-    // all positioned, so the items' text paints over the sleigh in document order; the light pill of a
-    // hovered / open / active menu is moved to the item's ::before with z-index -1, so it paints under the
-    // sleigh and does not dim it. pointer-events: none keeps every button clickable; snow stays on ::after.
-    isolation: isolate;
-
-    > *,
+    // the sleigh (::before, first in the bar) and the bar's items are all positioned, so the items' text
+    // paints over the sleigh in document order. No stacking context on the bar (isolation) - the apps
+    // menu of web_responsive is a fixed panel inside the bar and would be trapped under the page (1.5.0 bug).
+    // pointer-events: none keeps every button clickable; the snow stays on ::after.
+    .o_navbar_apps_menu,
+    .o_menu_brand,
+    .o_menu_sections,
     .o_menu_sections > *,
+    .o_menu_systray,
     .o_menu_systray > * {
         position: relative;
     }
@@ -27,35 +28,22 @@
         background-color: transparent !important;
     }
 
-    .o_menu_sections .o_nav_entry,
-    .o_menu_sections .dropdown-toggle {
-        &:hover,
-        &.show,
-        &.active {
-            background-color: transparent !important;
+    // the light pill of a hovered / open / active menu (steelhouse_theme) stays as it is - 16% white over the sleigh
 
-            &::before {
-                content: "";
-                position: absolute;
-                inset: 0;
-                z-index: -1;
-                border-radius: 8px;
-                background-color: rgba(255, 255, 255, 0.16);
-            }
-        }
-    }
-
+    // the sleigh: moved with transform only (no left / filter animation) - the browser composites it on
+    // the GPU and does not repaint the page on every frame, so no lag on weaker computers
     &::before {
         content: "";
         position: absolute;
-        left: -170px;
+        left: 0;
         bottom: -3px;
         width: 157px;
         height: 45px;
         pointer-events: none;
         opacity: .9;
         background: url("/steelhouse_snow/static/img/sleigh.svg") center / contain no-repeat;
-        filter: drop-shadow(0 1px 2px rgba(12, 24, 48, .25)) drop-shadow(0 0 3px rgba(224, 178, 60, .45));
+        will-change: transform;
+        transform: translateX(-170px);
         animation: o_sh_sleigh 26s linear infinite;
     }
 
@@ -78,16 +66,11 @@
     }
 }
 
-// the whole bar from left to right, a small bob on the way; parked off-screen on the right for a while
+// the whole bar from left to right, then parked off-screen on the right for a while
 @keyframes o_sh_sleigh {
-    0% { left: -170px; bottom: -3px; }
-    14% { left: calc((100% - 157px) * .18); bottom: 0; }
-    28% { left: calc((100% - 157px) * .36); bottom: -3px; }
-    42% { left: calc((100% - 157px) * .54); bottom: 0; }
-    56% { left: calc((100% - 157px) * .72); bottom: -3px; }
-    70% { left: calc((100% - 157px) * .9); bottom: 0; }
-    80% { left: calc(100% + 13px); bottom: -3px; }
-    100% { left: calc(100% + 13px); bottom: -3px; }
+    0% { transform: translateX(-170px); }
+    80% { transform: translateX(calc(100vw + 20px)); }
+    100% { transform: translateX(calc(100vw + 20px)); }
 }
 
 // phone / narrow screen (owner: the phone stays as it is): no sleigh, no hat
