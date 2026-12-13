@@ -3,9 +3,37 @@
 // Pure CSS, nothing added to the DOM, no setting - removed like the snow: by upgrading the module in January.
 // The emblem tile (.o_menu_brand::before) comes from steelhouse_theme; without it the hat sits before the app name.
 .o_main_navbar {
-    // the sleigh on a pseudo-element ABOVE the bar's content (owner 2026-12-13: it flies over the menu
-    // names and the icons, the whole bar long); pointer-events: none keeps every button clickable through
-    // it; the snow stays on ::after (snow.scss).
+    // the sleigh passes BEHIND the menu names and the icons but stays fully visible (owner 2026-12-13):
+    // the bar is its own stacking context; the sleigh (::before, first in the bar) and the bar's items are
+    // all positioned, so the items' text paints over the sleigh in document order; the light pill of a
+    // hovered / open / active menu is moved to the item's ::before with z-index -1, so it paints under the
+    // sleigh and does not dim it. pointer-events: none keeps every button clickable; snow stays on ::after.
+    isolation: isolate;
+
+    > *,
+    .o_menu_sections > *,
+    .o_menu_systray > * {
+        position: relative;
+    }
+
+    .o_menu_sections .o_nav_entry,
+    .o_menu_sections .dropdown-toggle {
+        &:hover,
+        &.show,
+        &.active {
+            background-color: transparent !important;
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: 8px;
+                background-color: rgba(255, 255, 255, 0.16);
+            }
+        }
+    }
+
     &::before {
         content: "";
         position: absolute;
@@ -13,7 +41,6 @@
         bottom: -3px;
         width: 157px;
         height: 45px;
-        z-index: 3;
         pointer-events: none;
         opacity: .9;
         background: url("/steelhouse_snow/static/img/sleigh.svg") center / contain no-repeat;
