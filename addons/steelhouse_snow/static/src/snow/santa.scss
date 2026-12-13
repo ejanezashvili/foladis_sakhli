@@ -16,6 +16,17 @@
         position: relative;
     }
 
+    // Odoo paints the bar's own blue on the menu items, the brand and the systray (bg-inherit): opaque,
+    // they would hide the sleigh - see-through here, the bar itself keeps the blue
+    .o_menu_brand,
+    .o_menu_sections > *,
+    .o_menu_sections .o_nav_entry,
+    .o_menu_sections .dropdown-toggle,
+    .o_menu_systray,
+    .o_menu_systray > * {
+        background-color: transparent !important;
+    }
+
     .o_menu_sections .o_nav_entry,
     .o_menu_sections .dropdown-toggle {
         &:hover,
