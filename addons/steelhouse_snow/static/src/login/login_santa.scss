@@ -1,0 +1,22 @@
+// A Santa hat on the logo mark of the login page (owner 2026-12-13); the snow caps stay (login_snow.scss, ::after).
+// The brand picture is 447 x 447 laid as cover, so the hat is placed in percent of the block.
+.o_database_list > .card-body > .text-center:first-child::before {
+    content: "";
+    position: absolute;
+    left: 29%;
+    top: -3%;
+    width: 17%;
+    aspect-ratio: 48 / 40;
+    z-index: 1;
+    pointer-events: none;
+    transform: rotate(-22deg);
+    background: url("/steelhouse_snow/static/img/santa_hat.svg") center / contain no-repeat;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+}
+
+// phone: the login page stays as it is
+@media (max-width: 991px) {
+    .o_database_list > .card-body > .text-center:first-child::before {
+        display: none;
+    }
+}

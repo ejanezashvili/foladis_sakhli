@@ -1,0 +1,70 @@
+// New Year: a Santa hat on the company emblem and Santa's sleigh flying along the top bar (owner 2026-12-13).
+// Drawings taken from FMG's fmg_new_year (LGPL-3): static/img/santa_hat.svg, static/img/sleigh.svg.
+// Pure CSS, nothing added to the DOM, no setting - removed like the snow: by upgrading the module in January.
+// The emblem tile (.o_menu_brand::before) comes from steelhouse_theme; without it the hat sits before the app name.
+.o_main_navbar {
+    // the sleigh on a pseudo-element BELOW the bar's content: the bar's own items are lifted above it, so
+    // the sleigh passes behind the menu names and the icons and never hides them; pointer-events: none
+    // keeps every button clickable; the snow stays on ::after (snow.scss).
+    &::before {
+        content: "";
+        position: absolute;
+        left: -170px;
+        bottom: -3px;
+        width: 157px;
+        height: 45px;
+        pointer-events: none;
+        opacity: .9;
+        background: url("/steelhouse_snow/static/img/sleigh.svg") center / contain no-repeat;
+        filter: drop-shadow(0 1px 2px rgba(12, 24, 48, .25)) drop-shadow(0 0 3px rgba(224, 178, 60, .45));
+        animation: o_sh_sleigh 26s linear infinite;
+    }
+
+    > * {
+        position: relative;
+        z-index: 1;
+    }
+
+    // the snow (snow.scss) keeps falling over everything, sleigh included
+    &::after {
+        z-index: 2;
+    }
+
+    // the hat, on the top-left corner of the emblem tile
+    .o_menu_brand {
+        position: relative;
+
+        &::after {
+            content: "";
+            position: absolute;
+            left: -9px;
+            top: calc(50% - 24px);
+            width: 22px;
+            height: 18px;
+            pointer-events: none;
+            transform: rotate(-22deg);
+            background: url("/steelhouse_snow/static/img/santa_hat.svg") center / contain no-repeat;
+            filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .4));
+        }
+    }
+}
+
+// the whole bar from left to right, a small bob on the way; parked off-screen on the right for a while
+@keyframes o_sh_sleigh {
+    0% { left: -170px; bottom: -3px; }
+    14% { left: calc((100% - 157px) * .18); bottom: 0; }
+    28% { left: calc((100% - 157px) * .36); bottom: -3px; }
+    42% { left: calc((100% - 157px) * .54); bottom: 0; }
+    56% { left: calc((100% - 157px) * .72); bottom: -3px; }
+    70% { left: calc((100% - 157px) * .9); bottom: 0; }
+    80% { left: calc(100% + 13px); bottom: -3px; }
+    100% { left: calc(100% + 13px); bottom: -3px; }
+}
+
+// phone / narrow screen (owner: the phone stays as it is): no sleigh, no hat
+@media (max-width: 991px) {
+    .o_main_navbar::before,
+    .o_main_navbar .o_menu_brand::after {
+        display: none;
+    }
+}
