@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
+<!-- last-synced: 2026-12-12, commit: ebd2764 -->
 # Decisions
 
 Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგმა.md`; where the reasoning was not written down at the time it says "not recorded" instead of a guess.
@@ -603,3 +603,15 @@ Entries D-1 … D-5 are inferred from the code and `README.md` / `Docs/გეგ
   in „ჩემი პროფილი“ → „პირადი“ → „ხელფასი“. 19.0.1.75.0.
 - Consequences: empty until HR fills the wage on the card (on 2026-12-12 no employee had one); a colleague's profile
   never shows it.
+
+## D-47 — „თანამშრომლები → დეპარტამენტები“ shows every department to every employee
+- Date: 2026-12-15. Status: accepted (owner, in chat: „თანამშრომლების აპლიკაციაში უნდა ვხედავდე მთელ დეპარტამენტს
+  მიუხედავად იმისა თანამშრომელი რომელ დეპარტამენტშია ... მხოლოდ დათვალიერება ხდება“).
+- Standard checked: the action `hr.hr_department_kanban_action` has the domain `has_read_access = True`; Odoo 19's
+  `_search_has_read_access` lets a user without HR rights see only the departments he manages (and their children).
+  Since HR rights were kept for HR only (2026-12-09) a head saw only his unit and others an empty page. Changing the
+  action's domain by configuration is reset by any upgrade of `hr`; giving HR rights shows everyone's cards.
+- Decision: `steelhouse_hr/models/department_page.py` - for internal users `has_read_access` matches every department
+  (the standard access row already lets them read departments; the company rule still applies; editing still needs
+  HR rights). Task boards (D-43) unchanged. 19.0.1.76.0.
+- Consequences: the page lists the whole structure for everyone; nothing else in the Employees app changes.

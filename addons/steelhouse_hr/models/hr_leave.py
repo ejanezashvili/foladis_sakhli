@@ -22,7 +22,8 @@ class SteelhouseLeaveDelegation(models.Model):
         are offered first). If he is not in that department (or its sub-units), the line
         takes the deputy's department."""
         for line in self:
-            dep = line.deputy_id.department_id
+            # sudo: on Odoo 19 an employee's department is read through his version (HR only)
+            dep = line.deputy_id.sudo().department_id
             if dep and not (line.department_id and (dep.parent_path or '').startswith(line.department_id.parent_path or '-')):
                 line.department_id = dep
 
@@ -31,7 +32,7 @@ class SteelhouseLeaveDelegation(models.Model):
         """The deputy is chosen among the employees of the line's department
         (sub-units included): changing the department drops a deputy from elsewhere."""
         for line in self:
-            dep = line.deputy_id.department_id
+            dep = line.deputy_id.sudo().department_id
             if line.deputy_id and not (dep and line.department_id
                                        and (dep.parent_path or '').startswith(line.department_id.parent_path or '-')):
                 line.deputy_id = False
@@ -279,8 +280,8 @@ class HrLeave(models.Model):
             if managed:
                 lines = [{'department_id': d.id, 'deputy_id': d.deputy_id.id if d.deputy_id != employee else False}
                          for d in managed]
-            elif employee.department_id:
-                lines = [{'department_id': employee.department_id.id}]
+            elif employee.sudo().department_id:
+                lines = [{'department_id': employee.sudo().department_id.id}]
             else:
                 lines = []
             leave.delegation_ids = [(0, 0, vals) for vals in lines]

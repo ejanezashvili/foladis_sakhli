@@ -148,8 +148,10 @@ class HrEmployee(models.Model):
         dept_id = self.env.context.get('sh_deputy_department_id')
         if not dept_id:
             return super().name_search(name, domain, operator, limit)
-        members = self.search(Domain.AND([domain or [], [('department_id', 'child_of', dept_id)]]),
-                              order='name')
+        # the department is searched with sudo (on Odoo 19 it is read through the version, HR only);
+        # the user's own access to the employees still applies
+        in_dept = self.sudo().search([('department_id', 'child_of', dept_id)]).ids
+        members = self.search(Domain.AND([domain or [], [('id', 'in', in_dept)]]), order='name')
         if name:
             found = super().name_search(name, domain, operator, limit)
             first = [r for r in found if r[0] in members.ids]
