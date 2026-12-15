@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
+<!-- last-synced: 2026-12-15, commit: 836607c -->
 # steelhouse_task_flow
 
 Task management for ფოლადის სახლი on Odoo 19.0 Community: stages with a fixed meaning, review by the author, sequences of steps across departments, hold / resume, visibility by a list, boards, home page, approvals app, reports.
@@ -23,6 +23,9 @@ Version in git 19.0.1.211.0, installed on the live server 2026-12-09 (211: the t
 - Department boards: a `project.project` with `sh_is_department` and `sh_department_id`.
 - App icon (D-26): pictures in `static/img/app_icon`; a phone that already has the old icon keeps it until it is added again.
 - Step people on the main task (D-27): undo for chosen tasks / a department - `deploy/revert_step_assignees.py` (Odoo shell).
+- Department visibility (D-42): „დავალებების ხილვა → დეპარტამენტები“ filled from the client's Excel by `deploy/setup_department_visibility.py` (only additions); the page „დეპარტამენტები“ lists only those departments (D-43, `models/project_department_page.py`).
+- App „კონფიგურაცია“ (D-40): `deploy/setup_config_app.py` (Odoo shell) - every app's configuration menu under one app, main administrator only.
+- Hold / resume (D-44, D-45): column „შეჩერებული“ on the boards and a personal column of the same name for every user (created on upgrade 227); a resume goes back to the stage before the hold.
 
 ## Known limitations
 - No automated tests; checked by hand on the live server.

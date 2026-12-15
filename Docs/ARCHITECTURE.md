@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
+<!-- last-synced: 2026-12-15, commit: 836607c -->
 # Architecture
 
 ## Components
@@ -15,6 +15,7 @@
 | eLearning (standard `website_slides` + `website`) | server, configured by `deploy/setup_elearning.py` | knowledge base: courses with the manuals (PDF), videos by link, internal rules (D-29); homepage `/odoo`, `website.login_layout` off, app „ვებსაიტი“ developer mode only |
 | `steelhouse_elearning` | `addons/steelhouse_elearning` | courses: invite by department / everyone, publish switch and time, course deadline + reminder, completion by the system only, quiz feedback and several-answers questions (D-33); website look and course covers, backend in the task-app look (D-34) |
 | `steelhouse_snow` | `addons/steelhouse_snow` | winter look: snowflakes falling over the top bar in every app, snow on the login logo - CSS + SVG only, no models (D-38) |
+| `steelhouse_theme` | `addons/steelhouse_theme` | one look in every app: blue colour variables of Odoo, one bundled font, emblem in the top bar, dropdowns as rounded cards - scss only, depends on `web` (D-41) |
 | Georgian translation | `i18n/ka/*.po` | standard modules' interface in Georgian (`deploy/apply_ka_translations.sh`) |
 | Setup scripts | `deploy/setup_*.py` | one-off data: structure, automation rules, task properties, visibility list (Odoo shell) |
 | Backup | `deploy/backup/` | nightly dump + filestore, monthly restore test (server cron) |
@@ -33,6 +34,7 @@ flowchart LR
     O --> HT[steelhouse_hr_tasks]
     O --> EL[steelhouse_elearning]
     O -->|CSS over .o_main_navbar, login page| SN[steelhouse_snow]
+    O -->|scss variables of web| TH[steelhouse_theme]
     EL -->|_inherit slide.channel / slide.slide / slide.question, controller WebsiteSlides| WS[(website_slides)]
     EL -->|departments, employees| HR
     C --> EL
@@ -65,11 +67,11 @@ No external systems are integrated.
 
 | Core model | Extended in | What for |
 |---|---|---|
-| `project.task` | 39 files in `steelhouse_task_flow/models/` (one topic per file) | stages, review, sequences, hold, visibility, cards, reports |
-| `project.task.type` | `project_task_type.py` | `sh_kind` - the meaning of a stage |
-| `project.project` | `project_project.py`, `task_hold.py`, `task_view_departments.py` | department boards, project hold |
-| `res.users` | `task_visibility.py` | `sh_see_*` - whose tasks a user sees |
-| `hr.department`, `hr.employee`, `hr.employee.public`, `hr.job` | `steelhouse_hr/models/` | several heads, structure manager, org chart |
+| `project.task` | 41 files in `steelhouse_task_flow/models/` (one topic per file) | stages, review, sequences, hold, visibility, cards, reports |
+| `project.task.type`, `project.task.stage.personal` | `project_task_type.py`, `task_personal_hold.py` | `sh_kind` - the meaning of a stage; personal column „შეჩერებული“ (D-45) |
+| `project.project` | `project_project.py`, `task_hold.py`, `task_view_departments.py`, `project_department_page.py` | department boards, project hold, page „დეპარტამენტები“ limited to own departments (D-43) |
+| `res.users` | `task_visibility.py`, `steelhouse_hr/models/user_own_wage.py` | `sh_see_*` - whose tasks a user sees; own wage in the profile (D-46) |
+| `hr.department`, `hr.employee`, `hr.employee.public`, `hr.job` | `steelhouse_hr/models/` | several heads, structure manager, org chart; Employees → Departments open to every internal user (`department_page.py`, D-47) |
 | `hr.leave`, `hr.leave.allocation`, `hr.leave.type`, `hr.leave.mandatory.day` | `steelhouse_hr/models/` | approval order, delegations, balance, mandatory days |
 | `mail.activity`, `mail.thread`, `mail.notification` | `steelhouse_hr/models/` | approval activities, notification channel |
 | `ir.attachment` | `steelhouse_task_flow/models/task_log.py` | task log of attached / removed files |

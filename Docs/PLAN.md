@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
+<!-- last-synced: 2026-12-15, commit: 836607c -->
 # Plan — remaining work
 
 Done work and its history: `Docs/გეგმა.md` (stages, `## Status`) and `README.md` (version by version). This file lists only what is left.
@@ -26,7 +26,7 @@ One step per requirement whose reason for custom code was not recorded. Check th
 - [ ] Asked, not decided: a click on a task notification in the bell menu opens the task itself (standard Odoo opens the inbox) - a patch of the `mail` messaging menu, to be tried in a browser first.
 - [ ] A task made with the quick create of „ჩემი დავალებები“ has no main responsible (only the performer) - fill it with the creator? Owner to decide.
 - [x] 2026-12-04 (owner): every task made by hand while testing, the „[ტრენინგი]“ tasks and the old daily copies of the imported repeating tasks deleted (1 200 tasks, 1 175 chats; backup `steelhouse_20261204_0914_before_cleanup_tests.dump`); kept: the 68 imported main tasks (ADM-0029..0048, BAD-COM-*, SAL-0003..0025, SAL-0351..0381, FIN-ANL-*) with their steps and people, and the 22 templates. Was: test-looking tasks with meaningful names left in the database (HR-0001 - 0006, CALL-0011 / 0018 / 0019, MKT-0001, BRD-MNG-0007 / 0010, FIN-CHA-0016, SAL-0062, ADM-0068, FIN-ANL-0230 / 0231) - owner decides; about 1 080 untouched automatic copies of repeating tasks pile up in „ახალი“ until people start working - clean before the start?
-- [ ] Counter on the department cards counts steps too - with or without them? Board „კადრები“ has the label „Tasks“ in English.
+- [x] Counter on the department cards counts steps too - with or without them? Board „კადრები“ has the label „Tasks“ in English. Done 2026-12-09: a card counts what its board shows (main tasks, steps only in another department, 212); „დავალებები“ on every board (217).
 - [ ] Questionnaire tasks of accounting (34), logistics (10), finance department (28), customs (8, only 1 complete): waits for the departments' answers (`Docs/კითხვები დეპარტამენტებს.docx`); then a script like `deploy/setup_finance_analytics_tasks.py`, dry run first. „კვირაში რამდენჯერმე“ = twice a week (owner, 2026-11-30).
 - [ ] 11 files on the server in `steelhouse_task_flow` that are not in git (`conf_role` / confidential, not loaded by the manifest): find the owner, then add to git or remove.
 - [x] Change of the main responsible / assignees with a reason + report (D-17), 19.0.1.181.0 - 184.0 - checked in the browser as demo users (2026-11-29).
@@ -120,8 +120,14 @@ Checked on the live server on 2026-12-08 (a test in the Odoo shell, rolled back)
 - 1. Weekend workers: standard Odoo already counts time off by the employee's working schedule („სამუშაო საათები“
   on the card). Mon-Sat leave = 6 days with a Mon-Sat schedule, 5 days with the standard one. All 101 employees
   use one schedule „Standard 40 hours/week“ (Mon-Fri). No code needed.
-- [ ] 6.1 Make the schedules HR needs (e.g. „ორშ-შაბ“, „ორშ-კვი“, a schedule per shift) and set them on the cards
+- [x] 6.1 Make the schedules HR needs (e.g. „ორშ-შაბ“, „ორშ-კვი“, a schedule per shift) and set them on the cards
       of the people who work on Saturday / Sunday. HR gives the list later (owner, 2026-12-08). Configuration only.
+      Done 2026-12-09 (owner's list): „ორშ-შაბ 09:00-19:00“ - 9 people (Saturday counted in time off), „ორშ-პარ 09:00-19:00“ - 1,
+      „ორშ-პარ 09:00-18:00“ - everyone else and the company default; checked: Mon-Sat leave = 6 / 5 days. The field
+      „სამუშაო საათები“ moved to the card's „სამსახური“ tab (`steelhouse_hr` 19.0.1.74.0). The unpaid type keeps
+      „კალენდარული დღეებით“ (calendar days, by design).
+- [ ] 6.1a Four people of the owner's Mon-Sat list are not in the system and one may be an archived employee
+      with a similar name (list in the chat of 2026-12-09, not in git) - HR creates / confirms them, then set „ორშ-შაბ 09:00-19:00“ on their cards.
 - [x] 6.2 Public holidays: keep only New Year and Easter. Delete 12 records from „უქმე დღეები“ (2027: შობა, ნათლისღება,
       დედის დღე, 8 მარტი, 9 აპრილი, 9 მაისი, 12 მაისი, 17 მაისი, 26 მაისი, მარიამობა, სვეტიცხოვლობა, გიორგობა).
       Kept: ახალი წელი (1-2.01 of 2026 and 2027), აღდგომა and აღდგომის ორშაბათი (2026, 2027), დიდი პარასკევი and
@@ -266,11 +272,22 @@ Owner, 2026-12-09: „იქნებ დადასტურებებში
 - [x] 10.7 Docs synced 2026-12-09 (SPEC B-12 / B-44, data model, standard-first, README, PRD open question 16).
 - [ ] 10.8 User manual and video manual 4 still describe the old request (a notification only) - update the text / record again.
 
+## Milestone 13 — Open points of the requirements audit (2026-12-12, client's „ფუნქციონალი“ vs the build) — NOT approved yet
+- [ ] 8.5 External backup copy: dumps are only on the server (`/var/backups/odoo`); the company has none elsewhere - where (office PC / NAS / cloud)?
+- [ ] 1.3 / 8.9 Archiving an employee leaves his login active (HR cannot deactivate users) - proposed: a standard automated action (employee archived / restored -> user archived / restored); waits for the owner.
+- [ ] 1.6 A task given to someone on leave is accepted (owner, 2026-12-12: he does it when back); proposed: a warning on the task form „შვებულებაშია X-მდე“ (no block); waits for the owner.
+- [ ] Four active test accounts („ტესტ ილურიძე“ ×3, „ტესტ ტესტ“) with project administrator rights - deactivate; waits for the owner.
+- [ ] 95 users still have the shared temporary password - make them change it before launch.
+- [ ] `Docs/TO DO.docx` (owner's ~40 remarks on the time off screens, 2026-11-12) - not checked one by one.
+- [ ] Partial by the audit, need the owner's answer: daily digest (4.9) and monthly report (7.11) - only weekly exist; a team / department calendar (6.3) - only one's own on the home page; retention rule for personal data (8.10).
+- [ ] HR enters the wages on the cards (D-46 shows the own wage in „ჩემი პროფილი“; on 2026-12-12 no card has one); add the profile's „ხელფასი“ to the manual „Odoo პროგრამა კომპიუტერზე“ and the course PDF if the owner agrees.
+
 ## Milestone 2 — Housekeeping
 - [ ] Remove the demo department and the users `demo.manager` / `demo.employee` / `demo.employee2` from the live server when no more recordings are needed - `deploy/manual_video/cleanup_demo.py` (dry run first).
 - [x] Commit the pending changes: `README.md`, `Docs/გეგმა.md`, `deploy/manual_video/v4_sequence.py`, the new docs (c68096d).
 - [ ] Decide where the video manuals live (44 MB of mp4; not in git now) - `Docs/ვიდეო მანუალები/`.
 - [ ] Remove `deploy/manual_video/t_dom.py` (exploration script).
+- [ ] `.claude/settings.json` hook `manual_reminder.py` is called by a relative path - it fails when the shell's current folder is outside the repo; call it by an absolute path or `$CLAUDE_PROJECT_DIR`.
 
 ## Not planned at this stage
 - Automated tests (D-8).
@@ -278,6 +295,11 @@ Owner, 2026-12-09: „იქნებ დადასტურებებში
 - Permission to start the next step when the previous one is not on hold (D-6).
 
 ## Status
+Last session 2026-12-15: on the server - `steelhouse_hr` 19.0.1.76.0 (D-47, Employees → Departments for everyone) and 77.0 (any employee picks any deputy; access error on `version_id` fixed); backups `*_before_hr_76.dump`, `*_before_hr_77.dump`; manuals „შვებულება“ and „თანამშრომლები“ updated with pictures, course PDFs replaced; 20-question employee quiz (`Docs/სახელმძღვანელო/ტესტი - თანამშრომლისთვის.docx`) ready for the course import wizard - not uploaded yet;
+next: HR uploads the quiz into the course; users with weak passwords change them;
+Last session 2026-12-12: on the server - `steelhouse_hr` 19.0.1.75.0 (D-46, own wage in „ჩემი პროფილი“; backup `steelhouse_20261212_0623_before_hr_75_own_wage.dump`); before it, 2026-12-09: `steelhouse_hr` 19.0.1.74.0 (working hours on the „სამსახური“ tab), three working schedules (6.1), the Employees app groups only for HR (others: „ცნობარი“ and their own card); requirements audit -> Milestone 13; manuals for archiving a departing employee / changing a position in `Docs/სახელმძღვანელო/` (not in git);
+next: owner answers Milestone 13 (automated action on archive, leave warning, test accounts, external backup); HR enters wages; 6.1a;
+watch out: on 2026-12-09 two shell scripts committed their access tests (an employee archived, his 13 subordinates' manager cleared, two job titles „x“, a phone „555“) - all restored from the audit log the same day, those log entries now show OdooBot; access tests run only in a separate script that rolls back; users created by shell scripts (OdooBot) are listed in `Docs/HR/რეგისტრირებული მომხმარებლები 09.12.2026.xlsx` (not in git).
 Last session 2026-12-09 (3): on the server - `steelhouse_theme` 19.0.1.0.0 installed (D-41: blue, one font, emblem), `steelhouse_task_flow` 214, `steelhouse_hr` 73, `steelhouse_hr_tasks` 28, `steelhouse_elearning` 28 (colours only); backup `steelhouse_20261209_1148_before_blue_theme.dump`;
 next: owner looks at every app; outline icons were not done (12.4); video manuals and user manuals show the old colours;
 watch out: the plum of Milestone 8.2 lived on the server for about five hours and is replaced; `$sh-plum...` variables hold blue values.

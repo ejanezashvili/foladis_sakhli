@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
+<!-- last-synced: 2026-12-15, commit: 836607c -->
 # ფოლადის სახლი - task management on Odoo 19
 
 ## Stack
@@ -37,7 +37,7 @@ powershell -File deploy\manual_video\run.ps1 v4_sequence.py -Fast
 - `addons/steelhouse_hr_tasks` - HR processes „კადრები“ on top of task_flow (installed; task_flow files not edited).
 - `addons/steelhouse_elearning` - courses (eLearning): invite by department, publish time, course deadline + reminder (installed).
 - `addons/steelhouse_theme` - one look in every app: blue colour variables, one bundled font, emblem in the top bar, dropdown cards, scss only (D-41; installed).
-- `addons/steelhouse_snow` - snowflakes falling over the top bar, CSS only (D-38; installed).
+- `addons/steelhouse_snow` - snowflakes over the top bar, Santa hat on the emblem and a sleigh, CSS only (D-38; installed).
 - `addons/steelhouse_project` - earlier task module, not installed (status: see PLAN open questions).
 - `addons/oca/` - OCA `auditlog`, `web_responsive` (installed, upstream code - do not edit).
 - `deploy/` - one-off Odoo shell scripts (`setup_*.py`), `backup/`, `manual_video/`, `https/` (prepared, off).

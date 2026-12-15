@@ -1,4 +1,4 @@
-<!-- last-synced: 2026-12-09, commit: f87e3a6 -->
+<!-- last-synced: 2026-12-15, commit: 836607c -->
 # Technical spec — ფოლადის სახლი (Odoo 19.0 Community)
 
 Modules: `steelhouse_task_flow` 19.0.1.178.0 (installed), `steelhouse_hr` 19.0.1.68.0 (installed), `steelhouse_hr_tasks` 19.0.1.27.0 (installed), `steelhouse_project` 19.0.1.0.1 (not installed).
@@ -143,6 +143,30 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `sh_can_continue` | Boolean |  | compute `_compute_sh_can_continue` |  |
 | `sh_can_allow_next` | Boolean |  | compute `_compute_sh_can_allow_next` |  |
 | `sh_allow_next_info` | Char |  | compute `_compute_sh_can_allow_next` |  |
+| `sh_pre_hold_stage_id` | Many2one `project.task.type` |  |  | stage before the hold; read-only, not copied (D-44) |
+| `sh_resumed` | Boolean |  |  | „▶ განახლებული“ on the step card after a resume, until held again or closed; not copied (224, D-44) |
+
+**`project.task`** - MODIFIED - `models/task_hold_history.py` (D-44)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_hold_count` | Integer |  | compute `_compute_sh_hold_history` | holds of the task |
+| `sh_hold_history` | Html |  | compute `_compute_sh_hold_history` | hold / resume list on the form |
+| `sh_resume_info` | Char |  | compute `_compute_sh_hold_history` |  |
+
+**`project.task.type`** - MODIFIED - `models/task_personal_hold.py` (D-45)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_personal_hold` | Boolean |  |  | the personal column „შეჩერებული“ of a user; read-only, not copied |
+
+**`project.task.stage.personal`** - MODIFIED - `models/task_personal_hold.py` (D-45)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_pre_hold_stage_id` | Many2one `project.task.type` |  |  | personal column before the hold; ondelete set null |
+
+- `project.project` - MODIFIED - `models/project_department_page.py`: no fields; `_search` / `_sh_is_dept_page` limit the page „დეპარტამენტები“ to the user's own departments (D-43)
 
 
 **`project.project`** - MODIFIED - `models/task_hold.py`
@@ -211,7 +235,7 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 
 | field | type | required | compute/related | notes |
 |---|---|---|---|---|
-| `sh_phase` | Selection |  | compute `_compute_sh_phase` | stored |
+| `sh_phase` | Selection |  | compute `_compute_sh_phase` | stored; value `hold` „შეჩერებული“ after „მუშავდება“ since 227 (D-45) |
 
 
 **`project.task`** - MODIFIED - `models/task_repeat.py`
@@ -508,6 +532,8 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 | `deputy_id` | Many2one |  |  | -> `hr.employee` |
 | `deputy_department_id` | Many2one |  | related `deputy_id.department_id` |  |
 
+Any employee may be picked as a deputy; the onchanges and the deputy search (`hr.employee.name_search`, context `sh_deputy_department_id` - the department's people first) read the employee's department with sudo, because on Odoo 19 it is read through `hr.version` (HR only) (19.0.1.77.0).
+
 
 **`hr.leave`** - MODIFIED - `models/hr_leave.py`
 
@@ -609,6 +635,15 @@ Version-by-version detail: `README.md`. The field and view tables below are gene
 
 - `mail.thread` - MODIFIED (abstract) - `models/notification_channel.py`: no fields (methods only)
 - `mail.notification` - MODIFIED - `models/notification_channel.py`: no fields (methods only)
+
+**`res.users`** - MODIFIED - `models/user_own_wage.py` (D-46, 19.0.1.75.0)
+
+| field | type | required | compute/related | notes |
+|---|---|---|---|---|
+| `sh_own_wage` | Monetary |  | compute `_compute_sh_own_wage` (sudo) | not stored; `hr.version.wage` of the user's current version, only for the user himself or an HR administrator; in `SELF_READABLE_FIELDS` |
+| `sh_own_wage_currency_id` | Many2one `res.currency` |  | compute `_compute_sh_own_wage` |  |
+
+- `hr.department` - MODIFIED - `models/department_page.py` (D-47, 19.0.1.76.0): no fields; `_search_has_read_access` matches every department for an internal user
 
 ### Module `steelhouse_hr_tasks`
 
@@ -772,6 +807,10 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | B-42 | A step is marked done on its own card | switch on the step card (`sh_chain_toggle_done`), widget `sh_task_chain` | the viewer is the step's assignee / main responsible, the main responsible of the opened task or a project administrator | that step only goes to `review`; while a previous step is open the switch is shown locked (`check_locked`, 19.0.1.207.0) - before it was hidden; the form's „✔ შესრულებულია“ of a main task is hidden while a step is open | AC-6, AC-7 | custom (D-3) |
 | B-43 | A reviewer who marks the task done confirms it | `write(stage_id)` to `review` (form button, card moved), `sh_chain_toggle_done` | the user is in `reviewer_ids` of the task (not superuser, not a template) | the task passes `review` and goes on to `done` in the same call (`sh_done_user_id`, `sh_done_date`, chatter note „დადასტურდა ავტომატურად“); no notice to the other reviewers; no final-project dialog (`models/task_self_review.py`, 19.0.1.208.0) | AC-3 | custom (D-36) |
 | B-44 | Start request is decided in „დადასტურებები“ | `sh_start_allow`, `sh_start_refuse(reason)` (app group „დაწყების მოთხოვნები“; „▶ დაშვება“ on the task form) | request waits; user = main responsible of the main task the step belongs to (a task outside a main task: main responsible of its open previous tasks; without one - their reviewers, then the author) or an administrator | allow: state `allowed` - the open previous tasks no longer block the task (start, review, done; state `04_waiting_normal` -> `01_in_progress`), the main task still waits for all its steps (B-36 unchanged); refuse: reason required, state `refused`, the task keeps waiting; the asker is notified either way; my waiting requests are in „ჩემი გაგზავნილი“, decisions in „ისტორია“ | - (AC-12 text is older, PRD open question 16) | custom (D-39) |
+| B-45 | Department page lists own departments | search of `project.project` with `sh_dept_page` or the page's domain | user is not project administrator / „ყველა დავალებას ხედავს“ | only boards of the departments on „დავალებების ხილვა → დეპარტამენტები“ (+ sub-departments) and boards with a visible task; the task's field „დეპარტამენტი“ still offers all (`models/project_department_page.py`) | AC-13 | custom (D-43) |
+| B-46 | Column „შეჩერებული“ | card dropped into / out of `sh_phase = hold`; hold / resume of a task | - | drop in opens the hold dialog, drop out = resume; the assignees' personal stage moves to „შეჩერებული“ and back to the stage before (`models/task_personal_hold.py`) | AC-11 | custom (D-45) |
+| B-47 | Own wage in the profile | read of `res.users.sh_own_wage` | reader is the user himself or HR administrator | wage of the current contract version, otherwise 0 (`models/user_own_wage.py`) | - | custom (D-46) |
+| B-48 | Employees -> Departments lists every department | search of `hr.department` with `has_read_access` (action `hr.hr_department_kanban_action`) | internal user | every department of the company (view only; editing still needs HR rights); task boards (B-45) unchanged (`steelhouse_hr/models/department_page.py`) | - | custom (D-47) |
 
 ## Standard-first check
 
@@ -815,6 +854,16 @@ Controller `controllers/main.py` (`WebsiteSlides`): `slide_view` - a video opens
 | A reviewer who is also the doer does not confirm his own work | Community has no approval step on `project.task` (reviewer, „შემოწმებაზე“, „დადასტურებები“ are this module's flow); automated action on the stage (does not know who pressed, skips the checks) | no | `models/task_self_review.py` (D-36) |
 | A waiting step asks to start and one person decides | task dependencies (`depend_on_ids`) - no request / approval; „Approvals“ app - Enterprise; activity (`mail.activity`) - a to-do without an allow / refuse result on the task | no | `models/task_start_request.py`, group in the approvals app (D-39) |
 | Snowflakes over the top bar, snow on the login logo | no setting; a theme / Studio - not available | no | module `steelhouse_snow`, CSS + SVG only (D-38) |
+| Configuration menus of every app in one app for the main administrator | menu parent + groups (`ir.ui.menu`) | yes | configuration only, `deploy/setup_config_app.py` (D-40) |
+| One look (blue) in every app | no backend colour setting in Community; scss variables of `web` | no | module `steelhouse_theme`, scss only (D-41) |
+| Everyone sees the tasks of his departments | per-person setting „დავალებების ხილვა → დეპარტამენტები“ (D-4 rules) | yes | data only, `deploy/setup_department_visibility.py` (D-42) |
+| The page „დეპარტამენტები“ shows only one's own departments | record rules (boards must stay readable for the task's field, D-23) | no | `_search` override with a context key / domain (D-43) |
+| Resume goes back to the stage before the hold | stage bar moves the task; no memory of the previous stage | no | `sh_pre_hold_stage_id`, button „განახლება“, hold history (D-44) |
+| Column „შეჩერებული“ on boards and in „ჩემი დავალებები“ | boards grouped by `sh_phase`; personal stages know nothing of the task stage | no | `sh_phase = hold`, personal column `sh_personal_hold` (D-45) |
+| An employee sees his own wage | `hr.version.wage` is HR-administrator only; profile has no wage field; no setting | no | computed `res.users.sh_own_wage` with sudo for the user himself (D-46) |
+| Employees -> Departments shows the whole structure to everyone | action domain `has_read_access` (reset by an `hr` upgrade if changed); HR rights (would expose cards) | no | `hr.department._search_has_read_access` override (D-47) |
+| Santa hat on the emblem, sleigh over the top bar (2026-12-13) | no setting | no | CSS + 2 SVG in `steelhouse_snow` (extends D-38; no own D entry) |
+| Working schedules: Mon-Sat for weekend workers, Saturday counted in time off | `resource.calendar` on the card, time off counted by the schedule (standard) | yes | configuration 2026-12-09: three schedules, company default „ორშ-პარ 09:00-18:00“ (Milestone 6.1) |
 
 ## Views / UI
 
@@ -877,7 +926,7 @@ Menus: `menu_sh_task_dashboard`, `menu_sh_approvals_root`, `menu_sh_recurring_ta
 | `views/hr_department_views.xml` | `view_hr_job_form_steelhouse` | `hr.job` | extension | `hr.view_hr_job_form` |  |
 | `views/hr_employee_hierarchy_views.xml` | `hr_employee_hierarchy_view_steelhouse` | `hr.employee` | extension | `hr_org_chart.hr_employee_hierarchy_view` |  |
 | `views/hr_employee_hierarchy_views.xml` | `hr_employee_public_hierarchy_view_steelhouse` | `hr.employee.public` | extension | `hr_org_chart.hr_employee_public_hierarchy_view` |  |
-| `views/hr_employee_views.xml` | `view_employee_form_steelhouse` | `hr.employee` | extension | `hr.view_employee_form` |  |
+| `views/hr_employee_views.xml` | `view_employee_form_steelhouse` | `hr.employee` | extension | `hr.view_employee_form` | field „სამუშაო საათები“ moved from „ხელფასები“ to „სამსახური“ (74) |
 | `views/hr_employee_views.xml` | `view_employee_tree_steelhouse` | `hr.employee` | extension | `hr.view_employee_tree` |  |
 | `views/hr_employee_views.xml` | `hr_employee_public_view_form_steelhouse` | `hr.employee.public` | extension | `hr.hr_employee_public_view_form` |  |
 | `views/hr_employee_views.xml` | `hr_employee_public_view_tree_steelhouse` | `hr.employee.public` | extension | `hr.hr_employee_public_view_tree` |  |
@@ -911,6 +960,7 @@ Menus: `menu_sh_task_dashboard`, `menu_sh_approvals_root`, `menu_sh_recurring_ta
 | `views/mandatory_day_views.xml` | `hr_leave_mandatory_day_view_search_sh_monthly` | `hr.leave.mandatory.day` | extension | `hr_holidays.hr_leave_mandatory_day_view_search` |  |
 | `views/res_users_views.xml` | `view_users_form_simple_modif_steelhouse` | `res.users` | extension | `mail.view_users_form_simple_modif_mail` |  |
 | `views/res_users_views.xml` | `view_users_form_steelhouse` | `res.users` | extension | `mail.view_users_form_mail` |  |
+| `views/res_users_views.xml` | `view_users_form_preferences_sh_own_wage` | `res.users` | extension | `hr.res_users_view_form_preferences` | „პირადი“ → group „ხელფასი“, read-only (75, D-46) |
 | `views/res_users_views.xml` | `mail_activity_view_tree_steelhouse` | `mail.activity` | extension | `mail.mail_activity_view_tree` |  |
 
 ### Module `steelhouse_hr_tasks`
@@ -945,7 +995,11 @@ Assets: frontend `quiz_feedback.js` + `quiz_multi.xml` (quiz page / fullscreen),
 
 ### Module `steelhouse_snow`
 
-No models, views, data or security. Assets: backend `static/src/snow/snow.scss` (`.o_main_navbar::after`, two tiled SVG layers, animation `o_sh_snow_fall`); frontend `static/src/login/login_snow.scss` (snow drawn over `login_brand.png` on the login page, `static/img/login_snow.svg`). Depends on `web` only (D-38).
+No models, views, data or security. Assets: backend `static/src/snow/snow.scss` (`.o_main_navbar::after`, two tiled SVG layers, animation `o_sh_snow_fall`) and `static/src/snow/santa.scss` (19.0.1.2.0 - 6.0: Santa hat `static/img/santa_hat.svg` on the emblem, sleigh `static/img/sleigh.svg` on `.o_main_navbar::before` behind the menu texts, `pointer-events: none`, moved with `transform` only; no stacking context on the bar, so the apps menu of `web_responsive` is not trapped; hidden on narrow screens); frontend `static/src/login/login_snow.scss` (snow drawn over `login_brand.png` on the login page, `static/img/login_snow.svg`) and `login_santa.scss` (hat on the login logo). Drawings from `fmg_new_year` (LGPL-3). Depends on `web` only (D-38).
+
+### Module `steelhouse_theme`
+
+No models, views, data or security; depends on `web`. Assets: scss colour variables (blue, top bar `#235291`), one bundled font (Noto Sans Georgian), company emblem in the top bar, dropdowns / menus as rounded cards (D-41, 19.0.1.0.0).
 
 ### Module `steelhouse_project`
 
@@ -960,6 +1014,8 @@ No models, views, data or security. Assets: backend `static/src/snow/snow.scss` 
 ## Security
 
 Groups: no new groups. Used: `base.group_user`, `base.group_system`, `project.group_project_user`, `project.group_project_manager`, `hr_holidays.group_hr_holidays_user`.
+
+Employees app rights (configuration, 2026-12-09): `hr.group_hr_manager` - HR only (1 person), `hr.group_hr_user` - one more person (implied by her time off officer group), the system administrators; removed from every other user and from the groups implied by `base.default_user_group` (new users get none). Others read colleagues through `hr.employee.public` („ცნობარი“) and their own card / profile; wage and private fields - HR only, own wage via `sh_own_wage` (D-46); the page „დეპარტამენტები“ lists every department to every internal user (D-47), the employee's department of a deputy is read with sudo (19.0.1.77.0). Deactivating a user (`res.users`) stays with the administrator.
 
 `ir.model.access.csv`
 
@@ -1040,6 +1096,9 @@ Server cron (outside Odoo): `/etc/cron.d/steelhouse-backup` - backup 02:00 daily
 | task_flow | 19.0.1.186.0 | - | `sh_main_task_id`, `sh_step_foreign` computed for every task on upgrade |
 | task_flow | 19.0.1.201.0 | `post-migrate.py` | open main tasks get the people of their open steps (`_sh_step_sync('backfill')`, D-27) |
 | task_flow | 19.0.1.209.0 | - | new columns `sh_start_request_user_id`, `sh_start_request_state`, `sh_start_decision_user_id`, `sh_start_decision_date`, `sh_start_refuse_reason` - empty on existing tasks (an old request without a state does not wait for anybody) |
+| task_flow | 19.0.1.217.0 | `post-migrate.py` | department boards still on the default task label get „დავალებები“ |
+| task_flow | 19.0.1.224.0 | `post-migrate.py` | tasks already resumed (last hold event = resume, not on hold) get `sh_resumed` (D-44) |
+| task_flow | 19.0.1.227.0 | `post-migrate.py` | personal column „შეჩერებული“ for every user, held tasks moved there (D-45) |
 | hr | 19.0.1.38.0, 46.0, 54.0 | `post-migrate.py` | see the scripts |
 | hr | 19.0.1.66.0 | `post-migrate.py` | `_sh_store_approvers()` on every existing time off request |
 | hr_tasks | 19.0.1.10.0, 11.0, 15.0 | `post-migrate.py` | `_sh_defaults()` (kinds, field records, default required lists and sub-task rules); `sh_hr_kind_id` recomputed |
@@ -1079,6 +1138,9 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 | AC-17 | `deploy/manual_video/` | frames checked by hand |
 | - (no AC yet) | `steelhouse_hr_tasks` | shell scripts with rollback + screenshots, by hand |
 | - (no AC yet) | `steelhouse_elearning` (D-33, D-34) | shell tests with rollback, owner / HR in the browser |
+| - (no AC yet) | `res.users.sh_own_wage` (D-46) | shell test with rollback 2026-12-12 (own wage seen, a colleague's empty, HR sees all) |
+| - (no AC yet) | `hr.department._search_has_read_access` (D-47) | shell test with rollback 2026-12-15 (two non-HR users: 50 of 50 departments, no write); screenshot as a demo employee |
+| AC-16 | deputy pick with sudo department reads (77) | shell test with rollback 2026-12-15 (non-HR user: pick deputy, change department, prefill, time off saved -> confirm) |
 
 ## Open questions
 1. Standard-first rows marked "not recorded": the reason for custom code was not written down at the time.
@@ -1095,6 +1157,9 @@ The recording scripts in `deploy/manual_video/` act as scripted checks of the fl
 9. D-23 adds the leaf to a rule that also covers write / unlink - check on the server that a plain user still cannot edit another department's board (the access rights of `project.project`).
 
 ## Drift log
+- 2026-12-15: since HR rights were limited (2026-12-09) a non-HR employee got an access error on `version_id` when picking a deputy, and „დეპარტამენტები“ in Employees showed only managed departments; fixed in `steelhouse_hr` 76 - 77 (D-47) - rows added. `steelhouse_snow` 2 - 6 (Santa hat, sleigh, a teammate's commits) were missing - added.
+- 2026-12-12: B-10 / data model had no stage memory for a resume and no column `hold`; since 224 - 227 (D-44, D-45) a resume goes back to `sh_pre_hold_stage_id` and `sh_phase` has `hold` - rows added.
+- 2026-12-12: Security said nothing of the Employees app groups; until 2026-12-09 every user had `hr.group_hr_user` / `hr_manager` by default, since then only HR - section updated.
 - 2026-12-09: the new occurrence of a repeating task carried the original's deadline shifted to the new start (last day of the month kept for monthly tasks); since 19.0.1.210.0 the occurrence, its sub-tasks and its sequence steps are created with an empty deadline, set by hand (owner's request; `_sh_repeat_deadline` removed).
 - 2026-12-09: B-12 said the start request notifies the people of every open previous task and changes nothing; since 19.0.1.209.0 (D-39) it waits for the main responsible in „დადასტურებები“ and „დაშვება“ opens the lock - B-12 corrected, B-44 and the new fields added; module `steelhouse_snow` (19.0.1.1.0, D-38) was missing - added; the app icon files (`static/img/app_icon/*.png`, D-26) now hold the snow-covered logo.
 - 2026-12-08: B-3 said „✔ შესრულებულია“ always moves a task to `review`; since 19.0.1.208.0 a doer who is also a reviewer lands in `done` (B-43) - corrected. `steelhouse_task_flow` 207 - 208 (`check_locked`, `task_self_review.py`) added.
